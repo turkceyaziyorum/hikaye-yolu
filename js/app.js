@@ -164,7 +164,8 @@ function maskot(mod = 'mutlu', ek = '') {
 // ───────────── Açılış: 6 haftalık yazar yolculuğu ─────────────
 function acilis() {
   sustur(); D = null; document.body.classList.add('genis'); window.scrollTo(0, 0);
-  const kayitliMi = !!localStorage.getItem('hy_kod');
+  // Öğrenci en az bir etkinliği bitirdiyse "devam et", hiç başlamadıysa "başla" görür.
+  const basladiMi = !!localStorage.getItem('hy_kod') && Object.keys(S.ilerleme || {}).length > 0;
   const xs = [70, 230, 390, 550, 710, 870], ys = [250, 170, 250, 170, 250, 170];
   const yol = `M10 290 ` + xs.map((x, i) => `L${x} ${ys[i]}`).join(' ') + ' L1010 110';
   app.innerHTML = `<div class="acilis">
@@ -183,10 +184,10 @@ function acilis() {
       <div class="a-balon" id="aBalon">Hadi başlayalım!</div><button class="a-ses" id="aSes">🔊 Sesi açmak için dokun</button>
     </div>
     <div class="a-final" id="aFinal"><h2>🏆 6 haftanın sonunda sen de bir yazar olacaksın!</h2><p>Her hafta yeni bir metin yazacak, adım adım ilerleyeceksin.</p></div>
-    <div class="a-dugmeler">${kayitliMi ? '' : '<button class="btn" id="aBasla">Yolculuğa başla →</button>'}<button class="btn ${kayitliMi ? '' : 'beyaz'}" id="aDevam">Yolculuğa devam et ↻</button></div>
+    <div class="a-dugmeler">${basladiMi ? '<button class="btn" id="aDevam">Yolculuğa devam et ↻</button>' : '<button class="btn" id="aBasla">Yolculuğa başla →</button>'}</div>
   </div>`;
   const bitir = () => { localStorage.setItem('hy_acilis', '1'); giris(true); };
-  $('#aDevam').onclick = bitir;
+  if ($('#aDevam')) $('#aDevam').onclick = bitir;
   // Tarayıcılar sesi ancak bir dokunuştan sonra açar: ilk dokunuşta sesi aç, ipucunu gizle.
   const sesAc = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} const i = $('#aSes'); if (i) i.remove(); };
   app.querySelector('.acilis').addEventListener('pointerdown', sesAc, { once: true });
