@@ -14,7 +14,7 @@ window.HY_ICERIK = {
   asamalar: [
     // ───────────────────────── 1. AŞAMA ─────────────────────────
     {
-      no: 1, ad: 'Hikâyeyi Tanıyalım', resmiAd: 'Alan bilgisi oluşturma', renk: 'gok', ikon: '💧',
+      no: 1, ad: 'Hikâyeyi Tanıyalım', resmiAd: 'Alan bilgisi oluşturma', renk: 'gok', ikon: '📖',
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
@@ -209,10 +209,10 @@ window.HY_ICERIK = {
     // ───────────────────────── 3. AŞAMA ─────────────────────────
     {
       no: 3, ad: 'Birlikte Yazalım', resmiAd: 'Birlikte yazma', renk: 'gunes', ikon: '🤝',
-      aciklama: 'Damla ile birlikte adım adım bir hikâye yaz.',
+      aciklama: 'Yazar arkadaşın Kalemi ile adım adım bir hikâye yaz.',
       etkinlikler: [
         {
-          id: '3.1', ad: 'Damla ile Hikâye Atölyesi', ikon: '✍️',
+          id: '3.1', ad: 'Kalemi ile Hikâye Atölyesi', ikon: '✍️',
           ekranlar: [
             { tur: 'rehberliYazma',
               karakterler: [

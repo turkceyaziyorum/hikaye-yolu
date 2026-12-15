@@ -128,23 +128,26 @@ function bilgiKutusu(html, sure = 3500) {
   setTimeout(() => d.remove(), sure);
 }
 
-// ───────────── Maskot: Damla ─────────────
+// ───────────── Maskot: Kalemi (yazar arkadaşı) ─────────────
 function maskot(mod = 'mutlu', ek = '') {
   const agiz = mod === 'uzgun'
-    ? '<path d="M40 95 Q50 87 60 95" stroke="#1d3557" stroke-width="4" fill="none" stroke-linecap="round"/>'
-    : '<path d="M39 88 Q50 101 61 88 Z" stroke="#1d3557" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/>';
+    ? '<path d="M50 92 Q60 85 70 92" stroke="#1E3A34" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M49 86 Q60 98 71 86 Z" stroke="#1E3A34" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/>';
   const ekstra = mod === 'dedektif'
-    ? '<g transform="translate(76 92)"><line x1="8" y1="8" x2="20" y2="20" stroke="#7a5a2f" stroke-width="7" stroke-linecap="round"/><circle r="12" fill="#e9f6ff" fill-opacity=".8" stroke="#7a5a2f" stroke-width="5"/></g>'
-    : mod === 'dusunen' ? '<text x="76" y="34" font-size="28" font-weight="900" fill="#9B6CF0" font-family="Nunito">?</text>'
-    : mod === 'kalem' ? '<g transform="translate(80 70) rotate(35)"><rect x="-4" y="-22" width="8" height="34" rx="2" fill="#F5B100"/><path d="M-4 12 L0 22 L4 12 Z" fill="#2D3748"/></g>' : '';
-  return `<svg class="maskot ${ek}" viewBox="0 0 110 124" aria-label="Damla">
-    <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ADAFF"/><stop offset="1" stop-color="#2BA6E8"/></linearGradient></defs>
-    <path d="M50 6 C46 14 14 50 14 78 a36 36 0 0 0 72 0 C86 50 54 14 50 6 Z" fill="url(#dg)" stroke="#1B82BA" stroke-width="3"/>
-    <ellipse cx="33" cy="54" rx="6" ry="11" fill="#fff" opacity=".55"/>
-    <circle cx="39" cy="74" r="8.5" fill="#fff"/><circle cx="61" cy="74" r="8.5" fill="#fff"/>
-    <circle cx="41" cy="76" r="4.6" fill="#1d3557"/><circle cx="63" cy="76" r="4.6" fill="#1d3557"/>
-    <circle cx="42.5" cy="74" r="1.5" fill="#fff"/><circle cx="64.5" cy="74" r="1.5" fill="#fff"/>
-    <ellipse cx="29" cy="88" rx="5" ry="3" fill="#ff8fab" opacity=".75"/><ellipse cx="71" cy="88" rx="5" ry="3" fill="#ff8fab" opacity=".75"/>
+    ? '<g transform="translate(94 96)"><line x1="8" y1="8" x2="20" y2="20" stroke="#7a5a2f" stroke-width="7" stroke-linecap="round"/><circle r="12" fill="#e9f6ff" fill-opacity=".85" stroke="#7a5a2f" stroke-width="5"/></g>'
+    : mod === 'dusunen' ? '<text x="92" y="40" font-size="28" font-weight="900" fill="#EE6C2D" font-family="Nunito">?</text>'
+    : mod === 'kalem' ? '<g transform="translate(96 96)"><rect x="-10" y="-14" width="22" height="28" rx="3" fill="#fff" stroke="#1E3A34" stroke-width="2.5"/><line x1="-5" y1="-6" x2="7" y2="-6" stroke="#13806F" stroke-width="2.5"/><line x1="-5" y1="0" x2="7" y2="0" stroke="#13806F" stroke-width="2.5"/><line x1="-5" y1="6" x2="3" y2="6" stroke="#13806F" stroke-width="2.5"/></g>' : '';
+  return `<svg class="maskot ${ek}" viewBox="0 0 120 150" aria-label="Kalemi">
+    <rect x="30" y="8" width="60" height="22" rx="10" fill="#FF8FA3" stroke="#1E3A34" stroke-width="3"/>
+    <rect x="30" y="26" width="60" height="12" fill="#C9CED6" stroke="#1E3A34" stroke-width="3"/>
+    <path d="M30 38 H90 V112 L60 142 L30 112 Z" fill="#FFC53D" stroke="#1E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 38 V118 M70 38 V118" stroke="#F0A818" stroke-width="3"/>
+    <path d="M44 126 L60 142 L76 126 Q60 120 44 126 Z" fill="#F6D9B0" stroke="#1E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M55 137 L60 142 L65 137 Z" fill="#1E3A34"/>
+    <circle cx="49" cy="70" r="8.5" fill="#fff" stroke="#1E3A34" stroke-width="2"/><circle cx="71" cy="70" r="8.5" fill="#fff" stroke="#1E3A34" stroke-width="2"/>
+    <circle cx="50.5" cy="72" r="4.4" fill="#1E3A34"/><circle cx="72.5" cy="72" r="4.4" fill="#1E3A34"/>
+    <circle cx="52" cy="70" r="1.4" fill="#fff"/><circle cx="74" cy="70" r="1.4" fill="#fff"/>
+    <ellipse cx="40" cy="84" rx="5" ry="3" fill="#FF8FA3" opacity=".8"/><ellipse cx="80" cy="84" rx="5" ry="3" fill="#FF8FA3" opacity=".8"/>
     ${agiz}${ekstra}</svg>`;
 }
 
@@ -154,17 +157,73 @@ const tamam = id => !!S.ilerleme[id];
 const acik = i => TEST || i === 0 || tamam(DUZ[i - 1].e.id);
 const asamaTamam = a => a.etkinlikler.every(e => tamam(e.id));
 
-// ───────────── Giriş ─────────────
+// Haftalar: yalnızca açılan haftaların türü yazılır, diğerleri "yakında" görünür.
+const HAFTALAR = [
+  { no: 1, tur: 'Hikâye', ikon: '📖', renk: 'yesil', acik: true, alt: 'Bir olay anlat, kahramanını yaşat.' },
+  { no: 2, renk: 'turuncu' }, { no: 3, renk: 'mavi' }, { no: 4, renk: 'pembe' }, { no: 5, renk: 'sari' }, { no: 6, renk: 'mor' }
+];
+const ADIMLAR = [
+  { ikon: '📖', ad: 'Tanı', alt: 'Metni oku, dinle.' },
+  { ikon: '🔍', ad: 'Keşfet', alt: 'Nasıl yazılmış, bul.' },
+  { ikon: '🤝', ad: 'Birlikte yaz', alt: 'Adım adım dene.' },
+  { ikon: '✏️', ad: 'Kendin yaz', alt: 'Kendi metnini yaz.' },
+  { ikon: '✅', ad: 'Kontrol et', alt: 'Gözden geçir, gönder.' }
+];
+function logoHTML() { return '<div class="logo"><span class="logo-k">✏️<i></i></span>Yazma Atölyesi</div>'; }
+function yolculukSVG() {
+  // 5 adımlı zikzak yolculuk çizgisi
+  const xs = [60, 200, 340, 480, 620], ys = [150, 110, 150, 110, 90];
+  const yol = xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${ys[i]}`).join(' ');
+  return `<svg class="yolculuk" viewBox="0 0 700 260" aria-hidden="true">
+    <path d="${yol}" class="yol-arka"/><path d="${yol}" class="yol-on"/>
+    ${xs.map((x, i) => `<g class="y-dugum" style="--g:${i * .6}s"><circle cx="${x}" cy="${ys[i]}" r="17"/><text x="${x}" y="${ys[i] + 6}">${i + 1}</text>
+      <text class="y-ikon" x="${x}" y="${ys[i] + 58}">${ADIMLAR[i].ikon}</text><text class="y-ad" x="${x}" y="${ys[i] + 88}">${ADIMLAR[i].ad}</text></g>`).join('')}
+  </svg>`;
+}
+
+// ───────────── Karşılama ve giriş ─────────────
 function giris() {
   const kayitli = localStorage.getItem('hy_kod');
   if (kayitli) { S.kod = kayitli; S.ad = localStorage.getItem('hy_ad') || ''; yukleYerel(); harita(); senkron().then(ok => ok && !D && harita()); return; }
-  app.innerHTML = `<div class="giris">${maskot('mutlu', 'zipla')}
-    <h1>Hikâye Yolu</h1><p>Merhaba, ben Damla! Hikâye adalarına yolculuğa hazır mısın?</p>
-    <input id="kod" placeholder="KODUN" maxlength="16" autocomplete="off" autocapitalize="characters">
-    <div class="hata" id="hata"></div>
-    <button class="btn tam" id="gir" style="max-width:320px">Başla</button></div>`;
+  document.body.classList.add('genis');
+  app.innerHTML = `
+  <header class="k-ust">${logoHTML()}<nav><a href="#nasil">Nasıl ilerlerim?</a><a href="#haftalar">Haftalar</a>
+    <button class="btn kucuk" id="ustGir">Giriş yap</button></nav></header>
+  <section class="k-hero">
+    <div class="k-sol">
+      <div class="k-ust-yazi"><span class="nokta"></span>YAZAR OLMA YOLCULUĞU</div>
+      <h1>Yazma Atölyesine <em>hoş geldin</em>, genç yazar<b>.</b></h1>
+      <p class="k-giris">6 hafta boyunca okuyacak, keşfedecek ve kendi Türkçe metinlerini yazacaksın. Her adımda biraz daha yazar olacaksın!</p>
+      <div class="k-kod">
+        <input id="kod" placeholder="Yazar kodun" maxlength="16" autocomplete="off" autocapitalize="characters">
+        <button class="btn" id="gir">Yolculuğa başla →</button>
+      </div>
+      <div class="hata" id="hata"></div>
+      <div class="k-rozetler"><span>✓ Kendi hızında</span><span>✓ Türkçe ve İsveççe destek</span><span>✓ Sesli okuma</span></div>
+    </div>
+    <div class="k-sag">
+      <div class="k-sag-baslik">BİR YAZARIN YOLCULUĞU</div>
+      <div class="k-kart">
+        <div class="k-balon"><small>YOLCULUK TAMAMLANDI</small><b>Bir fikirden bir hikâyeye!<br>Artık sen de bir yazarsın.</b></div>
+        ${yolculukSVG()}
+        <div class="k-maskot">${maskot('kalem', 'zipla')}</div>
+      </div>
+    </div>
+  </section>
+  <section class="k-bolum" id="nasil">
+    <h2>Oku, keşfet, yaz</h2><p class="k-alt">Her hafta aynı beş adımla ilerlersin. Bir adımı bitirince sonraki açılır.</p>
+    <div class="k-adimlar">${ADIMLAR.map((a, i) => `<div class="k-adim"><div class="k-adim-ikon">${a.ikon}</div><div class="k-no">${i + 1}</div><h3>${a.ad}</h3><p>${a.alt}</p></div>`).join('')}</div>
+  </section>
+  <section class="k-bolum gri" id="haftalar">
+    <h2>6 hafta, 6 yazma serüveni</h2><p class="k-alt">Her hafta yeni bir metin türü ve yeni bir yazma görevi seni bekliyor.</p>
+    <div class="k-haftalar">${HAFTALAR.map(h => `<div class="k-hafta ${h.acik ? '' : 'kapali'}">
+      <div class="k-hafta-ust h-${h.renk}"><span>${h.no}. Hafta</span><div class="k-hafta-ikon">${h.acik ? h.ikon : '🔒'}</div></div>
+      <div class="k-hafta-govde"><h3>${h.acik ? esc(h.tur) + ' yazıyorum' : 'Yakında açılacak'}</h3><p>${h.acik ? esc(h.alt) : 'Önceki haftayı bitirince bu serüven açılır.'}</p>
+      ${h.acik ? `<ul>${ADIMLAR.map(a => `<li>${a.ikon} ${a.ad}</li>`).join('')}</ul>` : ''}</div></div>`).join('')}</div>
+  </section>
+  <footer class="k-alt-bilgi">${logoHTML()}<span>İsveç’teki genç yazarlar için Türkçe yazma atölyesi</span></footer>`;
   const gir = async () => {
-    const k = $('#kod').value.trim().toUpperCase(); if (!k) return;
+    const k = $('#kod').value.trim().toUpperCase(); if (!k) { $('#kod').focus(); return; }
     $('#gir').disabled = true;
     try {
       const r = await rpc('giris', { p_kod: k });
@@ -175,21 +234,27 @@ function giris() {
     yukleYerel(); await senkron(); ses('bitti'); harita();
   };
   $('#gir').onclick = gir; $('#kod').onkeydown = e => { if (e.key === 'Enter') gir(); };
+  $('#ustGir').onclick = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); $('#kod').focus(); };
 }
 
 // ───────────── Harita ─────────────
 function harita() {
-  sustur(); D = null;
+  sustur(); D = null; document.body.classList.remove('genis');
   const xp = Object.values(S.ilerleme).reduce((t, x) => t + (x.xp || 0), 0);
   const yildiz = Object.values(S.ilerleme).reduce((t, x) => t + (x.yildiz || 0), 0);
   const aktif = I.asamalar.find(a => !asamaTamam(a)) || I.asamalar[I.asamalar.length - 1];
   const siradaki = DUZ.findIndex((x, i) => acik(i) && !tamam(x.e.id));
+  const bitenSayi = DUZ.filter(x => tamam(x.e.id)).length;
   const OFS = [0, 60, 85, 60, 0, -60, -85, -60];
-  let html = `<div class="ustbar"><div class="rozet" title="Damla puanı">💧 ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
-    <div class="bosluk"></div><div class="ad">${esc(S.ad || S.kod)}</div><button class="ikon-btn" id="cikis" title="Çıkış">🚪</button></div>
+  let html = `<div class="ustbar">${logoHTML()}<div class="bosluk"></div><div class="rozet" title="Yazar puanı">✏️ ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
+    <button class="ikon-btn" id="cikis" title="Çıkış">🚪</button></div>
+    <div class="h-karsilama"><div class="h-metin"><small>1. HAFTA · ${esc(HAFTALAR[0].tur.toLocaleUpperCase('tr'))}</small>
+      <h1>Merhaba${S.ad ? ', ' + esc(S.ad) : ''}! ${bitenSayi === DUZ.length ? 'Artık bir yazarsın! 🎉' : bitenSayi ? 'Yazar yolculuğun sürüyor.' : 'Yazar yolculuğun başlıyor.'}</h1>
+      <p>${bitenSayi === DUZ.length ? 'Tebrikler, bu haftanın bütün adımlarını tamamladın. Artık bir hikâye yazarısın!' : `${DUZ.length} etkinlikten ${bitenSayi} tanesini bitirdin. Sıradaki adıma hazır mısın?`}</p></div>
+      ${maskot(bitenSayi === DUZ.length ? 'mutlu' : 'kalem', 'zipla')}</div>
     <div class="asama-serit">${I.asamalar.map(a => {
       const n = a.etkinlikler.filter(e => tamam(e.id)).length, t = a.etkinlikler.length;
-      return `<div class="adim ${a === aktif ? 'su-an' : ''}"><div class="cubuk"><i class="r-${a.renk}" style="width:${n / t * 100}%;box-shadow:none"></i></div>${a.ikon} ${a.no}</div>`;
+      return `<div class="adim ${a === aktif ? 'su-an' : ''}"><div class="cubuk"><i class="r-${a.renk}" style="width:${n / t * 100}%;box-shadow:none"></i></div>${a.ikon} ${esc(ADIMLAR[a.no - 1].ad)}</div>`;
     }).join('')}</div>`;
   S.ogretmen.forEach(o => {
     html += `<div class="ogretmen-mektup"><b>💌 Öğretmeninden mektup var!</b><p style="margin:8px 0 0;font-weight:600;white-space:pre-wrap">${esc(o.ogretmen_geri_bildirim)}</p></div>`;
@@ -498,7 +563,7 @@ const RENDER = {
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
-  // ── 3. aşama: Damla ile birlikte yazma ──
+  // ── 3. aşama: Kalemi ile birlikte yazma ──
   rehberliYazma(g, ek) {
     const R = { karakter: null, adim: 0, secim: {}, kendi: {} };
     const metinAl = () => {
@@ -695,7 +760,7 @@ function dersBitir() {
   app.innerHTML = `<div class="sonuc">${maskot('mutlu', 'zipla')}
     <h2>${asamaBitti ? `${D.a.ikon} ${D.a.no}. aşama tamamlandı!` : 'Etkinlik tamamlandı!'}</h2>
     <div class="buyuk-yildiz">${'⭐'.repeat(yildiz)}<span style="opacity:.2">${'⭐'.repeat(3 - yildiz)}</span></div>
-    <div class="kutucuklar"><div class="kutucuk"><small>PUAN</small><b>💧 ${xp}</b></div>
+    <div class="kutucuklar"><div class="kutucuk"><small>PUAN</small><b>✏️ ${xp}</b></div>
       ${D.toplam ? `<div class="kutucuk"><small>DOĞRU</small><b>🎯 %${Math.round(oran * 100)}</b></div>` : ''}
       ${D.enIyiSeri >= 2 ? `<div class="kutucuk"><small>EN UZUN SERİ</small><b>🔥 ${D.enIyiSeri}</b></div>` : ''}</div>
     ${asamaBitti && sonraki ? `<p style="font-size:18px">Yeni ada açıldı: <b>${sonraki.ikon} ${esc(sonraki.ad)}</b></p>` : ''}
