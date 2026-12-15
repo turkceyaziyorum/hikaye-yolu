@@ -192,6 +192,7 @@ function acilis() {
   const hedef = xs.map((x, i) => { let lo = 0, hi = L; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).x < x) lo = m; else hi = m; } return hi; });
   hedef.push(L);
   const sozler = ['1. hafta: Hikâye yazıyorum!', '2. hafta: Yeni bir metin!', '3. hafta: Yazmaya devam!', '4. hafta: Yarısını geçtim!', '5. hafta: Az kaldı!', '6. hafta: Son adım!', 'Yazar oldum! 🎉'];
+  const sonraki = f => setTimeout(() => f(performance.now()), 16);
   let t0 = null, adim = -1; const SURE = 9000;
   const kare = ts => {
     if (!app.contains(svg)) return;
@@ -208,11 +209,21 @@ function acilis() {
       balon.textContent = sozler[adim]; balon.classList.remove('pop'); void balon.offsetWidth; balon.classList.add('pop');
     }
     balon.style.transform = `translate(${px - 10}px, ${py - 170}px)`;
-    if (oran < 1) requestAnimationFrame(kare);
+    if (oran < 1) sonraki(kare);
     else { $('#ayBayrak').classList.add('yandi'); robot.classList.add('zipla'); ses('bitti'); konfeti(); setTimeout(konfeti, 900);
-      setTimeout(() => $('#aFinal').classList.add('goster'), 600); }
+      setTimeout(() => $('#aFinal').classList.add('goster'), 600);
+      setTimeout(yenidenBaslat, 4500); }
   };
-  setTimeout(() => requestAnimationFrame(kare), 900);
+  // Sona gelince birkaç saniye sonra robot başa dönüp yolculuğu yeniden yapar.
+  function yenidenBaslat() {
+    if (!app.contains(svg)) return;
+    app.querySelectorAll('.ay-d.yandi').forEach(g => g.classList.remove('yandi'));
+    $('#ayBayrak').classList.remove('yandi'); robot.classList.remove('zipla');
+    t0 = null; adim = -1; balon.textContent = 'Hadi yine başlayalım!';
+    path.style.strokeDashoffset = L;
+    setTimeout(() => sonraki(kare), 700);
+  }
+  setTimeout(() => sonraki(kare), 900);
 }
 
 // ───────────── İlerleme kuralları ─────────────
