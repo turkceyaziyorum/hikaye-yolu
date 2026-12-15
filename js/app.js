@@ -8,6 +8,11 @@ const kar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const
 const rastgele = a => a[Math.floor(Math.random() * a.length)];
 const trKucuk = s => s.toLocaleLowerCase('tr');
 const TEST = new URLSearchParams(location.search).has('test');
+// ?sifirla=1 → bu cihazdaki tüm kayıtları siler (giriş, ilerleme, yazılar), ilk kez giriyormuş gibi başlar.
+if (new URLSearchParams(location.search).has('sifirla')) {
+  Object.keys(localStorage).filter(k => k.startsWith('hy_')).forEach(k => localStorage.removeItem(k));
+  history.replaceState(null, '', location.pathname);
+}
 const OVGU = ['Harika!', 'Süper!', 'Aferin!', 'Çok iyi!', 'Mükemmel!', 'Bravo!', 'Tam isabet!'];
 const cumleSay = t => (t.match(/[^.!?…]*[a-zçğıöşüâ][^.!?…]*[.!?…]+/gi) || []).length;
 
