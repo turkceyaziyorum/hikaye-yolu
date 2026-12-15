@@ -1,0 +1,327 @@
+// 1. HAFTA İÇERİĞİ
+// Her aşama bir "ada", her etkinlik bir "ders"tir. Bir etkinlik, sırayla açılan ekranlardan oluşur.
+// Ekran türleri: bilgi, tahmin, oku, kartlar, eslestir, sirala, coktan, grupla, kelimeSec, bosluk,
+//                rehberliYazma (3. aşama), bireyselYazma (4. aşama), kontrolListesi (5. aşama)
+
+window.HY_ICERIK = {
+  hafta: 1,
+  baslik: '1. Hafta: Hikâye Yolculuğu',
+
+  // Hikâye metinleri telif nedeniyle burada tutulmaz. Supabase'teki "metinler" tablosundadır ve
+  // yalnızca geçerli bir öğrenci koduyla giriş yapıldıktan sonra yüklenir (metin_getir fonksiyonu).
+  metinler: {},
+
+  asamalar: [
+    // ───────────────────────── 1. AŞAMA ─────────────────────────
+    {
+      no: 1, ad: 'Hikâyeyi Tanıyalım', resmiAd: 'Alan bilgisi oluşturma', renk: 'gok', ikon: '💧',
+      aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
+      etkinlikler: [
+        {
+          id: '1.1', ad: 'Damla Ne Anlatırdı?', ikon: '🌊',
+          ekranlar: [
+            { tur: 'tahmin', baslik: 'Hayal et!', gorsel: '🌊💧',
+              soru: 'Bir su damlası konuşabilseydi bize hangi yolculuğunu anlatırdı?',
+              sv: 'Om en vattendroppe kunde prata, vilken resa skulle den berätta om?',
+              oneriler: ['denizden', 'buluta', 'gökyüzüne', 'yağmur olup', 'toprağa', 'çiçeğe'],
+              ipucu: 'Bir iki sözcük yazman yeter. Aşağıdaki sözcüklere dokunarak da yazabilirsin.' },
+            { tur: 'bilgi', maskot: 'mutlu',
+              metin: 'Ne güzel bir tahmin! Şimdi gerçek hikâyeyi dinleyeceğiz. Bakalım damlamız nereye gidecek?' }
+          ]
+        },
+        {
+          id: '1.2', ad: 'Sesli Hikâye ve Sözcük Kartları', ikon: '🎧',
+          ekranlar: [
+            { tur: 'oku', metin: 'damla',
+              yonerge: 'Hikâyeyi dinle ya da kendin oku. Renkli sözcüklere dokununca anlamını ve İsveççesini görürsün.' },
+            { tur: 'kartlar', baslik: 'Sözcük kartları',
+              yonerge: 'Kartlara dokun, arkasını çevir.',
+              kartlar: [
+                { tr: 'damla', sv: 'droppe', emoji: '💧' }, { tr: 'bulut', sv: 'moln', emoji: '☁️' },
+                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
+                { tr: 'toprak', sv: 'jord', emoji: '🟫' }, { tr: 'tohum', sv: 'frö', emoji: '🌰' },
+                { tr: 'kök', sv: 'rot', emoji: '🫚' }, { tr: 'filiz', sv: 'grodd', emoji: '🌱' }
+              ] },
+            { tur: 'eslestir', baslik: 'Türkçe – İsveççe eşleştir',
+              ciftler: [['bulut', 'moln'], ['yağmur', 'regn'], ['tohum', 'frö'], ['rüzgâr', 'vind'], ['toprak', 'jord']] },
+            { tur: 'sirala', baslik: 'Damlanın yolculuğu',
+              yonerge: 'Damlanın gittiği yerleri sırayla diz.',
+              ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
+              sonra: 'Fen köşesi: Suyun denizden buluta, buluttan yağmura gitmesine suyun döngüsü denir. Hikâye, bu bilgiyi bir masal gibi anlatıyor.' }
+          ]
+        },
+        {
+          id: '1.3', ad: 'Hikâye Dedektifi', ikon: '🔍',
+          ekranlar: [
+            { tur: 'bilgi', maskot: 'dedektif', metin: 'Dedektif şapkanı tak! Hikâye hakkında dört soru çözeceğiz.' },
+            { tur: 'coktan', soru: 'Metin ne hakkında?', sv: 'Vad handlar texten om?',
+              secenekler: ['Bir su damlasının denizden çiçeğe uzanan yolculuğu', 'Denizdeki balıklar', 'Bir çiftçinin bahçesi'], dogru: 0,
+              ipucu: 'Hikâyenin kahramanı kim? Nereden nereye gitti?' },
+            { tur: 'coktan', soru: 'Metnin amacı nedir?', sv: 'Vad är syftet med texten?',
+              secenekler: ['Tarif vermek', 'Bir olayı anlatıp okuru eğlendirmek ve düşündürmek', 'Haber vermek'], dogru: 1,
+              ipucu: 'Bu metin bize bir şey mi öğretiyor, yoksa bir olay mı anlatıyor?' },
+            { tur: 'coktan', soru: 'Metni kim yazmış?', sv: 'Vem har skrivit texten?',
+              secenekler: ['Bir gazeteci', 'Bir bilim insanı', 'Bir yazar; hikâye bir öykü kitabından alınmış'], dogru: 2,
+              ipucu: 'Metnin altındaki kaynak bilgisine bak: 365 Gün Öykü Serisi.' },
+            { tur: 'coktan', soru: 'Metin neden yazılmış?', sv: 'Varför har texten skrivits?',
+              secenekler: ['Çocuklara doğayı ve suyun yolculuğunu bir hikâyeyle anlatmak için', 'Bir ürünü tanıtmak için', 'Bir oyunun kurallarını anlatmak için'], dogru: 0 },
+            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Tür kartın',
+              metin: 'Bu metin bir HİKÂYE. Kahramanı bir su damlası. Okurları sen ve senin gibi çocuklar. Amacı bir olayı anlatıp bizi eğlendirmek ve düşündürmek.' }
+          ]
+        },
+        {
+          id: '1.4', ad: 'Kelime Avı', ikon: '🏹',
+          ekranlar: [
+            { tur: 'kelimeSec', metin: 'damla', adet: 3,
+              soru: 'Sence bu hikâyede en çok kullanılan üç sözcük hangisi?',
+              sv: 'Vilka tre ord tror du används mest i berättelsen?',
+              kelimeler: [
+                { etiket: 'su damlası', kok: 'damla' }, { etiket: 'bulut', kok: 'bulut' }, { etiket: 'hava', kok: 'hava' },
+                { etiket: 'tohum', kok: 'tohum' }, { etiket: 'çiçek', kok: 'çiçe' }, { etiket: 'rüzgâr', kok: 'rüzgâr' },
+                { etiket: 'yağmur', kok: 'yağmur' }, { etiket: 'toprak', kok: 'toprağ|toprak' }, { etiket: 'deniz', kok: 'deniz' },
+                { etiket: 'arkadaş', kok: 'arkadaş' }
+              ] },
+            { tur: 'grupla', baslik: 'Sözcükler bize ne söylüyor?',
+              yonerge: 'Her sözcüğü doğru kutuya koy.',
+              kutular: ['🦸 Kahraman', '📍 Yer', '⚡ Olay'],
+              ogeler: [
+                { metin: 'su damlası', kutu: 0 }, { metin: 'tohum', kutu: 0 },
+                { metin: 'deniz', kutu: 1 }, { metin: 'bulut', kutu: 1 }, { metin: 'toprak', kutu: 1 },
+                { metin: 'yağmur yağması', kutu: 2 }, { metin: 'gökyüzüne uçmak', kutu: 2 }, { metin: 'çiçek açması', kutu: 2 }
+              ] },
+            { tur: 'bilgi', maskot: 'mutlu',
+              metin: 'Süper! Sık kullanılan sözcükler bize hikâyenin kahramanını, yerini ve olayını söyler. Bir hikâyede hep bunlar vardır.' }
+          ]
+        }
+      ]
+    },
+
+    // ───────────────────────── 2. AŞAMA ─────────────────────────
+    {
+      no: 2, ad: 'Hikâyeyi Keşfedelim', resmiAd: 'Modelleme', renk: 'mor', ikon: '🧩',
+      aciklama: 'Çiftçi ve Oğulları ile bir hikâyenin nasıl kurulduğunu keşfet.',
+      etkinlikler: [
+        {
+          id: '2.1', ad: 'Hikâye Haritası', ikon: '🗺️',
+          ekranlar: [
+            { tur: 'oku', metin: 'ciftci', yonerge: 'Yeni hikâyemizi dinle ya da oku.' },
+            { tur: 'grupla', baslik: 'Hikâyenin üç bölümü',
+              yonerge: 'Her kartı hikâyenin doğru bölümüne koy.',
+              kutular: ['🏠 Serim', '🌋 Düğüm', '🌈 Çözüm'],
+              kutuAciklama: ['Kahramanları, yeri ve zamanı tanıtır; sorunu sezdirir.', 'Sorunun büyüdüğü, merak uyandıran bölümdür.', 'Sorun çözülür, kahramanların son durumu anlatılır.'],
+              ogeler: [
+                { metin: 'Uzak bir ülkede yaşlı bir çiftçi ve dört oğlu yaşarmış.', kutu: 0 },
+                { metin: 'Oğulları her gün kavga eder, babalarını dinlemezlermiş.', kutu: 0 },
+                { metin: 'Baba bir plan yapmış ve oğullarından birer çubuk getirmelerini istemiş.', kutu: 1 },
+                { metin: 'Kardeşler bağlı çubukları kıramamışlar.', kutu: 1 },
+                { metin: 'Baba onlara birlikte olmanın gücünü anlatmış.', kutu: 2 },
+                { metin: 'Kardeşler hatalarını anlamış ve bir daha kavga etmemişler.', kutu: 2 }
+              ] },
+            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Hikâyenin iskeleti',
+              metin: 'SERİM: kim, nerede, ne zaman? DÜĞÜM: sorun büyüyor, merak ediyoruz. ÇÖZÜM: sorun çözülüyor. Her hikâyede bu üç bölüm vardır.' }
+          ]
+        },
+        {
+          id: '2.2', ad: 'Sahne Sıralama', ikon: '🎬',
+          ekranlar: [
+            { tur: 'sirala', baslik: 'Sahneleri sırala',
+              yonerge: 'Hikâyedeki olayları oluş sırasına göre diz.',
+              ogeler: ['😠 Kardeşler kavga ediyor.', '🪵 Oğullar birer çubuk getiriyor.', '🪢 Baba çubukları iple bağlıyor.',
+                       '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'] },
+            { tur: 'tahmin', baslik: 'Bir sahneyi anlat', gorsel: '🤝',
+              soru: 'Son sahneyi bir cümleyle anlat. Kardeşler o günden sonra neler yapmış olabilir?',
+              sv: 'Beskriv den sista scenen med en mening.',
+              oneriler: ['O günden sonra', 'birlikte', 'yardım etmişler', 'oyun oynamışlar', 'çiftlikte'] }
+          ]
+        },
+        {
+          id: '2.3', ad: 'Unsur Kartı', ikon: '🃏',
+          ekranlar: [
+            { tur: 'grupla', baslik: 'İki hikâyeyi karşılaştır',
+              yonerge: 'Her kart hangi hikâyeye ait?',
+              kutular: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'],
+              ogeler: [
+                { metin: 'Kahraman: bir su damlası', kutu: 0 }, { metin: 'Kahraman: yaşlı çiftçi ve dört oğlu', kutu: 1 },
+                { metin: 'Yer: deniz, gökyüzü, toprak', kutu: 0 }, { metin: 'Yer: uzak bir ülkedeki çiftlik', kutu: 1 },
+                { metin: 'Zaman: bir gün öğlen', kutu: 0 }, { metin: 'Zaman: bir zamanlar', kutu: 1 },
+                { metin: 'Sorun: yağmur olma hayali', kutu: 0 }, { metin: 'Sorun: kardeşlerin kavgası', kutu: 1 },
+                { metin: 'Çözüm: tohumla buluşup çiçek olur', kutu: 0 }, { metin: 'Çözüm: kardeşler birlik olur', kutu: 1 }
+              ] },
+            { tur: 'coktan', soru: 'İki hikâyede de olan şey hangisi?', sv: 'Vad finns i båda berättelserna?',
+              secenekler: ['Konuşan hayvanlar', 'Serim, düğüm ve çözüm', 'Bir kral ve bir prenses'], dogru: 1 },
+            { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi dersi veriyor?', sv: 'Vad lär oss berättelsen?',
+              secenekler: ['Birlikte olursak daha güçlü oluruz.', 'Çubuklar her zaman kırılır.', 'Çiftlikte çok hayvan olmalı.'], dogru: 0 }
+          ]
+        },
+        {
+          id: '2.4', ad: '-dı mı, -mış mı?', ikon: '⏳',
+          ekranlar: [
+            { tur: 'bilgi', maskot: 'dusunen', baslik: 'İki hikâye, iki anlatım',
+              metin: 'Küçük Su Damlası: “Hava ısındı.” → Olanları görmüş gibi anlatıyor (-dı). Çiftçi ve Oğulları: “Bir çiftçi yaşarmış.” → Duyduğunu anlatıyor, masal gibi (-mış).' },
+            { tur: 'grupla', baslik: 'Cümleleri ayır',
+              yonerge: 'Her cümleyi doğru kutuya koy.',
+              kutular: ['👀 Gördüm, biliyorum (-dı)', '👂 Duydum, anlatılıyor (-mış)'],
+              ogeler: [
+                { metin: 'Hava ısındı.', kutu: 0 }, { metin: 'Bulut doldu.', kutu: 0 }, { metin: 'Tohum kök saldı.', kutu: 0 },
+                { metin: 'Su damlası buluta girdi.', kutu: 0 },
+                { metin: 'Baba bir plan yapmış.', kutu: 1 }, { metin: 'Çocuklar bahçeye koşmuşlar.', kutu: 1 },
+                { metin: 'Çiftçinin dört oğlu varmış.', kutu: 1 }, { metin: 'Kardeşler barışmışlar.', kutu: 1 }
+              ] },
+            { tur: 'coktan', soru: 'Masallar çoğunlukla nasıl anlatılır?', sv: 'Hur berättas sagor oftast?',
+              secenekler: ['-mış ile: “Bir varmış, bir yokmuş…”', '-acak ile: “Yarın gidecek…”', '-ıyor ile: “Şimdi gidiyor…”'], dogru: 0 }
+          ]
+        },
+        {
+          id: '2.5', ad: 'Sıralama Sözcükleri', ikon: '🔢',
+          ekranlar: [
+            { tur: 'grupla', baslik: 'Zaman sözcükleri',
+              yonerge: 'Bu sözcükler hikâyenin neresinde kullanılır?',
+              kutular: ['🚀 Başlarken', '➡️ Olayları sıralarken', '🏁 Bitirirken'],
+              ogeler: [
+                { metin: 'Bir zamanlar', kutu: 0 }, { metin: 'Bir gün', kutu: 0 }, { metin: 'Günlerden bir gün', kutu: 0 },
+                { metin: 'Önce', kutu: 1 }, { metin: 'Sonra', kutu: 1 }, { metin: 'Ardından', kutu: 1 },
+                { metin: 'Sonunda', kutu: 2 }, { metin: 'O günden sonra', kutu: 2 }
+              ] },
+            { tur: 'bosluk', baslik: 'Hikâyeyi tamamla',
+              yonerge: 'Boşluğa dokun, sonra doğru sözcüğü seç.',
+              parcalar: ['', ' küçük bir kedi yolunu kaybetmiş. ', ' çok korkmuş. ', ' bir kuş ona yardım etmek istemiş. ', ' kedi evini bulmuş. ', ' kuşla kedi en iyi arkadaş olmuşlar.'],
+              cevaplar: ['Bir zamanlar', 'Önce', 'Sonra', 'Sonunda', 'O günden sonra'] }
+          ]
+        },
+        {
+          id: '2.6', ad: 'Konuşma Cümleleri', ikon: '💬',
+          ekranlar: [
+            { tur: 'bilgi', maskot: 'dusunen', baslik: 'Kahramanlar konuşunca',
+              metin: 'Birinin söylediği sözü tırnak içine alırız: Baba, “Haydi, bu çubukları kırın!” dedi. Sözün sonunda nokta, soru ya da ünlem işareti olur.' },
+            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
+              secenekler: ['Baba haydi bu çubukları kırın dedi.', 'Baba, “Haydi, bu çubukları kırın!” dedi.', 'Baba “haydi bu çubukları kırın” dedi'], dogru: 1 },
+            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
+              secenekler: ['Su damlası, “Nereye gidiyoruz acaba?” diye sordu.', 'Su damlası nereye gidiyoruz acaba diye sordu.', 'Su damlası, “nereye gidiyoruz acaba.” diye sordu.'], dogru: 0 },
+            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
+              secenekler: ['Çocuklar, “baba bu çok kolay” demişler.', 'Çocuklar baba, bu çok kolay demişler.', 'Çocuklar, “Baba, bu çok kolay!” demişler.'], dogru: 2 },
+            { tur: 'bilgi', maskot: 'mutlu',
+              metin: 'Harika! Kendi hikâyende kahramanlarını konuşturursan tırnak işaretlerini unutma.' }
+          ]
+        }
+      ]
+    },
+
+    // ───────────────────────── 3. AŞAMA ─────────────────────────
+    {
+      no: 3, ad: 'Birlikte Yazalım', resmiAd: 'Birlikte yazma', renk: 'gunes', ikon: '🤝',
+      aciklama: 'Damla ile birlikte adım adım bir hikâye yaz.',
+      etkinlikler: [
+        {
+          id: '3.1', ad: 'Damla ile Hikâye Atölyesi', ikon: '✍️',
+          ekranlar: [
+            { tur: 'rehberliYazma',
+              karakterler: [
+                { id: 'kar', ad: 'Yolunu kaybeden kar tanesi', emoji: '❄️' },
+                { id: 'kus', ad: 'Uçmayı bilmeyen yavru kuş', emoji: '🐦' },
+                { id: 'sincap', ad: 'Ormandaki küçük sincap', emoji: '🐿️' }
+              ],
+              adimlar: [
+                { ad: 'Plan yap', ikon: '📝', soru: 'Hikâyemizi kimin için yazıyoruz?',
+                  secenekler: { hepsi: ['Bu hikâyeyi küçük kardeşlerimiz için yazıyoruz.', 'Bu hikâyeyi sınıf arkadaşlarımız için yazıyoruz.', 'Bu hikâyeyi ailemiz için yazıyoruz.'] }, plan: true },
+                { ad: 'Serim', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
+                  baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
+                  secenekler: {
+                    kar: ['Bir zamanlar, karlı bir dağda Pamuk adında küçük bir kar tanesi yaşarmış.', 'Pamuk çok meraklıymış ve dağın aşağısını görmek istermiş.'],
+                    kus: ['Bir zamanlar, yüksek bir ağaçta Cik adında küçük bir kuş yaşarmış.', 'Bütün kardeşleri uçabiliyormuş ama Cik bir türlü uçamıyormuş.'],
+                    sincap: ['Bir zamanlar, büyük bir ormanda Fındık adında küçük bir sincap yaşarmış.', 'Fındık kış için yiyecek toplamayı hiç sevmezmiş.']
+                  } },
+                { ad: 'Düğüm', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.',
+                  baslatici: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'],
+                  secenekler: {
+                    kar: ['Ama bir gün güçlü bir rüzgâr esmiş ve Pamuk’u uzaklara savurmuş.', 'Pamuk bir şehrin ortasına düşmüş. Yolunu kaybetmiş ve çok korkmuş.'],
+                    kus: ['Ama bir gün annesi yiyecek aramaya gitmiş ve büyük bir fırtına çıkmış.', 'Dal sallanmaya başlamış. Cik çok korkmuş, çünkü yuvası düşmek üzereymiş.'],
+                    sincap: ['Ama bir gün kar yağmaya başlamış ve her yer bembeyaz olmuş.', 'Fındık’ın hiç yiyeceği yokmuş. Karnı çok acıkmış.']
+                  } },
+                { ad: 'Çözüm', ikon: '🌈', soru: 'Sorun nasıl çözüldü? Kahramanımız ne öğrendi?',
+                  baslatici: ['Sonunda…', 'O günden sonra…', 'Artık…'],
+                  secenekler: {
+                    kar: ['Sonunda küçük bir kız Pamuk’u avucuna almış ve onu bir kardan adamın burnuna koymuş.', 'Pamuk artık yalnız değilmiş. Yeni yerinde çok mutluymuş.'],
+                    kus: ['Sonunda Cik kanatlarını açmış ve ilk kez uçmuş!', 'O günden sonra Cik korkularıyla cesurca yüzleşmiş.'],
+                    sincap: ['Sonunda arkadaşları Fındık ile yiyeceklerini paylaşmışlar.', 'O günden sonra Fındık her sonbahar çalışkan bir sincap olmuş.']
+                  } },
+                { ad: 'Başlık', ikon: '🏷️', soru: 'Hikâyemize bir başlık seçelim.',
+                  secenekler: {
+                    kar: ['Pamuk’un Büyük Yolculuğu', 'Yolunu Kaybeden Kar Tanesi'],
+                    kus: ['Cik Uçmayı Öğreniyor', 'Fırtınadaki Küçük Kuş'],
+                    sincap: ['Fındık ve Kış', 'Paylaşan Arkadaşlar']
+                  }, baslik: true },
+                { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true,
+                  sorular: ['Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
+              ] }
+          ]
+        }
+      ]
+    },
+
+    // ───────────────────────── 4. AŞAMA ─────────────────────────
+    {
+      no: 4, ad: 'Hikâyeni Yaz', resmiAd: 'Bireysel yazma', renk: 'mercan', ikon: '✏️',
+      aciklama: 'Bir resim seç ve kendi hikâyeni yaz.',
+      etkinlikler: [
+        {
+          id: '4.1', ad: 'Resmini Seç, Hikâyeni Yaz', ikon: '🖼️',
+          ekranlar: [
+            { tur: 'bireyselYazma', hedefCumle: 8,
+              resimler: [
+                { id: 'yaprak', ad: 'Son Yaprak', sahne: '🌳🍂💨🐿️',
+                  aciklama: 'Sonbaharda rüzgârlı bir günde, ağacın dalında tek başına kalmış sarı bir yaprak. Yerde başka yapraklar ve bir sincap.',
+                  sorular: ['Yaprak neden dalda tek başına kalmış?', 'Rüzgâr onu nereye götürecek?', 'Yolda kiminle karşılaşacak?'],
+                  sozcukler: [['yaprak', 'löv'], ['dal', 'gren'], ['rüzgâr', 'vind'], ['sonbahar', 'höst'], ['sincap', 'ekorre'], ['uçmak', 'flyga']] },
+                { id: 'kopek', ad: 'Parktaki Yavru Köpek', sahne: '🌨️🪑🐶👧',
+                  aciklama: 'Karlı bir parkta bankın altında titreyen, boynunda kırmızı tasma olan küçük bir köpek. Uzakta eldivenli bir çocuk.',
+                  sorular: ['Köpek nereden gelmiş?', 'Çocuk onu fark edecek mi?', 'Köpek evine nasıl dönecek?'],
+                  sozcukler: [['yavru köpek', 'valp'], ['park', 'park'], ['bank', 'bänk'], ['titremek', 'darra'], ['tasma', 'halsband'], ['sahip', 'ägare']] },
+                { id: 'kizak', ad: 'Kırık Kızak', sahne: '⛰️🛷💥👦👧',
+                  aciklama: 'Karla kaplı bir tepede, kırık bir kızağın başında üzgün duran iki kardeş. Arkada kızakla kayan çocuklar.',
+                  sorular: ['Kızak nasıl kırıldı?', 'Kardeşler kavga mı edecek, birlikte bir çözüm mü bulacak?', 'Hikâye nasıl bitecek?'],
+                  sozcukler: [['kızak', 'pulka'], ['tepe', 'backe'], ['kar', 'snö'], ['kırılmak', 'gå sönder'], ['kardeş', 'syskon'], ['tamir etmek', 'laga']] }
+              ],
+              adimlar: [
+                { ad: 'Plan yap', ikon: '📝', anahtar: 'plan',
+                  sorular: ['Kimin için ve neden yazıyorsun?', 'Hikâyen ne hakkında olacak?'],
+                  baslaticilar: ['Bu hikâye … hakkında.', 'Bu hikâyeyi … için yazıyorum.'] },
+                { ad: 'Serim', ikon: '🏠', anahtar: 'serim',
+                  sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'],
+                  baslaticilar: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'] },
+                { ad: 'Düğüm', ikon: '🌋', anahtar: 'dugum',
+                  sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'],
+                  baslaticilar: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'] },
+                { ad: 'Çözüm', ikon: '🌈', anahtar: 'cozum',
+                  sorular: ['Sorun nasıl çözüldü?', 'Kahramanının son durumu ne?'],
+                  baslaticilar: ['Sonunda…', 'O günden sonra…', 'Artık…'] },
+                { ad: 'Başlık', ikon: '🏷️', anahtar: 'baslik', tekSatir: true,
+                  sorular: ['Hikâyene merak uyandıran bir başlık bul.'], baslaticilar: [] }
+              ] }
+          ]
+        }
+      ]
+    },
+
+    // ───────────────────────── 5. AŞAMA ─────────────────────────
+    {
+      no: 5, ad: 'Hikâyemi Kontrol Ediyorum', resmiAd: 'Yansıtma', renk: 'yaprak', ikon: '🔎',
+      aciklama: 'Hikâyeni kontrol et ve öğretmenine gönder.',
+      etkinlikler: [
+        {
+          id: '5.1', ad: 'Kontrol Editörü', ikon: '✅',
+          ekranlar: [
+            { tur: 'kontrolListesi',
+              bolumler: [
+                { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Serimde kahramanımı, yeri ve zamanı tanıttım.', 'Düğümde kahramanımın başına gelen sorunu anlattım.', 'Çözümde sorunun nasıl çözüldüğünü anlattım.', 'Hikâyem seçtiğim resme uygun.'] },
+                { ad: 'Anlam bütünlüğü', maddeler: ['Olayları sırasıyla anlattım.', 'Sıralama sözcükleri kullandım (önce, sonra, bir gün, sonunda…).', 'Hikâyemi baştan sona bir kez daha okudum.'] },
+                { ad: 'Dil ve anlatım', maddeler: ['Hikâyemin her yerinde aynı zamanı kullandım (-dı ya da -mış).', 'Aynı sözcüğü çok tekrar etmedim.', 'Eksik ya da yanlış yazılmış sözcükleri düzelttim.'] },
+                { ad: 'Yazım ve noktalama', maddeler: ['Cümlelerime büyük harfle başladım.', 'Kişi ve yer adlarını büyük harfle yazdım.', 'Cümlelerimin sonuna nokta, soru işareti ya da ünlem koydum.', 'Konuşma cümlelerini tırnak içinde yazdım.', 'Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullandım.'] },
+                { ad: 'Sözcük, görsel ve ses', maddeler: ['Hikâyeme resmimi ekledim.', 'Hikâyemi sesli okuyup dinledim.'] }
+              ],
+              tamamla: ['Hikâyemde en çok beğendiğim bölüm … çünkü …', 'Bir dahaki hikâyemde … daha iyi yapmak istiyorum.'] }
+          ]
+        }
+      ]
+    }
+  ]
+};
