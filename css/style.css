@@ -375,3 +375,4 @@ body.genis #app { max-width: 1240px; }
 .maskot .anten { animation: anten 1.2s ease-in-out infinite alternate; }
 @keyframes anten { to { fill: #FFC53D; } }
 @media (max-width: 700px) { .acilis { padding: 16px; } .a-sahne { min-height: 240px; } .a-robot, .a-robot .maskot { width: 60px; } }
+.a-ses { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #fff; color: var(--ana); border: 2px solid #DCEBE5; border-radius: 999px; padding: 8px 18px; font-size: 16px; animation: anten 1s ease-in-out infinite alternate; }

@@ -94,6 +94,8 @@ let AC;
 function ses(tur) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    // Tarayıcı sesi henüz açmadıysa notaları biriktirme; biriken sesler sonra topluca çalıp görüntüyle uyumsuz olur.
+    if (AC.state !== 'running') { AC.resume(); return; }
     const notalar = { dogru: [[660, 0], [880, .09]], yanlis: [[230, 0], [170, .13]], bitti: [[523, 0], [659, .11], [784, .22], [1047, .33]], tik: [[520, 0]] }[tur];
     notalar.forEach(([f, t]) => {
       const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + t;
@@ -177,12 +179,15 @@ function acilis() {
         <g id="ayBayrak" class="ay-bayrak"><line x1="1000" y1="110" x2="1000" y2="40" stroke="#1E3A34" stroke-width="4"/><path d="M1000 42 L1036 54 L1000 66 Z" fill="#EE6C2D"/><text x="985" y="140">🏆</text></g>
       </svg>
       <div class="a-robot" id="aRobot">${maskot('kalem')}</div>
-      <div class="a-balon" id="aBalon">Hadi başlayalım!</div>
+      <div class="a-balon" id="aBalon">Hadi başlayalım!</div><button class="a-ses" id="aSes">🔊 Sesi açmak için dokun</button>
     </div>
     <div class="a-final" id="aFinal"><h2>🎉 Tebrikler, artık bir yazarsın! 🎉</h2><p>Şimdi sıra sende. Yolculuğa ilk haftadan başla.</p>
       <button class="btn" id="aBasla">Yolculuğa başla →</button></div>
   </div>`;
   const bitir = () => { localStorage.setItem('hy_acilis', '1'); giris(true); };
+  // Tarayıcılar sesi ancak bir dokunuştan sonra açar: ilk dokunuşta sesi aç, ipucunu gizle.
+  const sesAc = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} const i = $('#aSes'); if (i) i.remove(); };
+  app.querySelector('.acilis').addEventListener('pointerdown', sesAc, { once: true });
   $('#aGec').onclick = bitir; $('#aBasla').onclick = bitir;
   const svg = app.querySelector('.a-yol'), robot = $('#aRobot'), balon = $('#aBalon'), path = $('#ayOn');
   const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
