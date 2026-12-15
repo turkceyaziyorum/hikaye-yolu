@@ -128,27 +128,86 @@ function bilgiKutusu(html, sure = 3500) {
   setTimeout(() => d.remove(), sure);
 }
 
-// ───────────── Maskot: Kalemi (yazar arkadaşı) ─────────────
+// ───────────── Maskot: Yazbot (sevimli yazar robot) ─────────────
 function maskot(mod = 'mutlu', ek = '') {
+  const K = '#1E3A34';
   const agiz = mod === 'uzgun'
-    ? '<path d="M50 92 Q60 85 70 92" stroke="#1E3A34" stroke-width="4" fill="none" stroke-linecap="round"/>'
-    : '<path d="M49 86 Q60 98 71 86 Z" stroke="#1E3A34" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/>';
+    ? `<path d="M50 82 Q60 76 70 82" stroke="#7CF0D8" stroke-width="4" fill="none" stroke-linecap="round"/>`
+    : `<path d="M49 77 Q60 87 71 77" stroke="#7CF0D8" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   const ekstra = mod === 'dedektif'
-    ? '<g transform="translate(94 96)"><line x1="8" y1="8" x2="20" y2="20" stroke="#7a5a2f" stroke-width="7" stroke-linecap="round"/><circle r="12" fill="#e9f6ff" fill-opacity=".85" stroke="#7a5a2f" stroke-width="5"/></g>'
-    : mod === 'dusunen' ? '<text x="92" y="40" font-size="28" font-weight="900" fill="#EE6C2D" font-family="Nunito">?</text>'
-    : mod === 'kalem' ? '<g transform="translate(96 96)"><rect x="-10" y="-14" width="22" height="28" rx="3" fill="#fff" stroke="#1E3A34" stroke-width="2.5"/><line x1="-5" y1="-6" x2="7" y2="-6" stroke="#13806F" stroke-width="2.5"/><line x1="-5" y1="0" x2="7" y2="0" stroke="#13806F" stroke-width="2.5"/><line x1="-5" y1="6" x2="3" y2="6" stroke="#13806F" stroke-width="2.5"/></g>' : '';
-  return `<svg class="maskot ${ek}" viewBox="0 0 120 150" aria-label="Kalemi">
-    <rect x="30" y="8" width="60" height="22" rx="10" fill="#FF8FA3" stroke="#1E3A34" stroke-width="3"/>
-    <rect x="30" y="26" width="60" height="12" fill="#C9CED6" stroke="#1E3A34" stroke-width="3"/>
-    <path d="M30 38 H90 V112 L60 142 L30 112 Z" fill="#FFC53D" stroke="#1E3A34" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M50 38 V118 M70 38 V118" stroke="#F0A818" stroke-width="3"/>
-    <path d="M44 126 L60 142 L76 126 Q60 120 44 126 Z" fill="#F6D9B0" stroke="#1E3A34" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M55 137 L60 142 L65 137 Z" fill="#1E3A34"/>
-    <circle cx="49" cy="70" r="8.5" fill="#fff" stroke="#1E3A34" stroke-width="2"/><circle cx="71" cy="70" r="8.5" fill="#fff" stroke="#1E3A34" stroke-width="2"/>
-    <circle cx="50.5" cy="72" r="4.4" fill="#1E3A34"/><circle cx="72.5" cy="72" r="4.4" fill="#1E3A34"/>
-    <circle cx="52" cy="70" r="1.4" fill="#fff"/><circle cx="74" cy="70" r="1.4" fill="#fff"/>
-    <ellipse cx="40" cy="84" rx="5" ry="3" fill="#FF8FA3" opacity=".8"/><ellipse cx="80" cy="84" rx="5" ry="3" fill="#FF8FA3" opacity=".8"/>
-    ${agiz}${ekstra}</svg>`;
+    ? '<g transform="translate(100 104)"><line x1="8" y1="8" x2="18" y2="18" stroke="#7a5a2f" stroke-width="7" stroke-linecap="round"/><circle r="11" fill="#e9f6ff" fill-opacity=".85" stroke="#7a5a2f" stroke-width="5"/></g>'
+    : mod === 'dusunen' ? '<text x="96" y="34" font-size="28" font-weight="900" fill="#EE6C2D" font-family="Nunito">?</text>'
+    : mod === 'kalem' ? `<g transform="translate(102 112) rotate(30)"><rect x="-4" y="-22" width="8" height="30" rx="2" fill="#FFC53D" stroke="${K}" stroke-width="2"/><path d="M-4 8 L0 17 L4 8 Z" fill="#F6D9B0" stroke="${K}" stroke-width="2"/></g>` : '';
+  return `<svg class="maskot ${ek}" viewBox="0 0 120 150" aria-label="Yazbot">
+    <line x1="60" y1="22" x2="60" y2="8" stroke="${K}" stroke-width="3"/><circle class="anten" cx="60" cy="7" r="6" fill="#EE6C2D" stroke="${K}" stroke-width="2.5"/>
+    <rect x="14" y="44" width="10" height="22" rx="5" fill="#EE6C2D" stroke="${K}" stroke-width="2.5"/><rect x="96" y="44" width="10" height="22" rx="5" fill="#EE6C2D" stroke="${K}" stroke-width="2.5"/>
+    <rect x="22" y="22" width="76" height="68" rx="26" fill="#F4F7F6" stroke="${K}" stroke-width="3"/>
+    <rect x="32" y="36" width="56" height="44" rx="18" fill="#1E3A34"/>
+    <ellipse cx="47" cy="56" rx="6" ry="8" fill="#7CF0D8"/><ellipse cx="73" cy="56" rx="6" ry="8" fill="#7CF0D8"/>
+    <circle cx="49" cy="53" r="2" fill="#fff"/><circle cx="75" cy="53" r="2" fill="#fff"/>
+    ${agiz}
+    <ellipse cx="34" cy="74" rx="4" ry="2.5" fill="#FF8FA3" opacity=".8"/><ellipse cx="86" cy="74" rx="4" ry="2.5" fill="#FF8FA3" opacity=".8"/>
+    <rect x="34" y="94" width="52" height="40" rx="16" fill="#F4F7F6" stroke="${K}" stroke-width="3"/>
+    <rect x="47" y="104" width="26" height="14" rx="5" fill="#13806F"/><circle cx="60" cy="111" r="3" fill="#7CF0D8"/>
+    <rect x="26" y="98" width="10" height="26" rx="5" fill="#F4F7F6" stroke="${K}" stroke-width="2.5"/><rect x="84" y="98" width="10" height="26" rx="5" fill="#F4F7F6" stroke="${K}" stroke-width="2.5"/>
+    <rect x="42" y="132" width="13" height="12" rx="4" fill="#EE6C2D" stroke="${K}" stroke-width="2.5"/><rect x="65" y="132" width="13" height="12" rx="4" fill="#EE6C2D" stroke="${K}" stroke-width="2.5"/>
+    ${ekstra}</svg>`;
+}
+
+// ───────────── Açılış: 6 haftalık yazar yolculuğu ─────────────
+function acilis() {
+  document.body.classList.add('genis');
+  const xs = [70, 230, 390, 550, 710, 870], ys = [250, 170, 250, 170, 250, 170];
+  const yol = `M10 290 ` + xs.map((x, i) => `L${x} ${ys[i]}`).join(' ') + ' L1010 110';
+  app.innerHTML = `<div class="acilis">
+    <div class="a-ust">${logoHTML()}<button class="a-gec" id="aGec">Geç ›</button></div>
+    <div class="a-baslik"><div class="k-ust-yazi"><span class="nokta"></span>YAZARLIK ATÖLYESİ</div>
+      <h1>Yazarlık Atölyesine <em>hoş geldin!</em></h1>
+      <p>Yazar olma yolculuğuna başlıyoruz. <b>6 haftayı</b> tamamla, gerçek bir yazar ol!</p></div>
+    <div class="a-sahne">
+      <svg class="a-yol" viewBox="0 0 1040 340" preserveAspectRatio="xMidYMid meet">
+        <path d="${yol}" class="ay-arka"/><path d="${yol}" class="ay-on" id="ayOn"/>
+        ${xs.map((x, i) => `<g class="ay-d" id="ayd${i}"><circle cx="${x}" cy="${ys[i]}" r="30"/><text x="${x}" y="${ys[i] + 7}">${i + 1}</text>
+          <text class="ay-ad" x="${x}" y="${ys[i] + 62}">${i + 1}. Hafta</text></g>`).join('')}
+        <g id="ayBayrak" class="ay-bayrak"><line x1="1000" y1="110" x2="1000" y2="40" stroke="#1E3A34" stroke-width="4"/><path d="M1000 42 L1036 54 L1000 66 Z" fill="#EE6C2D"/><text x="985" y="140">🏆</text></g>
+      </svg>
+      <div class="a-robot" id="aRobot">${maskot('kalem')}</div>
+      <div class="a-balon" id="aBalon">Hadi başlayalım!</div>
+    </div>
+    <div class="a-final" id="aFinal"><h2>🎉 Tebrikler, artık bir yazarsın! 🎉</h2><p>Şimdi sıra sende. Yolculuğa ilk haftadan başla.</p>
+      <button class="btn" id="aBasla">Yolculuğa başla →</button></div>
+  </div>`;
+  const bitir = () => { localStorage.setItem('hy_acilis', '1'); giris(true); };
+  $('#aGec').onclick = bitir; $('#aBasla').onclick = bitir;
+  const svg = app.querySelector('.a-yol'), robot = $('#aRobot'), balon = $('#aBalon'), path = $('#ayOn');
+  const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  const nokta = (x, y) => { const r = svg.getBoundingClientRect(), s = Math.min(r.width / 1040, r.height / 340), ox = (r.width - 1040 * s) / 2, oy = (r.height - 340 * s) / 2;
+    return [ox + x * s, oy + y * s, s]; };
+  // her haftanın yol üzerindeki uzunluk noktasını bul
+  const hedef = xs.map((x, i) => { let lo = 0, hi = L; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).x < x) lo = m; else hi = m; } return hi; });
+  hedef.push(L);
+  const sozler = ['1. hafta: Hikâye yazıyorum!', '2. hafta: Yeni bir metin!', '3. hafta: Yazmaya devam!', '4. hafta: Yarısını geçtim!', '5. hafta: Az kaldı!', '6. hafta: Son adım!', 'Yazar oldum! 🎉'];
+  let t0 = null, adim = -1; const SURE = 9000;
+  const kare = ts => {
+    if (!app.contains(svg)) return;
+    if (t0 === null) t0 = ts;
+    const oran = Math.min(1, (ts - t0) / SURE), uz = oran * L, p = path.getPointAtLength(uz);
+    path.style.strokeDashoffset = L - uz;
+    const [px, py, s] = nokta(p.x, p.y);
+    robot.style.transform = `translate(${px - 45}px, ${py - 118}px)`;
+    const yeni = hedef.findIndex(h => uz < h - 1); const gecilen = yeni === -1 ? 6 : yeni;
+    if (gecilen > adim + 1 || (gecilen === adim + 1 && gecilen > 0 && adim < gecilen - 1)) {}
+    while (adim < gecilen - 1 || (oran >= 1 && adim < 6)) {
+      adim++;
+      if (adim < 6) { $('#ayd' + adim).classList.add('yandi'); ses('dogru'); }
+      balon.textContent = sozler[adim]; balon.classList.remove('pop'); void balon.offsetWidth; balon.classList.add('pop');
+    }
+    balon.style.transform = `translate(${px - 10}px, ${py - 170}px)`;
+    if (oran < 1) requestAnimationFrame(kare);
+    else { $('#ayBayrak').classList.add('yandi'); robot.classList.add('zipla'); ses('bitti'); konfeti(); setTimeout(konfeti, 900);
+      setTimeout(() => $('#aFinal').classList.add('goster'), 600); }
+  };
+  setTimeout(() => requestAnimationFrame(kare), 900);
 }
 
 // ───────────── İlerleme kuralları ─────────────
@@ -182,8 +241,9 @@ function yolculukSVG() {
 }
 
 // ───────────── Karşılama ve giriş ─────────────
-function giris() {
+function giris(acilisGecildi = false) {
   const kayitli = localStorage.getItem('hy_kod');
+  if (!kayitli && !acilisGecildi) { acilis(); return; }
   if (kayitli) { S.kod = kayitli; S.ad = localStorage.getItem('hy_ad') || ''; yukleYerel(); harita(); senkron().then(ok => ok && !D && harita()); return; }
   document.body.classList.add('genis');
   app.innerHTML = `
@@ -199,6 +259,7 @@ function giris() {
         <button class="btn" id="gir">Yolculuğa başla →</button>
       </div>
       <div class="hata" id="hata"></div>
+      <button class="a-tekrar" id="aTekrar">▶ Yolculuğu tekrar izle</button>
       <div class="k-rozetler"><span>✓ Kendi hızında</span><span>✓ Türkçe ve İsveççe destek</span><span>✓ Sesli okuma</span></div>
     </div>
     <div class="k-sag">
@@ -234,6 +295,7 @@ function giris() {
     yukleYerel(); await senkron(); ses('bitti'); harita();
   };
   $('#gir').onclick = gir; $('#kod').onkeydown = e => { if (e.key === 'Enter') gir(); };
+  $('#aTekrar').onclick = acilis;
   $('#ustGir').onclick = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); $('#kod').focus(); };
 }
 

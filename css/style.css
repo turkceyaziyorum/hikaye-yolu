@@ -333,3 +333,45 @@ body.genis #app { max-width: 1240px; }
   .k-kart { min-height: 330px; }
   .k-balon { position: relative; top: 0; right: 0; margin-left: auto; }
 }
+/* ═════════ Açılış animasyonu ═════════ */
+.acilis { min-height: 100vh; display: flex; flex-direction: column; padding: 20px 32px 30px; position: relative; overflow: hidden; }
+.a-ust { display: flex; justify-content: space-between; align-items: center; }
+.a-gec { background: none; color: #5C716C; font-size: 17px; padding: 8px 14px; border-radius: 12px; }
+.a-gec:hover { background: #ECEBE5; }
+.a-baslik { text-align: center; margin-top: 18px; }
+.a-baslik .k-ust-yazi { justify-content: center; }
+.a-baslik h1 { font-family: var(--baslik); font-size: clamp(36px, 5vw, 62px); letter-spacing: -2px; margin: 16px 0 8px; line-height: 1.05; }
+.a-baslik h1 em { font-style: normal; color: var(--vurgu); }
+.a-baslik p { font-size: 21px; color: #4B635D; margin: 0; font-weight: 600; }
+.a-baslik p b { color: var(--ana); }
+.a-sahne { position: relative; flex: 1; min-height: 320px; margin-top: 10px; }
+.a-yol { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ay-arka { fill: none; stroke: #DCEBE5; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+.ay-on { fill: none; stroke: var(--ana); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.ay-d circle { fill: #fff; stroke: #BFD9CF; stroke-width: 4; transition: fill .3s, stroke .3s; }
+.ay-d text { text-anchor: middle; font-family: Nunito; font-weight: 900; font-size: 22px; fill: #9DB3AC; }
+.ay-d .ay-ad { font-size: 17px; }
+.ay-d.yandi circle { fill: var(--ana); stroke: var(--ana-k); animation: ayPop .5s; transform-box: fill-box; transform-origin: center; }
+.ay-d.yandi text { fill: #fff; } .ay-d.yandi .ay-ad { fill: var(--koyu); }
+@keyframes ayPop { 50% { transform: scale(1.35); } }
+.ay-bayrak { opacity: .35; transition: opacity .4s; } .ay-bayrak.yandi { opacity: 1; }
+.ay-bayrak text { font-size: 30px; }
+.a-robot { position: absolute; left: 0; top: 0; width: 90px; will-change: transform; }
+.a-robot .maskot { width: 90px; height: auto; animation: robotYuru .45s ease-in-out infinite alternate; }
+.a-robot.zipla .maskot { animation: robotZipla .6s ease-in-out infinite alternate; }
+@keyframes robotYuru { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-4px); } }
+@keyframes robotZipla { from { transform: translateY(0); } to { transform: translateY(-22px); } }
+.a-balon { position: absolute; left: 0; top: 0; background: #fff; border-radius: 16px; padding: 8px 14px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(30,58,52,.12); font-size: 16px; pointer-events: none; }
+.a-balon::after { content: ''; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.a-balon.pop { animation: balonPop .35s; }
+@keyframes balonPop { from { opacity: 0; scale: .7; } }
+.a-final { text-align: center; opacity: 0; transform: translateY(20px); transition: .6s; pointer-events: none; }
+.a-final.goster { opacity: 1; transform: none; pointer-events: auto; }
+.a-final h2 { font-family: var(--baslik); font-size: clamp(28px, 3.6vw, 42px); color: var(--vurgu); margin: 0 0 6px; }
+.a-final p { font-size: 19px; color: #4B635D; margin: 0 0 18px; }
+.a-final .btn { font-size: 20px; padding: 16px 30px; }
+.a-tekrar { background: none; color: var(--ana); font-size: 16px; padding: 0; margin: 0 0 14px; text-decoration: underline; }
+.maskot .anten { animation: anten 1.2s ease-in-out infinite alternate; }
+@keyframes anten { to { fill: #FFC53D; } }
+@media (max-width: 700px) { .acilis { padding: 16px; } .a-sahne { min-height: 240px; } .a-robot, .a-robot .maskot { width: 60px; } }
