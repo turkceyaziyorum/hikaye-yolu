@@ -163,7 +163,8 @@ function maskot(mod = 'mutlu', ek = '') {
 
 // ───────────── Açılış: 6 haftalık yazar yolculuğu ─────────────
 function acilis() {
-  document.body.classList.add('genis');
+  sustur(); D = null; document.body.classList.add('genis'); window.scrollTo(0, 0);
+  const kayitliMi = !!localStorage.getItem('hy_kod');
   const xs = [70, 230, 390, 550, 710, 870], ys = [250, 170, 250, 170, 250, 170];
   const yol = `M10 290 ` + xs.map((x, i) => `L${x} ${ys[i]}`).join(' ') + ' L1010 110';
   app.innerHTML = `<div class="acilis">
@@ -181,14 +182,15 @@ function acilis() {
       <div class="a-robot" id="aRobot">${maskot('kalem')}</div>
       <div class="a-balon" id="aBalon">Hadi başlayalım!</div><button class="a-ses" id="aSes">🔊 Sesi açmak için dokun</button>
     </div>
-    <div class="a-final" id="aFinal"><h2>🎉 Tebrikler, artık bir yazarsın! 🎉</h2><p>Şimdi sıra sende. Yolculuğa ilk haftadan başla.</p>
-      <button class="btn" id="aBasla">Yolculuğa başla →</button></div>
+    <div class="a-final" id="aFinal"><h2>🏆 6 haftanın sonunda sen de bir yazar olacaksın!</h2><p>Her hafta yeni bir metin yazacak, adım adım ilerleyeceksin.</p></div>
+    <div class="a-dugmeler">${kayitliMi ? '' : '<button class="btn" id="aBasla">Yolculuğa başla →</button>'}<button class="btn ${kayitliMi ? '' : 'beyaz'}" id="aDevam">Yolculuğa devam et ↻</button></div>
   </div>`;
   const bitir = () => { localStorage.setItem('hy_acilis', '1'); giris(true); };
+  $('#aDevam').onclick = bitir;
   // Tarayıcılar sesi ancak bir dokunuştan sonra açar: ilk dokunuşta sesi aç, ipucunu gizle.
   const sesAc = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} const i = $('#aSes'); if (i) i.remove(); };
   app.querySelector('.acilis').addEventListener('pointerdown', sesAc, { once: true });
-  $('#aGec').onclick = bitir; $('#aBasla').onclick = bitir;
+  $('#aGec').onclick = bitir; if ($('#aBasla')) $('#aBasla').onclick = bitir;
   const svg = app.querySelector('.a-yol'), robot = $('#aRobot'), balon = $('#aBalon'), path = $('#ayOn');
   const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
   const nokta = (x, y) => { const r = svg.getBoundingClientRect(), s = Math.min(r.width / 1040, r.height / 340), ox = (r.width - 1040 * s) / 2, oy = (r.height - 340 * s) / 2;
@@ -196,7 +198,7 @@ function acilis() {
   // her haftanın yol üzerindeki uzunluk noktasını bul
   const hedef = xs.map((x, i) => { let lo = 0, hi = L; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).x < x) lo = m; else hi = m; } return hi; });
   hedef.push(L);
-  const sozler = ['1. hafta: Hikâye yazıyorum!', '2. hafta: Yeni bir metin!', '3. hafta: Yazmaya devam!', '4. hafta: Yarısını geçtim!', '5. hafta: Az kaldı!', '6. hafta: Son adım!', 'Yazar oldum! 🎉'];
+  const sozler = ['1. hafta: Hikâye yazıyorum!', '2. hafta: Yeni bir metin!', '3. hafta: Yazmaya devam!', '4. hafta: Yarısını geçtim!', '5. hafta: Az kaldı!', '6. hafta: Son adım!', 'Hedef: Yazar olmak! 🏆'];
   const sonraki = f => setTimeout(() => f(performance.now()), 16);
   let t0 = null, adim = -1, tur = 0; const SURE = 9000;
   const tSes = x => { if (tur === 0) ses(x); }; // ses yalnızca ilk turda çalar
@@ -269,7 +271,7 @@ function giris(acilisGecildi = false) {
   if (kayitli) { S.kod = kayitli; S.ad = localStorage.getItem('hy_ad') || ''; yukleYerel(); harita(); senkron().then(ok => ok && !D && harita()); return; }
   document.body.classList.add('genis');
   app.innerHTML = `
-  <header class="k-ust">${logoHTML()}<nav><a href="#nasil">Nasıl ilerlerim?</a><a href="#haftalar">Haftalar</a>
+  <header class="k-ust">${logoHTML()}<nav><a href="#" id="kGeri">← Başa dön</a><a href="#nasil">Nasıl ilerlerim?</a><a href="#haftalar">Haftalar</a>
     <button class="btn kucuk" id="ustGir">Giriş yap</button></nav></header>
   <section class="k-hero">
     <div class="k-sol">
@@ -287,7 +289,7 @@ function giris(acilisGecildi = false) {
     <div class="k-sag">
       <div class="k-sag-baslik">BİR YAZARIN YOLCULUĞU</div>
       <div class="k-kart">
-        <div class="k-balon"><small>YOLCULUK TAMAMLANDI</small><b>Bir fikirden bir hikâyeye!<br>Artık sen de bir yazarsın.</b></div>
+        <div class="k-balon"><small>YOLCULUĞUN SONUNDA</small><b>Bir fikirden bir hikâyeye!<br>6 haftanın sonunda sen de bir yazar olacaksın.</b></div>
         ${yolculukSVG()}
         <div class="k-maskot">${maskot('kalem', 'zipla')}</div>
       </div>
@@ -317,7 +319,7 @@ function giris(acilisGecildi = false) {
     yukleYerel(); await senkron(); ses('bitti'); harita();
   };
   $('#gir').onclick = gir; $('#kod').onkeydown = e => { if (e.key === 'Enter') gir(); };
-  $('#aTekrar').onclick = acilis;
+  $('#aTekrar').onclick = acilis; $('#kGeri').onclick = e => { e.preventDefault(); acilis(); };
   $('#ustGir').onclick = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); $('#kod').focus(); };
 }
 
@@ -331,10 +333,10 @@ function harita() {
   const bitenSayi = DUZ.filter(x => tamam(x.e.id)).length;
   const OFS = [0, 60, 85, 60, 0, -60, -85, -60];
   let html = `<div class="ustbar">${logoHTML()}<div class="bosluk"></div><div class="rozet" title="Yazar puanı">✏️ ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
-    <button class="ikon-btn" id="cikis" title="Çıkış">🚪</button></div>
+    <button class="ikon-btn" id="basa" title="Başlangıç ekranı">🏠</button><button class="ikon-btn" id="cikis" title="Çıkış">🚪</button></div>
     <div class="h-karsilama"><div class="h-metin"><small>1. HAFTA · ${esc(HAFTALAR[0].tur.toLocaleUpperCase('tr'))}</small>
-      <h1>Merhaba${S.ad ? ', ' + esc(S.ad) : ''}! ${bitenSayi === DUZ.length ? 'Artık bir yazarsın! 🎉' : bitenSayi ? 'Yazar yolculuğun sürüyor.' : 'Yazar yolculuğun başlıyor.'}</h1>
-      <p>${bitenSayi === DUZ.length ? 'Tebrikler, bu haftanın bütün adımlarını tamamladın. Artık bir hikâye yazarısın!' : `${DUZ.length} etkinlikten ${bitenSayi} tanesini bitirdin. Sıradaki adıma hazır mısın?`}</p></div>
+      <h1>Merhaba${S.ad ? ', ' + esc(S.ad) : ''}! ${bitenSayi === DUZ.length ? '1. haftayı bitirdin! 🎉' : bitenSayi ? 'Yazar yolculuğun sürüyor.' : 'Yazar yolculuğun başlıyor.'}</h1>
+      <p>${bitenSayi === DUZ.length ? 'Tebrikler, ilk hikâyeni yazdın! Yazar olmaya bir adım daha yaklaştın.' : `${DUZ.length} etkinlikten ${bitenSayi} tanesini bitirdin. Sıradaki adıma hazır mısın?`}</p></div>
       ${maskot(bitenSayi === DUZ.length ? 'mutlu' : 'kalem', 'zipla')}</div>
     <div class="asama-serit">${I.asamalar.map(a => {
       const n = a.etkinlikler.filter(e => tamam(e.id)).length, t = a.etkinlikler.length;
@@ -373,6 +375,7 @@ function harita() {
     }
     dersBaslat(DUZ[i].a, DUZ[i].e);
   });
+  $('#basa').onclick = () => { ses('tik'); acilis(); };
   $('#cikis').onclick = () => {
     if (confirm('Çıkış yapmak istiyor musun?')) { localStorage.removeItem('hy_kod'); localStorage.removeItem('hy_ad'); location.reload(); }
   };
