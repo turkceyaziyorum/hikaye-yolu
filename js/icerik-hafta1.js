@@ -37,8 +37,8 @@ window.HY_ICERIK = {
             { tur: 'kartlar', baslik: 'Sözcük kartları',
               yonerge: 'Kartlara dokun, arkasını çevir.',
               kartlar: [
-                { tr: 'damla', sv: 'droppe', emoji: '💧' }, { tr: 'bulut', sv: 'moln', emoji: '☁️' },
-                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️', resim: 'img/bulut.png' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
+                { tr: 'damla', sv: 'droppe', emoji: '💧' }, { tr: 'bulut', sv: 'moln', emoji: '☁️', resim: 'img/bulutlar.png' },
+                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️', resim: 'img/bulut.png' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️', resim: 'img/yagmur.png' },
                 { tr: 'toprak', sv: 'jord', emoji: '🟫', resim: 'img/toprak.png' }, { tr: 'tohum', sv: 'frö', emoji: '🌰', resim: 'img/tohum.png' },
                 { tr: 'kök', sv: 'rot', emoji: '🫚', resim: 'img/kok.png' }, { tr: 'filiz', sv: 'grodd', emoji: '🌱' }
               ] },
@@ -47,7 +47,7 @@ window.HY_ICERIK = {
             { tur: 'sirala', baslik: 'Damlanın yolculuğu',
               yonerge: 'Damlanın gittiği yerleri sırayla diz.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
-              resimler: ['img/deniz.png', null, null, 'img/toprak.png', null],
+              resimler: ['img/deniz.png', 'img/bulutlar.png', 'img/yagmur.png', 'img/toprak.png', 'img/cicek.png'],
               sonra: 'Fen köşesi: Suyun denizden buluta, buluttan yağmura gitmesine suyun döngüsü denir. Hikâye, bu bilgiyi bir masal gibi anlatıyor.' }
           ]
         },

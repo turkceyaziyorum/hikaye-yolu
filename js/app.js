@@ -474,7 +474,7 @@ function sozIsaretle(cumle, sozluk) {
 
 function siraOge(ek, x) {
   const r = ek.resimler && ek.resimler[x.i];
-  return r ? `<img class="sira-resim" src="${r}" alt="" onerror="this.remove()">${esc(x.t)}` : esc(x.t);
+  return r ? `<img class="sira-resim" src="${r}" alt="">${esc(x.t.replace(/^\S+\s/, ''))}` : esc(x.t);
 }
 function metinPenceresi(anahtar) {
   const m = I.metinler[anahtar]; D.yardim.metin = (D.yardim.metin || 0) + 1;
