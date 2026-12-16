@@ -475,3 +475,4 @@ body.genis #app { max-width: 1240px; }
 @keyframes dikkat { 50% { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(240,160,32,.3); } }
 .kart-resim { width: 84px; height: 84px; }
 .sira-resim { width: 56px; height: 56px; }
+.not-kart { font-size: 18px; line-height: 1.6; } .not-kart p { margin: 0 0 10px; } .not-kart .nk-sv { font-size: 15px; margin: 0; }

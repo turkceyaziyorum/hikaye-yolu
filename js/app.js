@@ -636,6 +636,18 @@ const RENDER = {
     setTimeout(() => { if (g.isConnected && g.querySelector('.sesli-kart')) oku(jeton, 0); }, 500);
   },
 
+  // Not kartı: paragraflar; **kalın**, _eğik_ biçimlendirme. 🔊 Dinle ile sesli okunur.
+  notKart(g, ek) {
+    const bicim = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>');
+    const duz = s => s.replace(/\*\*|_/g, '');
+    g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
+      <div class="balon not-kart">${ek.paragraflar.map(p => `<p>${bicim(p)}</p>`).join('')}${ek.sv ? `<p class="nk-sv">🇸🇪 ${esc(ek.sv)}</p>` : ''}</div>`;
+    let jeton = 0;
+    const oku = (j, i) => { if (j !== jeton || i >= ek.paragraflar.length || !g.isConnected) return; konus(duz(ek.paragraflar[i]), () => setTimeout(() => oku(j, i + 1), 300)); };
+    g.querySelector('[data-dinle]').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
+    bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } });
+  },
+
   tahmin(g, ek) {
     g.innerHTML = basHTML(ek) + `<div class="maskot-sira">${maskot('dusunen')}<div class="balon">${ek.gorsel ? `<div style="font-size:42px">${ek.gorsel}</div>` : ''}${esc(ek.soru)}</div></div>
       <textarea id="ta" placeholder="Buraya yaz…"></textarea><div class="cipler">${(ek.oneriler || []).map(o => `<button class="cip">${esc(o)}</button>`).join('')}</div>`;
@@ -756,7 +768,9 @@ const RENDER = {
       D._kilit = true; const ok = sec === ek.dogru;
       puan(ok, !ek._tekrar); D.yanit[ek._i + (ek._tekrar ? '_tekrar' : '')] = ek.secenekler[sec];
       bs.forEach(b => { if (+b.dataset.i === ek.dogru && ok) b.classList.add('dogru'); else if (+b.dataset.i === sec && !ok) b.classList.add('yanlis'); });
-      if (ok) bar({ durum: 'dogru', mesaj: rastgele(OVGU), etiket: 'DEVAM', tikla: ileri });
+      // Doğru cevaptan sonra gösterilecek bilgi ekranı varsa hemen arkasına eklenir.
+      if (ok && ek.sonraBilgi && !D.ekranlar.some(x => x._bilgiIcin === ek._i)) D.ekranlar.splice(D.i + 1, 0, { ...ek.sonraBilgi, _bilgiIcin: ek._i, _i: ek._i + '_bilgi' });
+      if (ok) bar({ durum: 'dogru', mesaj: ek.dogruMesaj || rastgele(OVGU), etiket: 'DEVAM', tikla: ileri });
       else {
         if (!ek._tekrar) D.ekranlar.push({ ...ek, _tekrar: true });
         bar({ durum: 'yanlis', mesaj: 'Olmadı, ama sorun değil!', detay: (ek.ipucu ? '💡 ' + esc(ek.ipucu) + '<br>' : '') + (ek._tekrar ? 'Doğru cevap: <b>' + esc(ek.secenekler[ek.dogru]) + '</b>' : 'Bu soruyu birazdan tekrar soracağım.'), etiket: 'DEVAM', tikla: ileri });

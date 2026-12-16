@@ -54,7 +54,7 @@ window.HY_ICERIK = {
         {
           id: '1.3', ad: 'Hikâye Dedektifi', ikon: '🔍',
           ekranlar: [
-            { tur: 'bilgi', maskot: 'dedektif', metin: 'Dedektif şapkanı tak! Hikâye hakkında dört soru çözeceğiz.' },
+            { tur: 'bilgi', maskot: 'dedektif', metin: 'Dedektif şapkanı tak! Hikâye hakkında beş soru çözeceğiz.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyenin kahramanı kim ve ne yapıyor?' },
@@ -67,6 +67,18 @@ window.HY_ICERIK = {
             { tur: 'coktan', soru: 'Metin kim için yazılmıştır?', sv: 'Vem är texten skriven för?',
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1,
               ipucu: 'Konuşan bir su damlası… Böyle hikâyeleri en çok kimler okur?' },
+            { tur: 'coktan', soru: 'Hikâyeyi kim anlatıyor?', sv: 'Vem berättar historien?',
+              secenekler: ['Su damlası kendisi anlatıyor. (“Ben denizde yüzüyordum…”)', 'Tohum anlatıyor. (“Toprağın içinde su damlasını bekliyordum…”)', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
+              ipucu: 'Hikâyede “ben denizde yüzüyordum” mu yazıyor, yoksa “su damlası denizde yüzüyordu” mu?',
+              dogruMesaj: 'Harika dedektif!',
+              sonraBilgi: { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
+                paragraflar: [
+                  '**Bu hikâyeyi bir anlatıcı anlatıyor.** Anlatıcı hikâyenin içinde değil. Her şeyi uzaktan görüyor ve bize anlatıyor.',
+                  'Bir hikâyede kahramanların konuşmaları tırnak işareti “ ” ya da konuşma çizgisi – ile yazılır. Örneğin: _“Sonunda sıra bana geldi!”_ Bu cümleyi su damlası söylüyor.',
+                  'Ama bu hikâyede tırnak işareti ya da konuşma çizgisi olmayan cümleler **çoğunlukta**. Örneğin: _Su damlası gökyüzüne uçtu. Su damlası yere düştü._ Bu cümleleri anlatıcı söylüyor.',
+                  'Bu hikâyeyi su damlası değil, **anlatıcı** anlatıyor.'
+                ],
+                sv: 'Berättaren är inte med i berättelsen. Berättaren ser allt och berättar för oss.' } },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
               maddeler: [
