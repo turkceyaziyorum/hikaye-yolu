@@ -33,7 +33,7 @@ window.HY_ICERIK = {
           id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
             { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
-              yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca anlamını ve İngilizcesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
+              yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
             { tur: 'kartlar', baslik: 'Sözcük kartları',
               yonerge: 'Kartlara dokun, arkasını çevir.',
               kartlar: [

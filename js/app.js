@@ -136,6 +136,8 @@ function konus(metin, bitti, hiz) {
     const a = new Audio('data:audio/mpeg;base64,' + kayit); calan = a; let tamam = false;
     const son = () => { if (tamam) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
     a.playbackRate = hiz && hiz < .8 ? .8 : 1; a.onended = son; a.onerror = son; a._son = son;
+    a.onloadedmetadata = () => setTimeout(son, (a.duration / a.playbackRate + 1.5) * 1000);
+    setTimeout(() => { if (!a.duration) son(); }, 4000);
     a.play().catch(son); return;
   }
   if (!('speechSynthesis' in window)) { bilgiKutusu('Bu cihazda sesli okuma yok.'); bitti && bitti(); return; }
@@ -579,7 +581,7 @@ const RENDER = {
       g.querySelector('#ileriS').classList.toggle('dikkat', okunan.has(s) && s < sayfalar.length - 1);
       el.querySelectorAll('.soz').forEach(z => z.onclick = () => {
         D.yardim.sozluk++; const v = m.sozluk[z.dataset.k]; durdur();
-        bilgiKutusu(`<b>${esc(z.dataset.k)}</b>: ${esc(v.tr)}${v.en ? `<br>🇬🇧 ${esc(v.en)}` : ''}`, 6000); konus(z.dataset.k);
+        bilgiKutusu(`<b>${esc(z.dataset.k)}</b>: ${esc(v.tr)}<br>🇸🇪 ${esc(v.sv)}`, 6000); konus(z.dataset.k);
       });
     };
     const isaret = i => g.querySelectorAll('.cumle').forEach(c => c.classList.toggle('okunuyor', +c.dataset.c === i));
@@ -593,7 +595,8 @@ const RENDER = {
       if (j !== jeton || !g.isConnected) return;
       if (i >= sayfalar[s].length) {
         isaret(-1); okunan.add(s);
-        if (okunan.size === sayfalar.length) kilidiAc();
+        // Son sayfa sesli okunup bitince devam açılır (arada sayfa atlanmış olsa da takılmaz).
+        if (s === sayfalar.length - 1) kilidiAc();
         else if (s < sayfalar.length - 1) { g.querySelector('#ileriS').classList.add('dikkat'); bilgiKutusu('Bilmediğin sözcüklere bakabilirsin. Hazırsan ▶ ile sayfayı çevir.', 3500); }
         return;
       }
