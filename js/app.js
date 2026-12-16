@@ -36,8 +36,21 @@ async function metinleriYukle() {
     const m = await rpc('metin_getir', { p_kod: S.kod, p_hafta: H });
     if (m && Object.keys(m).length) { I.metinler = m; localStorage.setItem(LS('metinler'), JSON.stringify(m)); }
   } catch (e) { /* önbellekteki metinlerle devam */ }
+  sesleriGetir();
   return I.metinler;
 }
+// Hazır ses kayıtları (tr-TR Ahmet, ince ton). Telif nedeniyle Supabase'te durur; yalnızca bellekte tutulur.
+let KAYIT = {};
+async function sesleriGetir() {
+  if (Object.keys(KAYIT).length) return;
+  try { const k = await rpc('ses_getir', { p_kod: S.kod, p_hafta: H }); if (k) KAYIT = k; } catch (e) { /* tarayıcı sesiyle devam */ }
+}
+function sesAnahtar(m) {
+  const s = m.replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim(); let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+let calan = null;
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -118,6 +131,13 @@ function sesleriYukle() {
 }
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
+  const kayit = KAYIT[sesAnahtar(metin)];
+  if (kayit) {
+    const a = new Audio('data:audio/mpeg;base64,' + kayit); calan = a; let tamam = false;
+    const son = () => { if (tamam) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
+    a.playbackRate = hiz && hiz < .8 ? .8 : 1; a.onended = son; a.onerror = son; a._son = son;
+    a.play().catch(son); return;
+  }
   if (!('speechSynthesis' in window)) { bilgiKutusu('Bu cihazda sesli okuma yok.'); bitti && bitti(); return; }
   const u = new SpeechSynthesisUtterance(metin.replace(/[“”"]/g, ''));
   if (!trSes) sesleriYukle();
@@ -130,7 +150,7 @@ function konus(metin, bitti, hiz) {
   u.onend = () => bitti && bitti(); u.onerror = () => bitti && bitti();
   speechSynthesis.speak(u);
 }
-function sustur() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function sustur() { if (calan) { const a = calan; calan = null; a.pause(); a._son && a._son(); } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 function konfeti() {
   const cv = $('#konfeti'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
   const renk = ['#2BA6E8', '#9B6CF0', '#F5B100', '#FF6B6B', '#2FC27A'];
@@ -1080,6 +1100,6 @@ function dersBitir() {
   bar({ etiket: 'DEVAM', tikla: harita });
 }
 
-if (TEST) window.__HY = { get D() { return D; }, S, DUZ, dersBaslat, harita };
+if (TEST) window.__HY = { get D() { return D; }, get M() { return I.metinler; }, S, DUZ, dersBaslat, harita, sesAnahtar };
 giris();
 })();
