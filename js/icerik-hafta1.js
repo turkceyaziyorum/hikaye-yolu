@@ -18,35 +18,36 @@ window.HY_ICERIK = {
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
-          id: '1.1', ad: 'Damla Ne Anlatırdı?', ikon: '🌊',
+          id: '1.1', ad: 'Bir Su Damlasının Yolculuğu', ikon: '💧',
           ekranlar: [
-            { tur: 'tahmin', baslik: 'Hayal et!', gorsel: '🌊💧',
-              soru: 'Bir su damlası konuşabilseydi bize hangi yolculuğunu anlatırdı?',
-              sv: 'Om en vattendroppe kunde prata, vilken resa skulle den berätta om?',
-              oneriler: ['denizden', 'buluta', 'gökyüzüne', 'yağmur olup', 'toprağa', 'çiçeğe'],
-              ipucu: 'Bir iki sözcük yazman yeter. Aşağıdaki sözcüklere dokunarak da yazabilirsin.' },
+            { tur: 'nereden', baslik: 'Hayal et!',
+              soru: 'Bir su damlasının yolculuğa çıktığını hayal edin. Sizce bu su damlası nereden nereye yolculuk ederdi?',
+              sv: 'Föreställ dig att en vattendroppe ger sig ut på en resa. Varifrån och vart skulle den resa?',
+              ipucu: 'Bu sözcüklerden birine dokunabilirsin.',
+              oneriler: ['deniz', 'hava', 'bulut', 'gökyüzü', 'yağmur', 'toprak', 'nehir', 'çiçek'] },
             { tur: 'bilgi', maskot: 'mutlu',
-              metin: 'Ne güzel bir tahmin! Şimdi gerçek hikâyeyi dinleyeceğiz. Bakalım damlamız nereye gidecek?' }
+              metin: 'Ne güzel bir tahmin! Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?' }
           ]
         },
         {
-          id: '1.2', ad: 'Sesli Hikâye ve Sözcük Kartları', ikon: '🎧',
+          id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
-            { tur: 'oku', metin: 'damla',
-              yonerge: 'Hikâyeyi dinle ya da kendin oku. Renkli sözcüklere dokununca anlamını ve İsveççesini görürsün.' },
+            { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
+              yonerge: 'Kitap sana sesli okunuyor. Okunan cümleyi takip et. Renkli sözcüklere dokununca anlamını ve İsveççesini görürsün.' },
             { tur: 'kartlar', baslik: 'Sözcük kartları',
               yonerge: 'Kartlara dokun, arkasını çevir.',
               kartlar: [
                 { tr: 'damla', sv: 'droppe', emoji: '💧' }, { tr: 'bulut', sv: 'moln', emoji: '☁️' },
-                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
-                { tr: 'toprak', sv: 'jord', emoji: '🟫' }, { tr: 'tohum', sv: 'frö', emoji: '🌰' },
-                { tr: 'kök', sv: 'rot', emoji: '🫚' }, { tr: 'filiz', sv: 'grodd', emoji: '🌱' }
+                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️', resim: 'img/ruzgar.png' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
+                { tr: 'toprak', sv: 'jord', emoji: '🟫', resim: 'img/toprak.png' }, { tr: 'tohum', sv: 'frö', emoji: '🌰', resim: 'img/tohum.png' },
+                { tr: 'kök', sv: 'rot', emoji: '🫚', resim: 'img/kok.png' }, { tr: 'filiz', sv: 'grodd', emoji: '🌱' }
               ] },
             { tur: 'eslestir', baslik: 'Türkçe – İsveççe eşleştir',
               ciftler: [['bulut', 'moln'], ['yağmur', 'regn'], ['tohum', 'frö'], ['rüzgâr', 'vind'], ['toprak', 'jord']] },
             { tur: 'sirala', baslik: 'Damlanın yolculuğu',
               yonerge: 'Damlanın gittiği yerleri sırayla diz.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
+              resimler: ['img/deniz.png', null, null, 'img/toprak.png', null],
               sonra: 'Fen köşesi: Suyun denizden buluta, buluttan yağmura gitmesine suyun döngüsü denir. Hikâye, bu bilgiyi bir masal gibi anlatıyor.' }
           ]
         },
@@ -54,23 +55,31 @@ window.HY_ICERIK = {
           id: '1.3', ad: 'Hikâye Dedektifi', ikon: '🔍',
           ekranlar: [
             { tur: 'bilgi', maskot: 'dedektif', metin: 'Dedektif şapkanı tak! Hikâye hakkında dört soru çözeceğiz.' },
-            { tur: 'coktan', soru: 'Metin ne hakkında?', sv: 'Vad handlar texten om?',
-              secenekler: ['Bir su damlasının denizden çiçeğe uzanan yolculuğu', 'Denizdeki balıklar', 'Bir çiftçinin bahçesi'], dogru: 0,
+            { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
+              secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyenin kahramanı kim? Nereden nereye gitti?' },
             { tur: 'coktan', soru: 'Metnin amacı nedir?', sv: 'Vad är syftet med texten?',
-              secenekler: ['Tarif vermek', 'Bir olayı anlatıp okuru eğlendirmek ve düşündürmek', 'Haber vermek'], dogru: 1,
-              ipucu: 'Bu metin bize bir şey mi öğretiyor, yoksa bir olay mı anlatıyor?' },
+              secenekler: ['Yol tarifi vermek.', 'Hava durumu hakkında bilgi vermek.', 'Okuyucuyu düşündürmek ve eğlendirmek.'], dogru: 2,
+              ipucu: 'Bu metin bize bir yol mu gösteriyor, yoksa bir olay mı anlatıyor?' },
             { tur: 'coktan', soru: 'Metni kim yazmış?', sv: 'Vem har skrivit texten?',
-              secenekler: ['Bir gazeteci', 'Bir bilim insanı', 'Bir yazar; hikâye bir öykü kitabından alınmış'], dogru: 2,
+              secenekler: ['Bir gazeteci', 'Bir futbolcu', 'Bir yazar'], dogru: 2,
               ipucu: 'Metnin altındaki kaynak bilgisine bak: 365 Gün Öykü Serisi.' },
-            { tur: 'coktan', soru: 'Metin neden yazılmış?', sv: 'Varför har texten skrivits?',
-              secenekler: ['Çocuklara doğayı ve suyun yolculuğunu bir hikâyeyle anlatmak için', 'Bir ürünü tanıtmak için', 'Bir oyunun kurallarını anlatmak için'], dogru: 0 },
-            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Tür kartın',
-              metin: 'Bu metin bir HİKÂYE. Kahramanı bir su damlası. Okurları sen ve senin gibi çocuklar. Amacı bir olayı anlatıp bizi eğlendirmek ve düşündürmek.' }
+            { tur: 'coktan', soru: 'Metin kim için yazılmıştır?', sv: 'Vem är texten skriven för?',
+              secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1,
+              ipucu: 'Konuşan bir su damlası… Böyle hikâyeleri en çok kimler okur?' },
+            { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
+              giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
+              maddeler: [
+                { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
+                { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
+                { ikon: '✍️', ad: 'Yazan kişi', metin: 'Hikâyeyi bir yazar yazar. Yazar, hayal gücünü kullanarak olayları anlatır.' },
+                { ikon: '🧒', ad: 'Kime yazılmış?', metin: 'Bu hikâye çocuklar için yazılmış. Yani senin gibi okurlar için!' }
+              ],
+              son: 'Sen de bir hikâye yazarken bu dört şeyi düşüneceksin.' }
           ]
         },
         {
-          id: '1.4', ad: 'Kelime Avı', ikon: '🏹',
+          id: '1.4', ad: 'Hikâye Haritası', ikon: '🗺️',
           ekranlar: [
             { tur: 'kelimeSec', metin: 'damla', adet: 3,
               soru: 'Sence bu hikâyede en çok kullanılan üç sözcük hangisi?',
@@ -81,26 +90,26 @@ window.HY_ICERIK = {
                 { etiket: 'yağmur', kok: 'yağmur' }, { etiket: 'toprak', kok: 'toprağ|toprak' }, { etiket: 'deniz', kok: 'deniz' },
                 { etiket: 'arkadaş', kok: 'arkadaş' }
               ] },
+            { tur: 'sesliKart', baslik: '🧩 Hikâyenin dört parçası', ust: '🦸📍⏰⚡', stil: 'unsur',
+              giris: 'Her hikâyede dört önemli parça vardır. Bunlar kahraman, yer, zaman ve olaydır.',
+              maddeler: [
+                { ikon: '🦸', ad: 'Kahraman', metin: 'Hikâyede başından olaylar geçen kişi, hayvan ya da varlıktır. Bizim kahramanımız küçük bir su damlası.' },
+                { ikon: '📍', ad: 'Yer', metin: 'Olayların geçtiği yerdir. Deniz, gökyüzü, bulut ve toprak bu hikâyenin yerleridir.' },
+                { ikon: '⏰', ad: 'Zaman', metin: 'Olayların ne zaman olduğunu söyler. Öğlen, önce, sonra ve sonunda gibi sözcükler zamanı gösterir.' },
+                { ikon: '⚡', ad: 'Olay', metin: 'Hikâyede olan şeylerdir. Su damlası gökyüzüne uçtu, yağmur oldu ve bir tohumla buluştu.' }
+              ],
+              son: 'Şimdi bu dört parçayı hikâyede bulalım!' },
             { tur: 'grupla', baslik: 'Sözcükler bize ne söylüyor?',
               yonerge: 'Her sözcüğü doğru kutuya koy.',
-              kutular: ['🦸 Kahraman', '📍 Yer', '⚡ Olay'],
+              kutular: ['🦸 Kahraman', '📍 Yer', '⏰ Zaman', '⚡ Olay'],
               ogeler: [
                 { metin: 'su damlası', kutu: 0 }, { metin: 'tohum', kutu: 0 },
                 { metin: 'deniz', kutu: 1 }, { metin: 'bulut', kutu: 1 }, { metin: 'toprak', kutu: 1 },
-                { metin: 'yağmur yağması', kutu: 2 }, { metin: 'gökyüzüne uçmak', kutu: 2 }, { metin: 'çiçek açması', kutu: 2 }
+                { metin: 'öğlen', kutu: 2 }, { metin: 'önce', kutu: 2 }, { metin: 'sonra', kutu: 2 }, { metin: 'sonunda', kutu: 2 },
+                { metin: 'yağmur yağması', kutu: 3 }, { metin: 'gökyüzüne uçmak', kutu: 3 }, { metin: 'çiçek açması', kutu: 3 }
               ] },
-            { tur: 'bilgi', maskot: 'mutlu',
-              metin: 'Süper! Sık kullanılan sözcükler bize hikâyenin kahramanını, yerini ve olayını söyler. Bir hikâyede hep bunlar vardır.' }
-          ]
-        },
-        {
-          // Havuz A8 (adım 4: Türün yapısal özelliklerini tahmin etme)
-          id: '1.5', ad: 'Zihin Haritası', ikon: '🕸️',
-          ekranlar: [
-            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Zihin Haritası',
-              metin: 'Bir hikâyenin haritasını çıkaralım! Ortada Küçük Su Damlası var. Sözcük kartlarını doğru dallara yerleştir.' },
-            { tur: 'zihinHaritasi', baslik: 'Hikâyenin haritasını çıkar',
-              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun.',
+            { tur: 'zihinHaritasi', baslik: 'Hikâyenin zihin haritasını çıkar', metinAc: 'damla',
+              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun. İstersen hikâyeyi açıp yeniden bakabilirsin.',
               sv: 'Tryck först på ett ord och sedan på rätt gren i tankekartan.',
               merkez: 'Küçük Su Damlası', merkezIkon: '💧',
               dallar: ['🦸 Kahraman', '✨ Kahramanın özellikleri', '📍 Yer', '⏰ Zaman', '💭 Hayali / sorunu', '🌸 Sonuç'],

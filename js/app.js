@@ -367,7 +367,7 @@ function harita() {
     const i = +b.dataset.i;
     if (!acik(i)) { ses('yanlis'); bilgiKutusu('🔒 Önce önceki etkinliği bitir!'); return; }
     ses('tik');
-    const gereken = DUZ[i].e.ekranlar.filter(x => x.tur === 'oku' || x.tur === 'kelimeSec').map(x => x.metin);
+    const gereken = DUZ[i].e.ekranlar.filter(x => x.tur === 'oku' || x.tur === 'ekitap' || x.tur === 'kelimeSec' || x.metinAc).map(x => x.metin || x.metinAc);
     const eksik = () => gereken.some(k => !I.metinler[k]);
     if (eksik()) {
       bilgiKutusu('📖 Hikâye yükleniyor…', 2000);
@@ -436,6 +436,34 @@ function sozIsaretle(cumle, sozluk) {
   }).join('');
 }
 
+function siraOge(ek, x) {
+  const r = ek.resimler && ek.resimler[x.i];
+  return r ? `<img class="sira-resim" src="${r}" alt="" onerror="this.remove()">${esc(x.t)}` : esc(x.t);
+}
+function metinPenceresi(anahtar) {
+  const m = I.metinler[anahtar]; D.yardim.metin = (D.yardim.metin || 0) + 1;
+  const d = document.createElement('div'); d.className = 'metin-pencere';
+  d.innerHTML = `<div class="mp-kutu"><button class="kapat mp-kapat" aria-label="Kapat">✕</button><h4>${m.gorsel} ${esc(m.baslik)}</h4>${m.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  d.onclick = e => { if (e.target === d || e.target.classList.contains('mp-kapat')) d.remove(); };
+  document.body.appendChild(d);
+}
+function damlaYolcuSVG() {
+  return `<svg viewBox="0 0 360 200" class="damla-yolcu" role="img" aria-label="Bavulunu alıp uçağa koşan su damlası">
+  <path d="M10 180 H350" stroke="#9ad0ec" stroke-width="4" stroke-dasharray="14 10"/>
+  <g class="ucak"><path d="M230 70 Q300 60 345 72 Q352 78 345 84 Q300 94 230 86Z" fill="#fff" stroke="#3a7bd5" stroke-width="3"/><path d="M285 76 L262 40 H276 L310 76Z M285 82 L262 118 H276 L310 82Z M235 74 L222 52 H232 L250 74Z" fill="#3a7bd5"/>
+   <circle cx="320" cy="76" r="4" fill="#9fd8ff"/><circle cx="305" cy="76" r="4" fill="#9fd8ff"/><circle cx="290" cy="76" r="4" fill="#9fd8ff"/><path d="M340 74 q6 2 0 6" fill="#9fd8ff"/></g>
+  <g class="kosan"><ellipse cx="110" cy="182" rx="38" ry="5" fill="#000" opacity=".1"/>
+   <path class="bacak1" d="M100 150 L88 178 H76" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/><path class="bacak2" d="M118 150 L132 176 H144" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M110 40 C130 75 150 100 150 125 A40 40 0 0 1 70 125 C70 100 90 75 110 40Z" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="3"/>
+   <ellipse cx="96" cy="100" rx="9" ry="14" fill="#fff" opacity=".55"/>
+   <circle cx="100" cy="116" r="8" fill="#fff"/><circle cx="124" cy="116" r="8" fill="#fff"/><circle cx="103" cy="117" r="4" fill="#1a2a4a"/><circle cx="127" cy="117" r="4" fill="#1a2a4a"/>
+   <path d="M102 134 Q113 146 126 134" fill="#e8505b" stroke="#1a2a4a" stroke-width="2"/><ellipse cx="90" cy="130" rx="6" ry="3" fill="#ff9aa8" opacity=".7"/><ellipse cx="136" cy="130" rx="6" ry="3" fill="#ff9aa8" opacity=".7"/>
+   <path d="M76 118 Q60 130 52 146" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <g transform="translate(20 140) rotate(-6)"><rect width="44" height="34" rx="6" fill="#ff8a3c" stroke="#a84a10" stroke-width="3"/><path d="M14 0 V-8 H30 V0" fill="none" stroke="#a84a10" stroke-width="4"/><path d="M0 12 H44" stroke="#ffd23f" stroke-width="4"/><circle cx="12" cy="24" r="4" fill="#5cc8ff"/><path d="M28 20 l4 8 l4 -8z" fill="#fff"/></g>
+   <path d="M146 112 Q168 96 178 80" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="180" cy="77" r="5" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="2"/>
+   <path d="M40 100 h-22 M46 118 h-30 M50 84 h-16" stroke="#9ad0ec" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+}
+
 // ───────────── Ekran türleri ─────────────
 const RENDER = {
   bilgi(g, ek) {
@@ -443,6 +471,104 @@ const RENDER = {
       <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>`;
     yardimBagla(g, ek.metin);
     bar({ etiket: 'DEVAM', tikla: ileri });
+  },
+
+  // Nereden → Nereye: çocuk iki kutuya kendisi yazar; ipucuna basarsa örnek sözcükler görünür.
+  nereden(g, ek) {
+    g.innerHTML = basHTML(ek) + `<div class="yolcu-gorsel">${damlaYolcuSVG()}</div>
+      <div class="balon tek">${esc(ek.soru)}</div>
+      <div class="yon-kutular">
+        <label class="yon-tabela sol"><span>⬅️ Nereden?</span><input id="nrd" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
+        <div class="yon-ok">➜</div>
+        <label class="yon-tabela sag"><span>Nereye? ➡️</span><input id="nry" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
+      </div>
+      <div class="cipler" id="nrc" hidden>${ek.oneriler.map(o => `<button class="cip">${esc(o)}</button>`).join('')}</div>
+      <p class="yonerge kucuk" id="nrn" hidden>Önce bir kutuya dokun, sonra sözcüğü seç.</p>`;
+    yardimBagla(g, ek.soru);
+    const a = g.querySelector('#nrd'), b = g.querySelector('#nry'); let son = a;
+    [a, b].forEach(x => x.onfocus = () => { son = x; });
+    const ip = g.querySelector('[data-ipucu]');
+    if (ip) ip.onclick = () => { D.yardim.ipucu++; g.querySelector('#nrc').hidden = false; g.querySelector('#nrn').hidden = false; ip.classList.add('aktif'); };
+    g.querySelectorAll('#nrc .cip').forEach(c => c.onclick = () => {
+      const hedef = !son.value.trim() ? son : !a.value.trim() ? a : !b.value.trim() ? b : son;
+      hedef.value = c.textContent; ses('tik'); son = hedef === a ? b : a; guncelle(); });
+    const guncelle = () => bar({ etiket: 'DEVAM', aktif: a.value.trim().length >= 2 && b.value.trim().length >= 2, tikla: () => {
+      D.yanit[ek._i] = { nereden: a.value.trim(), nereye: b.value.trim(), ipucuKullandi: !g.querySelector('#nrc').hidden }; ses('dogru');
+      bar({ durum: 'dogru', mesaj: rastgele(['Çok güzel bir fikir!', 'Harika hayal gücü!', 'İyi yolculuklar, küçük damla!']), etiket: 'DEVAM', tikla: ileri });
+    } });
+    a.oninput = b.oninput = guncelle; guncelle();
+  },
+
+  // E-kitap: her paragraf bir sayfa. Sesli okuma cümleleri işaretler, sayfaları kendisi çevirir.
+  // Sesli okuma bir kez bitmeden devam düğmesi açılmaz.
+  ekitap(g, ek) {
+    const m = I.metinler[ek.metin], t0 = Date.now();
+    const sayfalar = m.paragraflar.map(p => p.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g) || [p]);
+    let s = 0, jeton = 0, yavas = false, bitti = false;
+    g.innerHTML = `<h3>${esc(ek.baslik || 'Hikâyeyi dinliyorum')}</h3><p class="yonerge">${esc(ek.yonerge)}</p>
+      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Dinle</button><button class="ikon-btn" id="dur">⏸ Dur</button><button class="ikon-btn" id="hiz">🐢 Yavaş</button></div>
+      <div class="ekitap"><div class="ek-sayfa" id="sayfa"></div>
+      <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>
+      <div class="kaynak">${esc(m.kaynak)}</div>`;
+    const ciz = (yon) => {
+      const el = g.querySelector('#sayfa');
+      el.innerHTML = `${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
+        ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
+      el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
+      g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
+      g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1;
+      el.querySelectorAll('.soz').forEach(z => z.onclick = () => {
+        D.yardim.sozluk++; const v = m.sozluk[z.dataset.k]; durdur();
+        bilgiKutusu(`<b>${esc(z.dataset.k)}</b>: ${esc(v.tr)}<br>🇸🇪 ${esc(v.sv)}`, 5000); konus(z.dataset.k);
+      });
+    };
+    const isaret = i => g.querySelectorAll('.cumle').forEach(c => c.classList.toggle('okunuyor', +c.dataset.c === i));
+    const durdur = () => { jeton++; sustur(); isaret(-1); };
+    const kilidiAc = () => {
+      if (bitti) return; bitti = true; ses('dogru');
+      bar({ durum: 'dogru', mesaj: 'İstersen bir kez de kendin okuyabilirsin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { durdur(); D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
+    };
+    const oku = (j, i) => {
+      if (j !== jeton) return;
+      if (i >= sayfalar[s].length) {
+        if (s < sayfalar.length - 1) { setTimeout(() => { if (j !== jeton) return; s++; ciz('cevir-ileri'); oku(j, 0); }, 700); }
+        else { isaret(-1); kilidiAc(); }
+        return;
+      }
+      isaret(i); const bas = Date.now();
+      konus(sayfalar[s][i], () => { if (j !== jeton) return; setTimeout(() => oku(j, i + 1), Math.max(0, 400 - (Date.now() - bas))); }, yavas ? .7 : .9);
+    };
+    const basla = (bastan) => { durdur(); D.yardim.dinle++; if (bastan) { s = 0; ciz(); } oku(jeton, 0); };
+    g.querySelector('#oynat').onclick = () => basla(false);
+    g.querySelector('#dur').onclick = durdur;
+    g.querySelector('#hiz').onclick = e => { yavas = !yavas; e.currentTarget.classList.toggle('aktif', yavas); };
+    g.querySelector('#geri').onclick = () => { durdur(); s--; ciz('cevir-geri'); };
+    g.querySelector('#ileriS').onclick = () => { durdur(); s++; ciz('cevir-ileri'); };
+    ciz();
+    bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
+    setTimeout(() => { if (g.isConnected && g.querySelector('#sayfa')) basla(true); }, 600);
+  },
+
+  // Renkli bilgi kartı: açılınca sesli okunur; okuma bitince devam açılır.
+  sesliKart(g, ek) {
+    g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sesli-kart ${ek.stil || ''}">
+      ${ek.ust ? `<div class="sk-ust">${ek.ust}</div>` : ''}${ek.giris ? `<p class="sk-giris" data-p="0">${esc(ek.giris)}</p>` : ''}
+      <div class="sk-izgara">${ek.maddeler.map((x, i) => `<div class="sk-madde r${i}" data-p="${i + 1}"><span class="sk-ikon">${x.ikon}</span><b>${esc(x.ad)}</b><span>${esc(x.metin)}</span></div>`).join('')}</div>
+      ${ek.son ? `<p class="sk-giris son" data-p="${ek.maddeler.length + 1}">${esc(ek.son)}</p>` : ''}</div>
+      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button></div>`;
+    const parcalar = [ek.giris || '', ...ek.maddeler.map(x => x.ad + '. ' + x.metin), ek.son || ''];
+    let jeton = 0, bitti = false;
+    const isaret = i => g.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('okunuyor', +p.dataset.p === i));
+    const ac = () => { if (bitti) return; bitti = true; bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } }); };
+    const oku = (j, i) => {
+      if (j !== jeton) return;
+      if (i >= parcalar.length) { isaret(-1); ac(); return; }
+      if (!parcalar[i]) { oku(j, i + 1); return; }
+      isaret(i); konus(parcalar[i], () => { if (j === jeton) setTimeout(() => oku(j, i + 1), 300); });
+    };
+    g.querySelector('#oynat').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
+    bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false });
+    setTimeout(() => { if (g.isConnected && g.querySelector('.sesli-kart')) oku(jeton, 0); }, 500);
   },
 
   tahmin(g, ek) {
@@ -489,7 +615,7 @@ const RENDER = {
 
   kartlar(g, ek) {
     g.innerHTML = basHTML(ek) + `<div class="kart-izgara">${ek.kartlar.map((k, i) => `<button class="kart" data-i="${i}"><div class="ic">
-      <div class="yuz"><span class="e">${k.emoji}</span>${esc(k.tr)}</div><div class="yuz arka"><span class="e">🇸🇪</span>${esc(k.sv)}</div></div></button>`).join('')}</div>`;
+      <div class="yuz">${k.resim ? `<img class="kart-resim" src="${k.resim}" alt="" onerror="this.outerHTML='<span class=e>${k.emoji}</span>'">` : `<span class="e">${k.emoji}</span>`}${esc(k.tr)}</div><div class="yuz arka"><span class="e">🇸🇪</span>${esc(k.sv)}</div></div></button>`).join('')}</div>`;
     yardimBagla(g, ek.kartlar.map(k => k.tr).join(', '));
     const gorulen = new Set();
     bar({ etiket: 'DEVAM', aktif: false });
@@ -529,8 +655,8 @@ const RENDER = {
     while (havuz.length > 1 && havuz.every((x, k) => x.i === k)) havuz = kar(havuz);
     let hedef = [], ilk = true;
     const ciz = () => {
-      g.innerHTML = basHTML(ek) + `<div class="hedef-alan">${hedef.length ? hedef.map((x, k) => `<button class="sira-oge" data-h="${k}"><span class="n">${k + 1}</span>${esc(x.t)}</button>`).join('')
-        : '<div class="bos">👇 Aşağıdakilere sırayla dokun</div>'}</div><div class="havuz">${havuz.map((x, k) => `<button class="sira-oge" data-p="${k}">${esc(x.t)}</button>`).join('')}</div>`;
+      g.innerHTML = basHTML(ek) + `<div class="hedef-alan">${hedef.length ? hedef.map((x, k) => `<button class="sira-oge" data-h="${k}"><span class="n">${k + 1}</span>${siraOge(ek, x)}</button>`).join('')
+        : '<div class="bos">👇 Aşağıdakilere sırayla dokun</div>'}</div><div class="havuz">${havuz.map((x, k) => `<button class="sira-oge" data-p="${k}">${siraOge(ek, x)}</button>`).join('')}</div>`;
       yardimBagla(g, (hedef.length ? hedef : havuz).map(x => x.t.replace(/^\S+\s/, '')).join('. '));
       g.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { hedef.push(havuz.splice(+b.dataset.p, 1)[0]); ses('tik'); ciz(); });
       g.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { havuz.push(hedef.splice(+b.dataset.h, 1)[0]); ciz(); });
@@ -626,6 +752,7 @@ const RENDER = {
               <button class="btn beyaz tam" id="zhEkle">➕ Haritaya ekle</button></div>`
           : `<div class="cipler">${havuz.map(k => `<button class="cip ${sec === k.i ? 'secili' : ''}" data-i="${k.i}">${esc(k.metin)}</button>`).join('')}</div>`);
       yardimBagla(g, ek.yonerge || ek.baslik || '');
+      if (ek.metinAc) { const mb = document.createElement('button'); mb.className = 'btn beyaz metin-ac'; mb.textContent = '📖 Hikâyeyi aç'; mb.onclick = () => metinPenceresi(ek.metinAc); g.querySelector('.yardim-sira').appendChild(mb); }
       if (ro) ro.disconnect(); ro = new ResizeObserver(cizgiler); ro.observe(g.querySelector('.zh')); cizgiler();
       g.querySelectorAll('.cip').forEach(c => c.onclick = () => { sec = +c.dataset.i; ses('tik'); konus(ek.kartlar[sec].metin); ciz(); });
       g.querySelectorAll('.zh-dal').forEach(b => b.onclick = () => {
