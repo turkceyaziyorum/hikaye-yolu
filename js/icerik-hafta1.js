@@ -33,12 +33,12 @@ window.HY_ICERIK = {
           id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
             { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
-              yonerge: 'Kitap sana sesli okunuyor. Okunan cümleyi takip et. Renkli sözcüklere dokununca anlamını ve İsveççesini görürsün.' },
+              yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca anlamını ve İngilizcesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
             { tur: 'kartlar', baslik: 'Sözcük kartları',
               yonerge: 'Kartlara dokun, arkasını çevir.',
               kartlar: [
                 { tr: 'damla', sv: 'droppe', emoji: '💧' }, { tr: 'bulut', sv: 'moln', emoji: '☁️' },
-                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️', resim: 'img/ruzgar.png' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
+                { tr: 'rüzgâr', sv: 'vind', emoji: '🌬️', resim: 'img/bulut.png' }, { tr: 'yağmur', sv: 'regn', emoji: '🌧️' },
                 { tr: 'toprak', sv: 'jord', emoji: '🟫', resim: 'img/toprak.png' }, { tr: 'tohum', sv: 'frö', emoji: '🌰', resim: 'img/tohum.png' },
                 { tr: 'kök', sv: 'rot', emoji: '🫚', resim: 'img/kok.png' }, { tr: 'filiz', sv: 'grodd', emoji: '🌱' }
               ] },
@@ -57,7 +57,7 @@ window.HY_ICERIK = {
             { tur: 'bilgi', maskot: 'dedektif', metin: 'Dedektif şapkanı tak! Hikâye hakkında dört soru çözeceğiz.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
-              ipucu: 'Hikâyenin kahramanı kim? Nereden nereye gitti?' },
+              ipucu: 'Hikâyenin kahramanı kim ve ne yapıyor?' },
             { tur: 'coktan', soru: 'Metnin amacı nedir?', sv: 'Vad är syftet med texten?',
               secenekler: ['Yol tarifi vermek.', 'Hava durumu hakkında bilgi vermek.', 'Okuyucuyu düşündürmek ve eğlendirmek.'], dogru: 2,
               ipucu: 'Bu metin bize bir yol mu gösteriyor, yoksa bir olay mı anlatıyor?' },

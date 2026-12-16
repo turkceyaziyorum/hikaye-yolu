@@ -463,3 +463,15 @@ body.genis #app { max-width: 1240px; }
 .mp-kutu h4 { margin: 0 0 10px; text-align: center; font-size: 22px; }
 .mp-kapat { position: sticky; top: 0; float: right; }
 .gr-kutular:has(> .gr-kutu:nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+[hidden] { display: none !important; }
+.damla-yolcu .ucak { animation: none; }
+.yon-kutu { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-weight: 900; font-size: 19px; color: var(--murekkep); }
+.yon-kutu input { font: inherit; font-size: 18px; font-weight: 700; padding: 12px 14px; border-radius: 14px; border: 3px solid var(--gok); background: #fff; }
+.yon-ok { font-size: 40px; color: var(--gok); }
+.ek-resim svg { display: block; width: 100%; max-height: 190px; border-radius: 12px; margin-bottom: 12px; }
+.ekitap .soz { color: #c2185b; border-bottom: 3px dotted #f06292; cursor: pointer; font-weight: 800; }
+.ekitap .cumle.okunuyor { background: #ffe066; color: #1a2a4a; box-shadow: 0 0 0 3px #ffe066; }
+.ek-ok.dikkat { animation: dikkat 1s ease-in-out infinite; }
+@keyframes dikkat { 50% { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(240,160,32,.3); } }
+.kart-resim { width: 84px; height: 84px; }
+.sira-resim { width: 56px; height: 56px; }

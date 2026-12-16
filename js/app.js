@@ -107,12 +107,26 @@ function ses(tur) {
   } catch (e) { /* ses yoksa sessiz devam */ }
 }
 let trSes = null;
-function sesleriYukle() { const v = speechSynthesis.getVoices(); trSes = v.find(x => x.lang && x.lang.toLowerCase().startsWith('tr')) || null; }
+// Yalnızca Türkçe ses kullanılır. Öncelik: doğal (Natural/Online) erkek sesi → diğer Türkçe sesler.
+// Erkek sesi biraz ince tonla (pitch) okutulur; böylece çocuk sesine yaklaşır.
+let sesTon = 1.15;
+function sesleriYukle() {
+  const tr = speechSynthesis.getVoices().filter(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith('tr'));
+  const puanla = x => (/natural|online|neural/i.test(x.name) ? 4 : 0) + (/ahmet|tolga|erkek|male/i.test(x.name) ? 2 : 0) + (/google/i.test(x.name) ? 1 : 0);
+  trSes = tr.sort((a, b) => puanla(b) - puanla(a))[0] || null;
+  sesTon = trSes && /ahmet|tolga|erkek|male/i.test(trSes.name) ? 1.35 : 1.15;
+}
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
   if (!('speechSynthesis' in window)) { bilgiKutusu('Bu cihazda sesli okuma yok.'); bitti && bitti(); return; }
   const u = new SpeechSynthesisUtterance(metin.replace(/[“”"]/g, ''));
-  u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = hiz || .9;
+  if (!trSes) sesleriYukle();
+  if (!trSes && speechSynthesis.getVoices().length) {
+    // Türkçe ses yoksa yabancı aksanla okutmak yerine uyar.
+    if (!konus._uyari) { konus._uyari = 1; bilgiKutusu('Bu tarayıcıda Türkçe ses yok. En iyi ses için Microsoft Edge kullan.', 6000); }
+    setTimeout(() => bitti && bitti(), Math.min(6000, 300 + metin.length * 55)); return;
+  }
+  u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = hiz || .9; u.pitch = sesTon;
   u.onend = () => bitti && bitti(); u.onerror = () => bitti && bitti();
   speechSynthesis.speak(u);
 }
@@ -447,11 +461,35 @@ function metinPenceresi(anahtar) {
   d.onclick = e => { if (e.target === d || e.target.classList.contains('mp-kapat')) d.remove(); };
   document.body.appendChild(d);
 }
+// E-kitap sayfa resimleri (Küçük Su Damlası, 7 sayfa)
+function sayfaResmi(i) {
+  const damla = (x, y, k = 1, yuz = 'mutlu') => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -26 C10 -10 18 0 18 10 A18 18 0 0 1 -18 10 C-18 0 -10 -10 0 -26Z" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="2"/><ellipse cx="-6" cy="2" rx="4" ry="6" fill="#fff" opacity=".6"/><circle cx="-6" cy="8" r="2.6" fill="#1a2a4a"/><circle cx="6" cy="8" r="2.6" fill="#1a2a4a"/>${yuz === 'sasi' ? '<ellipse cx="0" cy="17" rx="3" ry="4" fill="#1a2a4a"/>' : '<path d="M-6 15 Q0 21 6 15" stroke="#1a2a4a" stroke-width="2" fill="none"/>'}</g>`;
+  const bulut = (x, y, k = 1, ek = '') => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="10" rx="62" ry="20" fill="${ek || '#fff'}"/><circle cx="-26" cy="0" r="24" fill="${ek || '#fff'}"/><circle cx="8" cy="-12" r="30" fill="${ek || '#fff'}"/><circle cx="36" cy="4" r="20" fill="${ek || '#fff'}"/></g>`;
+  const gunes = '<circle cx="330" cy="38" r="22" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M330 6v-6M330 70v6M298 38h-6M362 38h6M308 16l-4-4M352 60l4 4M352 16l4-4M308 60l-4 4"/></g>';
+  const deniz = '<path d="M0 120 Q30 110 60 120 T120 120 T180 120 T240 120 T300 120 T360 120 T420 120 V170 H0Z" fill="#3aa8dc"/><path d="M0 132 Q30 124 60 132 T120 132 T180 132 T240 132 T300 132 T360 132 T420 132" stroke="#bfeefb" stroke-width="3" fill="none"/>';
+  const toprak = '<rect y="110" width="400" height="60" fill="#8a5a2c"/><path d="M0 110 Q50 100 100 110 T200 110 T300 110 T400 110" fill="#5fae3e" stroke="#4a8f2e" stroke-width="4"/>';
+  const S = [
+    `<rect width="400" height="170" fill="#bfe8ff"/>${gunes}${deniz}${damla(170, 118, 1.1)}${damla(110, 128, .7)}${damla(240, 130, .7)}`,
+    `<rect width="400" height="170" fill="#a9dcff"/>${gunes}${deniz}${damla(150, 80, .9)}${damla(200, 55, .7)}${damla(250, 90, .7)}<path d="M150 112 v-10 M200 85 v-10 M250 120 v-10" stroke="#fff" stroke-width="3" stroke-dasharray="3 4"/>`,
+    `<rect width="400" height="170" fill="#8fd0ff"/>${bulut(200, 70, 1.3)}${damla(205, 70, .9)}<path d="M300 40 q20 -6 40 0 M290 60 q25 -6 50 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 150 Q120 120 200 150 T380 150 V170 H30Z" fill="#7cc24f" opacity=".7"/>`,
+    `<rect width="400" height="170" fill="#c9d8e8"/>${bulut(200, 50, 1.4, '#9fb3c8')}<path d="M0 150 H400 V170 H0Z" fill="#7cc24f"/>${[110, 150, 190, 230, 270, 300].map((x, k) => damla(x, 105 + (k % 3) * 14, .55)).join('')}`,
+    `<rect width="400" height="170" fill="#d7f0ff"/>${gunes}<path d="M0 120 Q100 100 200 120 T400 120 V170 H0Z" fill="#7cc24f"/>${damla(200, 100, 1.2)}<path d="M150 70 l6 -12 l6 12 M240 64 l6 -12 l6 12" stroke="#ffd23f" stroke-width="4" fill="none"/>`,
+    `<rect width="400" height="170" fill="#d7f0ff"/>${toprak}${damla(150, 128, .8)}<ellipse cx="230" cy="140" rx="14" ry="10" fill="#d9a65a" stroke="#8a5226" stroke-width="2"/><circle cx="226" cy="138" r="1.8"/><circle cx="234" cy="138" r="1.8"/><path d="M226 144 q4 3 8 0" stroke="#000" fill="none"/><path d="M170 130 q20 -14 44 6" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`,
+    `<rect width="400" height="170" fill="#d7f0ff"/>${gunes}${toprak}${[[90, '#ff7aa8'], [150, '#ffd23f'], [210, '#ff9a3c'], [270, '#b58cff'], [320, '#ff6b6b']].map(([x, c]) => `<path d="M${x} 112 V72" stroke="#3f9a3a" stroke-width="4"/><path d="M${x} 96 q-12 -6 -16 4 q10 4 16 -4" fill="#4fae44"/><g transform="translate(${x} 66)">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="7" ry="12" cy="-10" fill="${c}" transform="rotate(${r})"/>`).join('')}<circle r="6" fill="#ffd23f"/></g>`).join('')}${damla(180, 140, .5)}`
+    ,`<rect width="400" height="170" fill="#8fd0ff"/><path d="M0 150 Q100 135 200 150 T400 150 V170 H0Z" fill="#7cc24f"/>${[60, 120, 260, 330].map(x => `<path d="M${x} 150 l8 -14 l8 14Z" fill="#2f8a48"/>`).join('')}<rect x="170" y="140" width="14" height="10" fill="#fff"/><path d="M168 140 l9 -7 l9 7Z" fill="#d4572e"/><rect x="210" y="142" width="12" height="8" fill="#fff"/><path d="M208 142 l8 -6 l8 6Z" fill="#d4572e"/>${bulut(200, 45, 1.2)}${damla(200, 72, .8, 'sasi')}<path d="M190 92 L150 130 M210 92 L250 130" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/>`
+  ];
+  return `<svg viewBox="0 0 400 170" role="img" aria-hidden="true">${S[[1, 2, 7, 3, 4, 5, 6][i]] || ''}</svg>`;
+}
 function damlaYolcuSVG() {
   return `<svg viewBox="0 0 360 200" class="damla-yolcu" role="img" aria-label="Bavulunu alıp uçağa koşan su damlası">
   <path d="M10 180 H350" stroke="#9ad0ec" stroke-width="4" stroke-dasharray="14 10"/>
-  <g class="ucak"><path d="M230 70 Q300 60 345 72 Q352 78 345 84 Q300 94 230 86Z" fill="#fff" stroke="#3a7bd5" stroke-width="3"/><path d="M285 76 L262 40 H276 L310 76Z M285 82 L262 118 H276 L310 82Z M235 74 L222 52 H232 L250 74Z" fill="#3a7bd5"/>
-   <circle cx="320" cy="76" r="4" fill="#9fd8ff"/><circle cx="305" cy="76" r="4" fill="#9fd8ff"/><circle cx="290" cy="76" r="4" fill="#9fd8ff"/><path d="M340 74 q6 2 0 6" fill="#9fd8ff"/></g>
+  <g class="ucak"><path d="M200 150 Q205 112 250 110 H338 Q356 112 356 130 Q356 150 338 152 H215 Q200 152 200 150Z" fill="#fff" stroke="#3a7bd5" stroke-width="3"/>
+   <path d="M330 112 L346 70 H356 L352 114Z" fill="#3a7bd5"/><path d="M270 140 L300 170 H316 L300 140Z" fill="#3a7bd5" opacity=".85"/>
+   <path d="M204 136 Q206 120 222 118 L224 136Z" fill="#9fd8ff" stroke="#3a7bd5" stroke-width="2"/>
+   <circle cx="275" cy="126" r="5" fill="#9fd8ff"/><circle cx="292" cy="126" r="5" fill="#9fd8ff"/><circle cx="309" cy="126" r="5" fill="#9fd8ff"/><circle cx="326" cy="126" r="5" fill="#9fd8ff"/>
+   <rect x="236" y="118" width="20" height="30" rx="3" fill="#ffe7a0" stroke="#3a7bd5" stroke-width="2"/><path d="M236 118 L222 114 V146 L236 148Z" fill="#dfe9f7" stroke="#3a7bd5" stroke-width="2"/>
+   <path d="M232 148 L206 178 M256 148 L232 178" stroke="#8a94a6" stroke-width="3"/><path d="M228 153 H252 M222 160 H246 M216 167 H240 M210 174 H234" stroke="#8a94a6" stroke-width="3"/>
+   <path d="M220 152 V170 M330 152 V170" stroke="#555" stroke-width="3"/><circle cx="220" cy="174" r="6" fill="#333"/><circle cx="330" cy="174" r="6" fill="#333"/></g>
   <g class="kosan"><ellipse cx="110" cy="182" rx="38" ry="5" fill="#000" opacity=".1"/>
    <path class="bacak1" d="M100 150 L88 178 H76" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/><path class="bacak2" d="M118 150 L132 176 H144" stroke="#2a6fb0" stroke-width="6" fill="none" stroke-linecap="round"/>
    <path d="M110 40 C130 75 150 100 150 125 A40 40 0 0 1 70 125 C70 100 90 75 110 40Z" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="3"/>
@@ -478,9 +516,9 @@ const RENDER = {
     g.innerHTML = basHTML(ek) + `<div class="yolcu-gorsel">${damlaYolcuSVG()}</div>
       <div class="balon tek">${esc(ek.soru)}</div>
       <div class="yon-kutular">
-        <label class="yon-tabela sol"><span>⬅️ Nereden?</span><input id="nrd" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
+        <label class="yon-kutu"><span>Nereden?</span><input id="nrd" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
         <div class="yon-ok">➜</div>
-        <label class="yon-tabela sag"><span>Nereye? ➡️</span><input id="nry" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
+        <label class="yon-kutu"><span>Nereye?</span><input id="nry" maxlength="40" autocomplete="off" placeholder="Buraya yaz…"></label>
       </div>
       <div class="cipler" id="nrc" hidden>${ek.oneriler.map(o => `<button class="cip">${esc(o)}</button>`).join('')}</div>
       <p class="yonerge kucuk" id="nrn" hidden>Önce bir kutuya dokun, sonra sözcüğü seç.</p>`;
@@ -504,22 +542,24 @@ const RENDER = {
   ekitap(g, ek) {
     const m = I.metinler[ek.metin], t0 = Date.now();
     const sayfalar = m.paragraflar.map(p => p.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g) || [p]);
+    const okunan = new Set();
     let s = 0, jeton = 0, yavas = false, bitti = false;
     g.innerHTML = `<h3>${esc(ek.baslik || 'Hikâyeyi dinliyorum')}</h3><p class="yonerge">${esc(ek.yonerge)}</p>
-      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Dinle</button><button class="ikon-btn" id="dur">⏸ Dur</button><button class="ikon-btn" id="hiz">🐢 Yavaş</button></div>
+      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Sayfayı dinle</button><button class="ikon-btn" id="dur">⏸ Dur</button><button class="ikon-btn" id="hiz">🐢 Yavaş</button></div>
       <div class="ekitap"><div class="ek-sayfa" id="sayfa"></div>
       <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>
       <div class="kaynak">${esc(m.kaynak)}</div>`;
     const ciz = (yon) => {
       const el = g.querySelector('#sayfa');
-      el.innerHTML = `${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
+      el.innerHTML = `<div class="ek-resim">${sayfaResmi(s)}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
         ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
       el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
       g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
       g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1;
+      g.querySelector('#ileriS').classList.toggle('dikkat', okunan.has(s) && s < sayfalar.length - 1);
       el.querySelectorAll('.soz').forEach(z => z.onclick = () => {
         D.yardim.sozluk++; const v = m.sozluk[z.dataset.k]; durdur();
-        bilgiKutusu(`<b>${esc(z.dataset.k)}</b>: ${esc(v.tr)}<br>🇸🇪 ${esc(v.sv)}`, 5000); konus(z.dataset.k);
+        bilgiKutusu(`<b>${esc(z.dataset.k)}</b>: ${esc(v.tr)}${v.en ? `<br>🇬🇧 ${esc(v.en)}` : ''}`, 6000); konus(z.dataset.k);
       });
     };
     const isaret = i => g.querySelectorAll('.cumle').forEach(c => c.classList.toggle('okunuyor', +c.dataset.c === i));
@@ -528,25 +568,27 @@ const RENDER = {
       if (bitti) return; bitti = true; ses('dogru');
       bar({ durum: 'dogru', mesaj: 'İstersen bir kez de kendin okuyabilirsin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { durdur(); D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
     };
+    // Yalnızca açık sayfayı okur; sayfa bitince susar ve çocuğun ▶ ile sayfayı çevirmesini bekler.
     const oku = (j, i) => {
-      if (j !== jeton) return;
+      if (j !== jeton || !g.isConnected) return;
       if (i >= sayfalar[s].length) {
-        if (s < sayfalar.length - 1) { setTimeout(() => { if (j !== jeton) return; s++; ciz('cevir-ileri'); oku(j, 0); }, 700); }
-        else { isaret(-1); kilidiAc(); }
+        isaret(-1); okunan.add(s);
+        if (okunan.size === sayfalar.length) kilidiAc();
+        else if (s < sayfalar.length - 1) { g.querySelector('#ileriS').classList.add('dikkat'); bilgiKutusu('Bilmediğin sözcüklere bakabilirsin. Hazırsan ▶ ile sayfayı çevir.', 3500); }
         return;
       }
       isaret(i); const bas = Date.now();
-      konus(sayfalar[s][i], () => { if (j !== jeton) return; setTimeout(() => oku(j, i + 1), Math.max(0, 400 - (Date.now() - bas))); }, yavas ? .7 : .9);
+      konus(sayfalar[s][i], () => { if (j !== jeton) return; setTimeout(() => oku(j, i + 1), Math.max(0, 400 - (Date.now() - bas))); }, yavas ? .75 : .95);
     };
-    const basla = (bastan) => { durdur(); D.yardim.dinle++; if (bastan) { s = 0; ciz(); } oku(jeton, 0); };
-    g.querySelector('#oynat').onclick = () => basla(false);
+    const sayfaOku = () => { durdur(); D.yardim.dinle++; oku(jeton, 0); };
+    g.querySelector('#oynat').onclick = sayfaOku;
     g.querySelector('#dur').onclick = durdur;
     g.querySelector('#hiz').onclick = e => { yavas = !yavas; e.currentTarget.classList.toggle('aktif', yavas); };
     g.querySelector('#geri').onclick = () => { durdur(); s--; ciz('cevir-geri'); };
-    g.querySelector('#ileriS').onclick = () => { durdur(); s++; ciz('cevir-ileri'); };
+    g.querySelector('#ileriS').onclick = () => { durdur(); s++; ciz('cevir-ileri'); setTimeout(() => { if (g.isConnected) sayfaOku(); }, 650); };
     ciz();
     bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
-    setTimeout(() => { if (g.isConnected && g.querySelector('#sayfa')) basla(true); }, 600);
+    setTimeout(() => { if (g.isConnected && g.querySelector('#sayfa')) sayfaOku(); }, 600);
   },
 
   // Renkli bilgi kartı: açılınca sesli okunur; okuma bitince devam açılır.
