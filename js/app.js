@@ -601,6 +601,59 @@ const RENDER = {
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
+  // A8 Zihin Haritası: ortada hikâye, çevresinde dallar. Havuz kartları otomatik denetlenir;
+  // çocuğun kendi kartları puanlanmaz, yanıtla birlikte öğretmene gider.
+  zihinHaritasi(g, ek) {
+    const yer = ek.dallar.map(() => []), kendi = ek.dallar.map(() => []), hata = new Set();
+    const havuz = kar(ek.kartlar.map((k, i) => ({ ...k, i }))); let sec = null, ro;
+    const cizgiler = () => {
+      const zh = g.querySelector('.zh'), svg = g.querySelector('.zh-cizgi'); if (!zh) return;
+      const r = zh.getBoundingClientRect(), m = zh.querySelector('.zh-merkez').getBoundingClientRect();
+      const mx = m.left + m.width / 2 - r.left, my = m.top + m.height / 2 - r.top;
+      svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+      svg.innerHTML = [...zh.querySelectorAll('.zh-dal')].map(d => { const b = d.getBoundingClientRect(), j = +d.dataset.j;
+        return `<line class="${yer[j].length || kendi[j].length ? 'dolu' : ''}" x1="${mx}" y1="${my}" x2="${b.left + b.width / 2 - r.left}" y2="${b.top + b.height / 2 - r.top}"/>`; }).join('');
+    };
+    const ciz = () => {
+      const bitti = !havuz.length;
+      g.innerHTML = basHTML(ek) + `<div class="zh"><svg class="zh-cizgi"></svg>
+        <div class="zh-merkez"><span>${ek.merkezIkon || '📖'}</span><b>${esc(ek.merkez)}</b></div>
+        ${ek.dallar.map((d, j) => `<button class="zh-dal zd${j} ${sec !== null ? 'hedef' : ''}" data-j="${j}" ${bitti ? 'disabled' : ''}><div class="bas">${esc(d)}</div>
+          ${yer[j].map(t => `<span class="zh-pil">${esc(t)}</span>`).join('')}${kendi[j].map(t => `<span class="zh-pil kendi">${esc(t)}</span>`).join('')}</button>`).join('')}</div>` +
+        (bitti
+          ? `<div class="zh-kendi"><div class="maskot-sira">${maskot('dusunen')}<div class="balon">${esc(ek.kendiSoru || 'Haritaya eklemek istediğin bir sözcük var mı? Yaz ve dalını seç.')}</div></div>
+              <div class="zh-form"><input id="zhK" maxlength="30" placeholder="Sözcüğün…" autocomplete="off"><select id="zhD">${ek.dallar.map((d, j) => `<option value="${j}">${esc(d)}</option>`).join('')}</select></div>
+              <button class="btn beyaz tam" id="zhEkle">➕ Haritaya ekle</button></div>`
+          : `<div class="cipler">${havuz.map(k => `<button class="cip ${sec === k.i ? 'secili' : ''}" data-i="${k.i}">${esc(k.metin)}</button>`).join('')}</div>`);
+      yardimBagla(g, ek.yonerge || ek.baslik || '');
+      if (ro) ro.disconnect(); ro = new ResizeObserver(cizgiler); ro.observe(g.querySelector('.zh')); cizgiler();
+      g.querySelectorAll('.cip').forEach(c => c.onclick = () => { sec = +c.dataset.i; ses('tik'); konus(ek.kartlar[sec].metin); ciz(); });
+      g.querySelectorAll('.zh-dal').forEach(b => b.onclick = () => {
+        if (sec === null) { bilgiKutusu('Önce aşağıdan bir sözcük seç.', 1800); return; }
+        const j = +b.dataset.j, k = ek.kartlar[sec];
+        if (j === k.dal) {
+          puan(true, !hata.has(sec)); yer[j].push(k.metin); havuz.splice(havuz.findIndex(x => x.i === sec), 1); sec = null; ciz();
+          if (!havuz.length) bitir();
+        } else {
+          puan(false, !hata.has(sec)); hata.add(sec);
+          b.classList.remove('salla'); void b.offsetWidth; b.classList.add('salla'); bilgiKutusu('Bu dal olmadı. Başka bir dal dene!', 1800);
+        }
+      });
+      const e = g.querySelector('#zhEkle');
+      if (e) e.onclick = () => {
+        const t = g.querySelector('#zhK').value.trim(); if (t.length < 2) { bilgiKutusu('Önce bir sözcük yaz.', 1800); return; }
+        kendi[+g.querySelector('#zhD').value].push(t); ses('dogru'); ciz(); bitir();
+      };
+    };
+    const bitir = () => {
+      D.yanit[ek._i] = { ilkDenemedeYanlis: [...hata].map(i => ek.kartlar[i].metin),
+        kendiKartlar: ek.dallar.flatMap((d, j) => kendi[j].map(t => ({ dal: d, metin: t }))),
+        harita: Object.fromEntries(ek.dallar.map((d, j) => [d, [...yer[j], ...kendi[j]]])) };
+      bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: esc(ek.sonra || 'Haritan hazır!'), etiket: 'DEVAM', tikla: () => { if (ro) ro.disconnect(); ileri(); } });
+    };
+    bar({ etiket: 'DEVAM', aktif: false }); ciz();
+  },
+
   kelimeSec(g, ek) {
     const m = I.metinler[ek.metin];
     const sozler = trKucuk(m.paragraflar.join(' ')).split(/[\s.,!?;:“”"…]+/).filter(Boolean);

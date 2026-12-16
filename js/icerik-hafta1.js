@@ -1,6 +1,6 @@
 // 1. HAFTA İÇERİĞİ
 // Her aşama bir "ada", her etkinlik bir "ders"tir. Bir etkinlik, sırayla açılan ekranlardan oluşur.
-// Ekran türleri: bilgi, tahmin, oku, kartlar, eslestir, sirala, coktan, grupla, kelimeSec, bosluk,
+// Ekran türleri: bilgi, tahmin, oku, kartlar, eslestir, sirala, coktan, grupla, kelimeSec, zihinHaritasi, bosluk,
 //                rehberliYazma (3. aşama), bireyselYazma (4. aşama), kontrolListesi (5. aşama)
 
 window.HY_ICERIK = {
@@ -91,6 +91,29 @@ window.HY_ICERIK = {
               ] },
             { tur: 'bilgi', maskot: 'mutlu',
               metin: 'Süper! Sık kullanılan sözcükler bize hikâyenin kahramanını, yerini ve olayını söyler. Bir hikâyede hep bunlar vardır.' }
+          ]
+        },
+        {
+          // Havuz A8 (adım 4: Türün yapısal özelliklerini tahmin etme)
+          id: '1.5', ad: 'Zihin Haritası', ikon: '🕸️',
+          ekranlar: [
+            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Zihin Haritası',
+              metin: 'Bir hikâyenin haritasını çıkaralım! Ortada Küçük Su Damlası var. Sözcük kartlarını doğru dallara yerleştir.' },
+            { tur: 'zihinHaritasi', baslik: 'Hikâyenin haritasını çıkar',
+              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun.',
+              sv: 'Tryck först på ett ord och sedan på rätt gren i tankekartan.',
+              merkez: 'Küçük Su Damlası', merkezIkon: '💧',
+              dallar: ['🦸 Kahraman', '✨ Kahramanın özellikleri', '📍 Yer', '⏰ Zaman', '💭 Hayali / sorunu', '🌸 Sonuç'],
+              kartlar: [
+                { metin: 'küçük bir su damlası', dal: 0 }, { metin: 'meraklı', dal: 1 }, { metin: 'hafif', dal: 1 },
+                { metin: 'deniz', dal: 2 }, { metin: 'bulut', dal: 2 }, { metin: 'toprak', dal: 2 },
+                { metin: 'bir gün öğlen', dal: 3 }, { metin: 'yağmur olup yere düşmek', dal: 4 },
+                { metin: 'tohumla buluşup çiçek açmak', dal: 5 }
+              ],
+              kendiSoru: 'Haritaya senin eklemek istediğin bir sözcük var mı? Yaz ve hangi dala gideceğini seç. İstersen hiç eklemeden devam edebilirsin.',
+              sonra: 'Haritan hazır! Hikâyenin bütün parçaları yerinde.' },
+            { tur: 'bilgi', maskot: 'mutlu',
+              metin: 'Süper! Haritan bize bir hikâyede kahraman, yer, zaman, bir sorun ya da hayal ve bir sonuç olduğunu gösteriyor. Kendi hikâyeni yazarken bu haritayı kullanacaksın.' }
           ]
         }
       ]

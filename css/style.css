@@ -380,3 +380,33 @@ body.genis #app { max-width: 1240px; }
 .a-dugmeler { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
 .a-dugmeler .btn { font-size: 20px; padding: 16px 28px; }
 .a-final { min-height: 70px; }
+
+/* ── Zihin haritası (A8) ── */
+.zh { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; margin: 10px 0 16px; }
+.zh-cizgi { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.zh-cizgi line { stroke: #B9D9D2; stroke-width: 4; stroke-linecap: round; }
+.zh-cizgi line.dolu { stroke: var(--ana); }
+.zh-merkez { grid-column: 2; grid-row: 2; z-index: 1; align-self: center; justify-self: center; width: min(100%, 160px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #BFEAFF, #49B6EC 70%); border: 4px solid #fff; box-shadow: 0 7px 0 #2E8FC4, 0 12px 22px rgba(30,58,52,.15);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #0B3D58; padding: 12px; }
+.zh-merkez span { font-size: 40px; line-height: 1; }
+.zh-merkez b { font-family: var(--baslik); font-size: 16px; line-height: 1.1; margin-top: 6px; }
+.zh-dal { z-index: 1; text-align: left; background: #fff; border: 3px solid var(--cizgi); border-radius: 18px; padding: 10px; min-height: 88px; box-shadow: 0 4px 0 var(--cizgi); color: var(--koyu); }
+.zh-dal:disabled { cursor: default; }
+.zh-dal.hedef { border-color: var(--ana); box-shadow: 0 4px 0 var(--ana); background: var(--ana-a); }
+.zh-dal.salla { animation: salla .3s; border-color: var(--yanlis); }
+.zh-dal .bas { font-weight: 900; font-size: 15px; }
+.zh-pil { display: inline-block; margin: 6px 4px 0 0; padding: 4px 9px; border-radius: 10px; background: var(--dogru-a); font-size: 14px; }
+.zh-pil.kendi { background: #FFF0E6; outline: 2px dashed var(--vurgu); }
+.zd0 { grid-column: 1; grid-row: 1; } .zd1 { grid-column: 3; grid-row: 1; } .zd2 { grid-column: 1; grid-row: 2; }
+.zd3 { grid-column: 3; grid-row: 2; } .zd4 { grid-column: 1; grid-row: 3; } .zd5 { grid-column: 3; grid-row: 3; }
+.zh-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 10px 0; }
+.zh-form input, .zh-form select { font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border: 2px solid var(--cizgi); border-radius: 14px; background: #fff; color: var(--koyu); }
+.zh-form input:focus, .zh-form select:focus { outline: 3px solid var(--ana); }
+@media (max-width: 560px) {
+  .zh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zh-merkez { grid-column: 1 / 3; grid-row: 1; width: 130px; }
+  .zd0, .zd1, .zd2, .zd3, .zd4, .zd5 { grid-column: auto; grid-row: auto; }
+  .zh-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .zh-dal.salla { animation: none; } }
