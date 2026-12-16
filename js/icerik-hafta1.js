@@ -68,7 +68,7 @@ window.HY_ICERIK = {
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1,
               ipucu: 'Konuşan bir su damlası… Böyle hikâyeleri en çok kimler okur?' },
             { tur: 'coktan', soru: 'Hikâyeyi kim anlatıyor?', sv: 'Vem berättar historien?',
-              secenekler: ['Su damlası kendisi anlatıyor. (“Ben denizde yüzüyordum…”)', 'Tohum anlatıyor. (“Toprağın içinde su damlasını bekliyordum…”)', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
+              secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
               ipucu: 'Hikâyede “ben denizde yüzüyordum” mu yazıyor, yoksa “su damlası denizde yüzüyordu” mu?',
               dogruMesaj: 'Harika dedektif!',
               sonraBilgi: { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
