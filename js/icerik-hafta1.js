@@ -75,7 +75,7 @@ window.HY_ICERIK = {
                 { ikon: '✍️', ad: 'Yazan kişi', metin: 'Hikâyeyi bir yazar yazar. Yazar, hayal gücünü kullanarak olayları anlatır.' },
                 { ikon: '🧒', ad: 'Kime yazılmış?', metin: 'Bu hikâye çocuklar için yazılmış. Yani senin gibi okurlar için!' }
               ],
-              son: 'Sen de bir hikâye yazarken bu dört şeyi düşüneceksin.' }
+              son: 'Sen de bir hikâye yazmadan önce kim için, hangi konuda ve hangi amaçla yazacağına karar vermelisin.' }
           ]
         },
         {
