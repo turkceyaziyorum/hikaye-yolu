@@ -71,25 +71,31 @@ window.HY_ICERIK = {
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1 },
             { tur: 'coktan', soru: 'Hikâyeyi kim anlatıyor?', sv: 'Vem berättar historien?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
-              ipucu: 'Hikâyede “ben denizde yüzüyordum” mu yazıyor, yoksa “su damlası denizde yüzüyordu” mu?',
+              ipucu: 'Hikâyeyi metnin içinden bir kahraman mı, yoksa metnin dışından birisi mi anlatıyor?',
               dogruMesaj: 'Harika dedektif!',
-              sonraBilgi: { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
-                paragraflar: [
-                  '**Bu hikâyeyi bir anlatıcı anlatıyor.** Anlatıcı hikâyenin içinde değil. Her şeyi uzaktan görüyor ve bize anlatıyor.',
-                  'Bir hikâyede kahramanların konuşmaları tırnak işareti “ ” ya da konuşma çizgisi – ile yazılır. Örneğin: _“Sonunda sıra bana geldi!”_ Bu cümleyi su damlası söylüyor.',
-                  'Ama bu hikâyede tırnak işareti ya da konuşma çizgisi olmayan cümleler **çoğunlukta**. Örneğin: _Su damlası gökyüzüne uçtu. Su damlası yere düştü._ Bu cümleleri anlatıcı söylüyor.',
-                  'Bu hikâyeyi su damlası değil, **anlatıcı** anlatıyor.'
-                ],
-                sv: 'Berättaren är inte med i berättelsen. Berättaren ser allt och berättar för oss.' } },
+              sonraBilgi: [
+                { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
+                  kartlar: [
+                    { ikon: '🎭', baslik: 'İki çeşit anlatıcı',
+                      paragraflar: ['Bir hikâye, **hikâyenin içindeki kahramanlardan biri** tarafından anlatılabilir.', 'Ya da **hikâyenin dışında olan birisi** tarafından anlatılabilir.'] },
+                    { ikon: '🔭', baslik: 'Bizim hikâyemizde',
+                      paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin: _Su damlası gökyüzüne uçtu. Su damlası yere düştü._ Bu cümleleri anlatıcı söylüyor.'] }
+                  ],
+                  sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
+                { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
+                  metinKutusu: { baslik: '💧 Hikâyemizin girişi, başka bir anlatıcıyla:',
+                    paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
+                  secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0,
+                  ipucu: 'Metinde “ben” diyen kim?', dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
+              ] },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
               maddeler: [
                 { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
-                { ikon: '✍️', ad: 'Yazan kişi', metin: 'Hikâyeyi bir yazar yazar. Yazar, hayal gücünü kullanarak olayları anlatır.' },
-                { ikon: '🧒', ad: 'Kime yazılmış?', metin: 'Bu hikâye çocuklar için yazılmış. Yani senin gibi okurlar için!' }
+                { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
               ],
-              son: 'Sen de bir hikâye yazmadan önce kim için, hangi konuda ve hangi amaçla yazacağına karar vermelisin.' }
+              son: 'Sen de bir hikâye yazmadan önce kim için, hangi konuda ve hangi amaçla yazacağına karar vermelisin. Sonra hikâyeni içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacağına karar ver.' }
           ]
         },
         {

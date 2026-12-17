@@ -657,8 +657,12 @@ const RENDER = {
   notKart(g, ek) {
     const bicim = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>');
     const duz = s => s.replace(/\*\*|_/g, '');
-    g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
-      <div class="balon not-kart">${ek.paragraflar.map(p => `<p>${bicim(p)}</p>`).join('')}${ek.sv ? `<p class="nk-sv">🇸🇪 ${esc(ek.sv)}</p>` : ''}</div>`;
+    if (ek.kartlar) ek.paragraflar = ek.kartlar.flatMap(k => k.paragraflar);
+    g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : ''}</div>
+      ${ek.sv ? `<div class="sv" data-svk>🇸🇪 ${esc(ek.sv)}</div>` : ''}` + (ek.kartlar
+      ? `<div class="bk-sira">${ek.kartlar.map((k, j) => `<div class="bk-kart bk${j}"><div class="bk-rozet">${j + 1}</div><div class="bk-ikon">${k.ikon}</div><h4>${esc(k.baslik)}</h4>${k.paragraflar.map(p => `<p>${bicim(p)}</p>`).join('')}</div>`).join('')}</div>`
+      : `<div class="balon not-kart">${ek.paragraflar.map(p => `<p>${bicim(p)}</p>`).join('')}</div>`);
+    yardimBagla(g, '');
     let jeton = 0;
     const oku = (j, i) => { if (j !== jeton || i >= ek.paragraflar.length || !g.isConnected) return; konus(duz(ek.paragraflar[i]), () => setTimeout(() => oku(j, i + 1), 300)); };
     g.querySelector('[data-dinle]').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
@@ -806,8 +810,9 @@ const RENDER = {
   coktan(g, ek) {
     const s = kar(ek.secenekler.map((t, i) => ({ t, i }))); let sec = null;
     g.innerHTML = basHTML(ek, ek.soru) + (ek._tekrar ? '<p class="yonerge">🔁 Bu soruyu bir daha deneyelim.</p>' : '') +
+      (ek.metinKutusu ? `<div class="metin-kutusu"><div class="mk-ust">${esc(ek.metinKutusu.baslik || '')}</div>${ek.metinKutusu.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '') +
       `<div class="secenekler">${s.map(x => `<button class="secenek" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
-    yardimBagla(g, ek.soru + ' ' + ek.secenekler.join('. '));
+    yardimBagla(g, (ek.metinKutusu ? ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
     bar({ etiket: 'KONTROL ET', aktif: false });
     const bs = g.querySelectorAll('.secenek');
     const kontrol = () => {
@@ -815,7 +820,7 @@ const RENDER = {
       puan(ok, !ek._tekrar); D.yanit[ek._i + (ek._tekrar ? '_tekrar' : '')] = ek.secenekler[sec];
       bs.forEach(b => { if (+b.dataset.i === ek.dogru && ok) b.classList.add('dogru'); else if (+b.dataset.i === sec && !ok) b.classList.add('yanlis'); });
       // Doğru cevaptan sonra gösterilecek bilgi ekranı varsa hemen arkasına eklenir.
-      if (ok && ek.sonraBilgi && !D.ekranlar.some(x => x._bilgiIcin === ek._i)) D.ekranlar.splice(D.i + 1, 0, { ...ek.sonraBilgi, _bilgiIcin: ek._i, _i: ek._i + '_bilgi' });
+      if (ok && ek.sonraBilgi && !D.ekranlar.some(x => x._bilgiIcin === ek._i)) D.ekranlar.splice(D.i + 1, 0, ...[].concat(ek.sonraBilgi).map((s, k) => ({ ...s, _bilgiIcin: ek._i, _i: ek._i + '_bilgi' + k })));
       if (ok) bar({ durum: 'dogru', mesaj: ek.dogruMesaj || rastgele(OVGU), etiket: 'DEVAM', tikla: ileri });
       else {
         if (!ek._tekrar) D.ekranlar.push({ ...ek, _tekrar: true });

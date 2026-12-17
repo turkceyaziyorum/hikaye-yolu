@@ -502,3 +502,13 @@ body.genis #app { max-width: 1240px; }
 .dedektif-svg .buyutec { animation: buyutec 2.2s ease-in-out infinite; transform-origin: 58px -6px; }
 @keyframes buyutec { 50% { transform: translate(8px, -6px) rotate(-8deg); } }
 .ds-balon { margin: 12px 0; background: #fff; border: 3px solid #ffb020; border-radius: 20px; padding: 14px 16px; font-size: 20px; font-weight: 800; text-align: center; box-shadow: 0 5px 0 #f0d39a; }
+/* Anlatıcı bilgi kartları */
+.bk-sira { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.bk-kart { position: relative; border-radius: 24px; padding: 18px 18px 14px; color: #2a1a3a; font-size: 18px; line-height: 1.5; font-weight: 600; box-shadow: 0 6px 0 rgba(0,0,0,.1); animation: bkGel .5s ease both; }
+.bk-kart.bk0 { background: linear-gradient(150deg, #ffe08a, #ffb3c7); } .bk-kart.bk1 { background: linear-gradient(150deg, #b8f0ff, #c9b8ff); animation-delay: .15s; }
+.bk-kart h4 { margin: 4px 0 8px; font-size: 22px; font-weight: 900; } .bk-kart p { margin: 0 0 8px; } .bk-kart b { color: #c2185b; }
+.bk-ikon { font-size: 46px; } .bk-rozet { position: absolute; top: -10px; right: -6px; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 3px solid #f0a020; font-weight: 900; display: grid; place-items: center; }
+@keyframes bkGel { from { transform: translateY(16px) scale(.96); opacity: 0; } }
+.metin-kutusu { background: #fffdf6; border: 3px solid #5cc8ff; border-radius: 18px; padding: 12px 16px; margin: 8px 0 14px; font-size: 18px; line-height: 1.6; font-weight: 600; }
+.metin-kutusu .mk-ust { font-weight: 900; color: #1b82ba; margin-bottom: 6px; } .metin-kutusu p { margin: 0 0 6px; }
+.sk-izgara .sk-madde:nth-child(3):last-child { grid-column: 1 / -1; }
