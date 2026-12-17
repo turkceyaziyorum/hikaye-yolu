@@ -280,7 +280,7 @@ body.genis #app { max-width: 1240px; }
 .y-dugum .y-ad { font-size: 16px; fill: #3F5A54; }
 @keyframes dugumYak { to { fill: var(--ana); stroke: var(--ana-k); } }
 .y-dugum:has(circle) text:first-of-type { fill: var(--koyu); }
-.k-maskot { position: absolute; right: 14px; bottom: 120px; width: 84px; }
+.k-maskot { position: absolute; left: 18px; top: 24px; width: 84px; }
 .k-maskot .maskot { width: 84px; height: auto; }
 
 /* Bölümler */
