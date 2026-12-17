@@ -131,6 +131,9 @@ function sesleriYukle() {
 }
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
+  // Yeni bir ses başlarken öncekini sustur: iki ses asla üst üste çalmaz.
+  if (calan) { const o = calan; calan = null; o.onended = o.onerror = null; o._son = null; o.pause(); }
+  if ('speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.cancel();
   const kayit = KAYIT[sesAnahtar(metin)];
   if (TEST && !kayit && metin) (window.__EKSIK = window.__EKSIK || new Set()).add(metin);
   if (kayit) {
