@@ -502,6 +502,20 @@ function sayfaResmi(i) {
   ];
   return `<svg viewBox="0 0 400 170" role="img" aria-hidden="true">${S[[1, 2, 7, 3, 4, 5, 6][i]] || ''}</svg>`;
 }
+function dedektifSVG() {
+  return `<svg viewBox="0 0 320 170" class="dedektif-svg" aria-hidden="true">
+  <rect width="320" height="170" rx="18" fill="#fff3d6"/><circle cx="270" cy="34" r="16" fill="#ffd23f"/>
+  ${[[30, 150], [62, 138], [96, 150], [130, 138]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#c9a06a" opacity=".6"/>`).join('')}
+  <g transform="translate(205 60)"><rect x="-40" y="-30" width="80" height="62" rx="6" fill="#fffdf6" stroke="#c49a62" stroke-width="3"/><path d="M-28 -14 H28 M-28 -2 H28 M-28 10 H16" stroke="#c49a62" stroke-width="3"/><text x="0" y="-36" text-anchor="middle" font-size="16">❓</text></g>
+  <g transform="translate(95 92)">
+   <path d="M-30 -42 Q0 -60 30 -42 L26 -30 H-26Z" fill="#8a5a2c" stroke="#5e3515" stroke-width="2"/><rect x="-36" y="-32" width="72" height="8" rx="4" fill="#6e4220"/>
+   <circle cy="0" r="30" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="3"/><circle cx="-10" cy="-4" r="5" fill="#1a2a4a"/><circle cx="11" cy="-4" r="5" fill="#1a2a4a"/><circle cx="-8" cy="-6" r="1.8" fill="#fff"/><circle cx="13" cy="-6" r="1.8" fill="#fff"/>
+   <path d="M-9 12 Q0 20 10 12" stroke="#1a2a4a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-20" cy="8" rx="5" ry="3" fill="#ff9aa8" opacity=".7"/><ellipse cx="21" cy="8" rx="5" ry="3" fill="#ff9aa8" opacity=".7"/>
+   <path d="M-20 26 Q-24 50 -16 60 H16 Q24 50 20 26Z" fill="#c9783a" stroke="#8a4a1a" stroke-width="2"/>
+   <g class="buyutec"><circle cx="58" cy="-6" r="22" fill="#e8f7ff" fill-opacity=".6" stroke="#6e4220" stroke-width="6"/><path d="M42 10 L22 32" stroke="#6e4220" stroke-width="8" stroke-linecap="round"/><path d="M48 -14 q6 -6 14 -4" stroke="#fff" stroke-width="3" fill="none"/></g>
+  </g>
+  ${[[245, 128], [290, 100], [170, 22]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4Z" fill="#ffb020"/>`).join('')}</svg>`;
+}
 function damlaYolcuSVG() {
   return `<svg viewBox="0 0 360 200" class="damla-yolcu" role="img" aria-label="Bavulunu alıp uçağa koşan su damlası">
   <path d="M10 180 H350" stroke="#9ad0ec" stroke-width="4" stroke-dasharray="14 10"/>
@@ -527,8 +541,12 @@ function damlaYolcuSVG() {
 // ───────────── Ekran türleri ─────────────
 const RENDER = {
   bilgi(g, ek) {
-    g.innerHTML = `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="maskot-sira">${maskot(ek.maskot || 'mutlu', 'zipla')}<div class="balon">${esc(ek.metin)}</div></div>
-      <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>`;
+    const svBtn = ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : '', svKutu = ek.sv ? `<div class="sv" data-svk>🇸🇪 ${esc(ek.sv)}</div>` : '';
+    g.innerHTML = ek.sahne === 'dedektif'
+      ? `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="dedektif-sahne">${dedektifSVG()}<div class="ds-balon">${esc(ek.metin)}</div></div>
+        <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`
+      : `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="maskot-sira">${maskot(ek.maskot || 'mutlu', 'zipla')}<div class="balon">${esc(ek.metin)}</div></div>
+      <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`;
     yardimBagla(g, ek.metin);
     bar({ etiket: 'DEVAM', tikla: ileri });
   },
@@ -569,8 +587,7 @@ const RENDER = {
     g.innerHTML = `<h3>${esc(ek.baslik || 'Hikâyeyi dinliyorum')}</h3><p class="yonerge">${esc(ek.yonerge)}</p>
       <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Sayfayı dinle</button><button class="ikon-btn" id="dur">⏸ Dur</button><button class="ikon-btn" id="hiz">🐢 Yavaş</button></div>
       <div class="ekitap"><div class="ek-sayfa" id="sayfa"></div>
-      <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>
-      <div class="kaynak">${esc(m.kaynak)}</div>`;
+      <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>`;
     const ciz = (yon) => {
       const el = g.querySelector('#sayfa');
       el.innerHTML = `<div class="ek-resim">${sayfaResmi(s)}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
@@ -690,6 +707,34 @@ const RENDER = {
     bar({ etiket: 'OKUDUM', tikla: () => { calisiyor = false; sustur(); D.yanit[ek._i] = { okumaSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
   },
 
+  // Dinle ve seç: Türkçe sözcük sesli okunur, çocuk doğru resmi seçer.
+  dinleSec(g, ek) {
+    const turlar = kar(ek.kartlar.map((k, i) => ({ ...k, i }))); let n = 0, ilk = true, ilkDogru = 0;
+    const R = ['#ffe1ec', '#fff1c4', '#d9f7e3', '#dcecff'];
+    const ciz = () => {
+      const h = turlar[n]; const sec = kar([h, ...kar(ek.kartlar.filter((_, i) => i !== h.i)).slice(0, 3)]);
+      g.innerHTML = basHTML(ek) + `<div class="ds-ust"><div class="ds-noktalar">${turlar.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
+        <button class="ds-hoparlor" id="dsOyn" aria-label="Sözcüğü dinle">🔊</button><div class="ds-ipucu">Dinle ve doğru resme dokun!</div></div>
+        <div class="ds-izgara">${sec.map((k, j) => `<button class="ds-kart" data-i="${k.i}" style="background:${R[j]}">${k.resim ? `<img src="${k.resim}" alt="">` : `<span class="e">${k.emoji}</span>`}</button>`).join('')}</div>`;
+      yardimBagla(g, ek.yonerge || '');
+      const oyn = () => { sustur(); konus(h.tr); const b = g.querySelector('#dsOyn'); b.classList.remove('caliyor'); void b.offsetWidth; b.classList.add('caliyor'); };
+      g.querySelector('#dsOyn').onclick = oyn; setTimeout(() => { if (g.isConnected) oyn(); }, 350);
+      g.querySelectorAll('.ds-kart').forEach(b => b.onclick = () => {
+        if (D._kilit) return;
+        if (+b.dataset.i === h.i) {
+          D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru');
+          b.insertAdjacentHTML('beforeend', `<span class="ds-etiket">${esc(h.tr)}</span>`);
+          setTimeout(() => { D._kilit = false; n++; ilk = true;
+            if (n < turlar.length) ciz();
+            else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: turlar.length }; g.querySelector('.ds-noktalar').innerHTML = turlar.map(() => '<i class="tamam"></i>').join('');
+              bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${turlar.length} sözcüğün ${ilkDogru} tanesini ilk denemede buldun!`, etiket: 'DEVAM', tikla: ileri }); }
+          }, 1300);
+        } else { puan(false, ilk); ilk = false; b.classList.remove('yanlis'); void b.offsetWidth; b.classList.add('yanlis'); setTimeout(oyn, 500); }
+      });
+    };
+    bar({ etiket: 'DEVAM', aktif: false }); ciz();
+  },
+
   kartlar(g, ek) {
     g.innerHTML = basHTML(ek) + `<div class="kart-izgara">${ek.kartlar.map((k, i) => `<button class="kart" data-i="${i}"><div class="ic">
       <div class="yuz">${k.resim ? `<img class="kart-resim" src="${k.resim}" alt="" onerror="this.outerHTML='<span class=e>${k.emoji}</span>'">` : `<span class="e">${k.emoji}</span>`}${esc(k.tr)}</div><div class="yuz arka"><span class="e">🇸🇪</span>${esc(k.sv)}</div></div></button>`).join('')}</div>`;
@@ -704,15 +749,16 @@ const RENDER = {
 
   eslestir(g, ek) {
     const sol = kar(ek.ciftler.map((c, i) => ({ t: c[0], i }))), sag = kar(ek.ciftler.map((c, i) => ({ t: c[1], i })));
-    g.innerHTML = basHTML(ek) + `<div class="eslestir"><div class="secenekler">${sol.map(x => `<button class="secenek" data-y="s" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>
-      <div class="secenekler">${sag.map(x => `<button class="secenek" data-y="g" data-i="${x.i}">🇸🇪 ${esc(x.t)}</button>`).join('')}</div></div>`;
+    const R = ['#ff7aa8', '#ffb020', '#38c172', '#3a9bf0', '#a46cf0', '#ff7043'];
+    g.innerHTML = basHTML(ek) + `<div class="eslestir ${ek.anlam ? 'anlam-oyun' : ''}"><div class="secenekler">${sol.map((x, k) => `<button class="secenek" data-y="s" data-i="${x.i}" ${ek.anlam ? `style="--r:${R[k % R.length]}"` : ''}>${esc(x.t)}</button>`).join('')}</div>
+      <div class="secenekler">${sag.map(x => `<button class="secenek" data-y="g" data-i="${x.i}">${ek.anlam ? '' : '🇸🇪 '}${esc(x.t)}</button>`).join('')}</div></div>`;
     yardimBagla(g, ek.ciftler.map(c => c[0]).join(', '));
     let secili = null, biten = 0; const hatali = new Set();
     bar({ etiket: 'DEVAM', aktif: false });
     g.querySelectorAll('.eslestir .secenek').forEach(b => b.onclick = () => {
       if (!secili || secili.dataset.y === b.dataset.y) {
         if (secili) secili.classList.remove('secili'); secili = b; b.classList.add('secili'); ses('tik');
-        if (b.dataset.y === 's') { sustur(); konus(b.textContent); } return;
+        if (b.dataset.y === 's' || ek.anlam) { sustur(); konus(b.textContent); } return;
       }
       const a = secili; secili = null; a.classList.remove('secili');
       const solI = (a.dataset.y === 's' ? a : b).dataset.i;
