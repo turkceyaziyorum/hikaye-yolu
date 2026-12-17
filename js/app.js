@@ -403,7 +403,7 @@ function harita() {
     const i = +b.dataset.i;
     if (!acik(i)) { ses('yanlis'); bilgiKutusu('🔒 Önce önceki etkinliği bitir!'); return; }
     ses('tik');
-    const gereken = DUZ[i].e.ekranlar.filter(x => x.tur === 'oku' || x.tur === 'ekitap' || x.tur === 'kelimeSec' || x.metinAc).map(x => x.metin || x.metinAc);
+    const gereken = DUZ[i].e.ekranlar.filter(x => x.tur === 'oku' || x.tur === 'ekitap' || x.tur === 'kelimeSec' || x.metinAc || x.yanMetin).map(x => x.metin || x.metinAc || x.yanMetin.metin);
     const eksik = () => gereken.some(k => !I.metinler[k]);
     if (eksik()) {
       bilgiKutusu('📖 Hikâye yükleniyor…', 2000);
@@ -813,6 +813,11 @@ const RENDER = {
       (ek.metinKutusu ? `<div class="metin-kutusu"><div class="mk-ust">${esc(ek.metinKutusu.baslik || '')}</div>${ek.metinKutusu.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '') +
       `<div class="secenekler">${s.map(x => `<button class="secenek" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
     yardimBagla(g, (ek.metinKutusu ? ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
+    if (ek.yanMetin && I.metinler[ek.yanMetin.metin]) {
+      const sc = g.querySelector('.secenekler'), m = I.metinler[ek.yanMetin.metin], w = document.createElement('div'); w.className = 'yan-duzen';
+      sc.before(w); w.appendChild(sc);
+      w.insertAdjacentHTML('beforeend', `<div class="yan-metin"><div class="ym-ust">${m.gorsel || '📖'} ${esc(m.baslik)}</div><p>${esc(m.paragraflar[ek.yanMetin.p || 0])}</p></div>`);
+    }
     bar({ etiket: 'KONTROL ET', aktif: false });
     const bs = g.querySelectorAll('.secenek');
     const kontrol = () => {
