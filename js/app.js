@@ -814,9 +814,10 @@ const RENDER = {
       `<div class="secenekler">${s.map(x => `<button class="secenek" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
     yardimBagla(g, (ek.metinKutusu ? (ek.metinKutusu.yonerge || '') + ' ' + ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
     if (ek.yanMetin && I.metinler[ek.yanMetin.metin]) {
-      const sc = g.querySelector('.secenekler'), m = I.metinler[ek.yanMetin.metin], w = document.createElement('div'); w.className = 'yan-duzen';
-      sc.before(w); w.appendChild(sc);
-      w.insertAdjacentHTML('beforeend', `<div class="yan-metin"><div class="ym-ust">${m.gorsel || '📖'} ${esc(m.baslik)}</div><p>${esc(m.paragraflar[ek.yanMetin.p || 0])}</p></div>`);
+      const sc = g.querySelector('.secenekler'), m = I.metinler[ek.yanMetin.metin];
+      sc.insertAdjacentHTML('beforebegin', `<div class="a-defter"><div class="a-pin">📖 Hikâyenin ilk paragrafı</div><p>${esc(m.paragraflar[ek.yanMetin.p || 0])}</p></div>`);
+      sc.classList.add('renkli-sec'); const R = ['#38c172', '#3a9bf0', '#ff7aa8', '#ffb020'];
+      sc.querySelectorAll('.secenek').forEach((b, k) => { const j = +b.dataset.i; b.style.setProperty('--r', R[j % R.length]); if (ek.ikonlar) b.insertAdjacentHTML('afterbegin', `<i>${ek.ikonlar[j]}</i>`); });
     }
     bar({ etiket: 'KONTROL ET', aktif: false });
     const bs = g.querySelectorAll('.secenek');

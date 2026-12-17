@@ -72,7 +72,7 @@ window.HY_ICERIK = {
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1 },
             { tur: 'coktan', soru: 'Hikâyeyi kim anlatıyor?', sv: 'Vem berättar historien?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
-              yanMetin: { metin: 'damla', p: 0 },
+              yanMetin: { metin: 'damla', p: 0 }, ikonlar: ['💧', '🌱', '👀'],
               ipucu: 'Hikâyeyi metnin içinden bir kahraman mı, yoksa metnin dışından birisi mi anlatıyor?',
               dogruMesaj: 'Harika dedektif!',
               sonraBilgi: [
