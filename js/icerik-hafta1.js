@@ -81,7 +81,7 @@ window.HY_ICERIK = {
                     { ikon: '🎭', baslik: 'İki çeşit anlatıcı',
                       paragraflar: ['Bir hikâye, **hikâyenin içindeki kahramanlardan biri** tarafından anlatılabilir.', 'Ya da **hikâyenin dışında olan birisi** tarafından anlatılabilir.'] },
                     { ikon: '🔭', baslik: 'Bizim hikâyemizde',
-                      paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin: _Su damlası gökyüzüne uçtu. Su damlası yere düştü._ Bu cümleleri anlatıcı söylüyor.'] }
+                      paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin,', '_Su damlası gökyüzüne uçtu. Su damlası yere düştü._'] }
                   ],
                   sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
                 { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
