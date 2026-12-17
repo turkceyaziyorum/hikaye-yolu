@@ -132,13 +132,13 @@ function sesleriYukle() {
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
   // Yeni bir ses başlarken öncekini sustur: iki ses asla üst üste çalmaz.
-  if (calan) { const o = calan; calan = null; o.onended = o.onerror = null; o._son = null; o.pause(); }
+  if (calan) { const o = calan; calan = null; o._iptal = true; o.pause(); }
   if ('speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.cancel();
   const kayit = KAYIT[sesAnahtar(metin)];
   if (TEST && !kayit && metin) (window.__EKSIK = window.__EKSIK || new Set()).add(metin);
   if (kayit) {
     const a = new Audio('data:audio/mpeg;base64,' + kayit); calan = a; let tamam = false;
-    const son = () => { if (tamam) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
+    const son = () => { if (tamam || a._iptal) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
     a.playbackRate = hiz && hiz < .8 ? .8 : 1; a.onended = son; a.onerror = son; a._son = son;
     a.onloadedmetadata = () => setTimeout(son, (a.duration / a.playbackRate + 1.5) * 1000);
     setTimeout(() => { if (!a.duration) son(); }, 4000);
