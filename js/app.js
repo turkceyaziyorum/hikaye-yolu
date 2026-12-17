@@ -299,7 +299,7 @@ function yolculukSVG() {
     <path d="${yol}" class="yol-arka"/><path d="${yol}" class="yol-on" id="kYol"/>
     ${xs.map((x, i) => `<g class="y-dugum" style="--g:${i * .5}s"><circle cx="${x}" cy="${ys[i]}" r="17"/><text x="${x}" y="${ys[i] + 6}">${i + 1}</text>
       <text class="y-ad" x="${x}" y="${ys[i] + 46}">${i + 1}. Hafta</text></g>`).join('')}
-    <text x="${xs[5] + 30}" y="${ys[5] - 6}" font-size="26">🏆</text>
+    <circle cx="${xs[5] + 34}" cy="${ys[5] - 30}" r="26" fill="#FFD84D" stroke="#EE6C2D" stroke-width="3"/><text x="${xs[5] + 34}" y="${ys[5] - 18}" font-size="34" text-anchor="middle">🏆</text>
   </svg>`;
 }
 
@@ -360,9 +360,9 @@ function giris(acilisGecildi = false) {
   $('#gir').onclick = gir; $('#kod').onkeydown = e => { if (e.key === 'Enter') gir(); };
   // Robot yolculuk çizgisi üzerinde sürekli ileri-geri yürür.
   { const yolEl = $('#kYol'), svg = yolEl.ownerSVGElement, rob = app.querySelector('.k-maskot'), kart = app.querySelector('.k-kart'), L = yolEl.getTotalLength(), SURE = 9000; let t0 = null;
-    const adim = ts => { if (!app.contains(rob)) return; if (t0 === null) t0 = ts; const f = ((ts - t0) % (2 * SURE)) / SURE, o = f <= 1 ? f : 2 - f;
+    const adim = ts => { if (!app.contains(rob)) return; if (t0 === null) t0 = ts; const o = ((ts - t0) % SURE) / SURE;
       const p = yolEl.getPointAtLength(o * L), m = svg.getScreenCTM(), k = kart.getBoundingClientRect();
-      if (m) { const x = p.x * m.a + m.e - k.left, y = p.y * m.d + m.f - k.top; rob.style.transform = `translate(${x - 42}px, ${y - 96}px) scaleX(${f <= 1 ? 1 : -1})`; }
+      if (m) { const x = p.x * m.a + m.e - k.left, y = p.y * m.d + m.f - k.top; rob.style.transform = `translate(${x - 42}px, ${y - 96}px) `; }
       requestAnimationFrame(adim); };
     requestAnimationFrame(adim); }
   $('#aTekrar').onclick = acilis; $('#kGeri').onclick = e => { e.preventDefault(); acilis(); };
