@@ -594,6 +594,24 @@ function damlaYolcuSVG() {
 const RENDER = {
   bilgi(g, ek) {
     const svBtn = ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : '', svKutu = ek.sv ? `<div class="sv" data-svk>🇸🇪 ${esc(ek.sv)}</div>` : '';
+    if (ek.sahne === 'hazir') {
+      g.innerHTML = `<div class="hz-sahne"><svg viewBox="0 0 400 230" class="hz-svg" aria-hidden="true">
+        <defs><linearGradient id="hzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient></defs>
+        <rect width="400" height="230" fill="url(#hzG)"/><circle cx="340" cy="48" r="26" fill="#ffd84d" class="hz-gunes"/>
+        <g class="hz-bulut"><ellipse cx="80" cy="50" rx="34" ry="16" fill="#fff"/><ellipse cx="104" cy="42" rx="22" ry="15" fill="#fff"/></g>
+        <g class="hz-bulut b2"><ellipse cx="230" cy="34" rx="28" ry="12" fill="#fff"/><ellipse cx="250" cy="28" rx="18" ry="12" fill="#fff"/></g>
+        <path class="hz-dalga" d="M0 182 Q25 170 50 182 T100 182 T150 182 T200 182 T250 182 T300 182 T350 182 T400 182 T450 182 V230 H0Z" fill="#2f8fdc"/>
+        <path class="hz-dalga d2" d="M0 196 Q25 186 50 196 T100 196 T150 196 T200 196 T250 196 T300 196 T350 196 T400 196 T450 196 V230 H0Z" fill="#1f6fb8"/>
+        <g class="hz-damla"><path d="M200 92 C182 122 170 138 170 156 a30 30 0 0 0 60 0 c0-18-12-34-30-64z" fill="#4fb3ff" stroke="#1f6fb8" stroke-width="3"/>
+          <ellipse cx="188" cy="138" rx="5" ry="9" fill="#fff" opacity=".7"/><circle cx="190" cy="152" r="4" fill="#1e3a34"/><circle cx="210" cy="152" r="4" fill="#1e3a34"/>
+          <path d="M190 164 Q200 173 210 164" stroke="#1e3a34" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="182" cy="162" r="4" fill="#ff9db5" opacity=".7"/><circle cx="218" cy="162" r="4" fill="#ff9db5" opacity=".7"/>
+          <rect x="222" y="132" width="20" height="26" rx="6" fill="#ee6c2d"/><path d="M226 132 q6-10 12 0" stroke="#b84a14" stroke-width="3" fill="none"/></g>
+        <text x="60" y="130" font-size="22" class="hz-yildiz">✨</text><text x="300" y="120" font-size="20" class="hz-yildiz s2">✨</text>
+      </svg><div class="hz-balon">${esc(ek.metin)}</div><div class="hz-bilet">🎫 Yolculuk bileti: <b>Deniz → Gökyüzü → Toprak</b></div></div>
+      <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`;
+      yardimBagla(g, ek.metin); setTimeout(() => { if (g.isConnected) { sustur(); konus(ek.metin); } }, 400);
+      bar({ etiket: 'HAZIRIM! 🚀', tikla: ileri }); return;
+    }
     g.innerHTML = ek.sahne === 'dedektif'
       ? `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="dedektif-sahne">${dedektifSVG()}<div class="ds-balon">${esc(ek.metin)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`
@@ -805,31 +823,37 @@ const RENDER = {
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
-  // Doğru-yanlış rotası: her kavşakta iki yol; robot seçilen yola gider. Açıklama bitince sonraki kavşağa geçilir.
+  // Doğru-yanlış rotası: her kavşakta iki yol; robot seçilen yola gider. Bilgi notu okununca "Sonraki kavşak" açılır.
   dogruYanlisRota(g, ek) {
-    let n = 0, ilk = true, ilkDogru = 0;
+    let n = 0, ilk = true, ilkDogru = 0; const N = ek.cumleler.length;
     const ciz = () => {
-      const c = ek.cumleler[n], sol = Math.random() < .5; // Doğru yolu sola mı sağa mı?
-      const yol = (taraf, dogruMu) => `<button class="rt-yol ${taraf}" data-c="${dogruMu ? 1 : 0}"><span class="rt-tabela ${dogruMu ? 'd' : 'y'}">${dogruMu ? '👍 Doğru' : '👎 Yanlış'}</span></button>`;
-      g.innerHTML = basHTML(ek) + `<div class="ds-noktalar">${ek.cumleler.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
-        <div class="dy-kart rt-kart">${esc(c.t)}</div>
-        <div class="rt-alan"><svg class="rt-svg" viewBox="0 0 360 170" preserveAspectRatio="none"><path d="M180 170 C180 110 70 110 60 20" class="rt-p"/><path d="M180 170 C180 110 290 110 300 20" class="rt-p"/><path d="M180 170 C180 110 70 110 60 20" class="rt-c"/><path d="M180 170 C180 110 290 110 300 20" class="rt-c"/></svg>
+      const c = ek.cumleler[n], sol = Math.random() < .5;
+      const yol = (taraf, dogruMu) => `<button class="rt-yol ${taraf}" data-c="${dogruMu ? 1 : 0}"><span class="rt-direk"></span><span class="rt-tabela ${dogruMu ? 'd' : 'y'}">${dogruMu ? '✔ DOĞRU' : '✘ YANLIŞ'}</span></button>`;
+      g.innerHTML = basHTML(ek) + `<div class="rt-hud"><span class="rt-etiket">📍 Kavşak <b>${n + 1}</b> / ${N}</span><div class="rt-ilerle"><i style="width:${n / N * 100}%"></i></div><span class="rt-etiket">🏅 ${ilkDogru}</span></div>
+        <div class="rt-kart"><span class="rt-kart-ust">Bu cümle doğru mu?</span>${esc(c.t)}</div>
+        <div class="rt-alan"><svg class="rt-svg" viewBox="0 0 360 180" preserveAspectRatio="none">
+          <rect width="360" height="180" fill="#bfe6a8"/><circle cx="30" cy="150" r="16" fill="#8fcf72"/><circle cx="330" cy="150" r="18" fill="#8fcf72"/><circle cx="180" cy="40" r="20" fill="#8fcf72"/>
+          <path d="M180 185 C180 115 70 115 60 10" class="rt-k"/><path d="M180 185 C180 115 290 115 300 10" class="rt-k"/>
+          <path d="M180 185 C180 115 70 115 60 10" class="rt-p"/><path d="M180 185 C180 115 290 115 300 10" class="rt-p"/>
+          <path d="M180 185 C180 115 70 115 60 10" class="rt-c"/><path d="M180 185 C180 115 290 115 300 10" class="rt-c"/></svg>
           ${yol('sol', sol)}${yol('sag', !sol)}<div class="rt-robot" id="rtR">${maskot('mutlu')}</div></div>
-        <div class="dy-mesaj" id="dyM"></div>`;
+        <div class="rt-geri" id="dyM"></div>`;
       yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); konus(c.t); } }, 300);
       const R = g.querySelector('#rtR'), m = g.querySelector('#dyM');
       g.querySelectorAll('.rt-yol').forEach(b => b.onclick = () => {
         if (D._kilit) return; D._kilit = true; sustur();
         R.className = 'rt-robot git-' + (b.classList.contains('sol') ? 'sol' : 'sag');
         if (+b.dataset.c === (c.d ? 1 : 0)) {
-          puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); m.className = 'dy-mesaj iyi'; m.textContent = '✔ ' + c.a; ses('dogru');
-          // Açıklama tamamen okunmadan sonraki soruya geçilmez.
-          konus(c.a, () => setTimeout(() => { if (!g.isConnected) return; D._kilit = false; n++; ilk = true;
-            if (n < ek.cumleler.length) ciz(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: n };
-              g.querySelector('.ds-noktalar').innerHTML = ek.cumleler.map(() => '<i class="tamam"></i>').join('');
-              bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${n} kavşağın ${ilkDogru} tanesinde ilk denemede doğru yolu seçtin!`, etiket: 'DEVAM', tikla: ileri }); } }, 700));
+          puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru');
+          // Geri bildirim "evet/hayır" demez: doğru bilgiyi cümle olarak verir.
+          m.className = 'rt-geri iyi'; m.innerHTML = `<div class="rt-g-bas">🎯 Doğru yolu seçtin!</div><div class="rt-g-not">📌 ${esc(c.a)}</div>`; bar({ etiket: 'BİLGİ NOTU OKUNUYOR… 🎧', aktif: false }); setTimeout(() => m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 400);
+          const sonraki = () => { if (!g.isConnected) return; D._kilit = false; n++; ilk = true;
+            if (n < N) ciz(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: N };
+              g.querySelector('.rt-ilerle i').style.width = '100%'; m.innerHTML = `<div class="rt-g-bas">🏁 Rotayı tamamladın!</div>`;
+              bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${N} kavşağın ${ilkDogru} tanesinde ilk denemede doğru yolu seçtin!`, etiket: 'DEVAM', tikla: ileri }); } };
+          setTimeout(() => konus(c.a, () => { if (!g.isConnected) return; bar({ etiket: n + 1 < N ? 'SONRAKİ KAVŞAK ➜' : 'ROTAYI BİTİR 🏁', tikla: () => { sustur(); bar({ etiket: 'DEVAM', aktif: false }); sonraki(); } }); }), 500);
         } else {
-          puan(false, ilk); ilk = false; b.classList.add('kapali'); m.className = 'dy-mesaj kotu'; m.textContent = '🚧 Bu yol kapalı! Cümleyi yeniden oku ve diğer yolu dene.';
+          puan(false, ilk); ilk = false; b.classList.add('kapali'); m.className = 'rt-geri kotu'; m.innerHTML = '<div class="rt-g-bas">🚧 Bu yol kapalı.</div><div class="rt-g-not">Cümleyi bir daha oku ve öbür yolu dene.</div>';
           setTimeout(() => { R.className = 'rt-robot'; b.classList.remove('kapali'); D._kilit = false; }, 1500);
         }
       });
@@ -837,29 +861,36 @@ const RENDER = {
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
-  // Platform görevi: her doğru cevapta robot bir platform yukarı zıplar ve yıldız toplar.
+  // Platform görevi: yan görünüşlü basamaklar; her doğru cevapta robot bir basamak zıplar ve yıldızı alır.
   platformGorev(g, ek) {
     const N = ek.sorular.length; let n = 0, ilk = true, ilkDogru = 0;
-    g.innerHTML = basHTML(ek) + `<div class="pf-oyun"><div class="pf-kule" style="--n:${N + 1}">
-        ${Array.from({ length: N + 1 }, (_, k) => `<div class="pf-kat" style="--k:${k}"><div class="pf-zemin"></div>${k ? `<span class="pf-yildiz" id="pfY${k}">⭐</span>` : ''}</div>`).join('')}
-        <div class="pf-robot" id="pfR">${maskot('mutlu')}</div></div>
-      <div class="pf-sag"><div class="pf-skor" id="pfS">⭐ 0 / ${N}</div><div id="pfSoru"></div></div></div>`;
+    const gen = 100 / (N + 1.7), yuk = i => 34 + i * 22;
+    g.innerHTML = basHTML(ek) + `<div class="pf-sahne">
+        <div class="pf-gok"></div><span class="pf-bulut" style="left:8%;top:14px">☁️</span><span class="pf-bulut b2" style="left:58%;top:6px">☁️</span>
+        ${Array.from({ length: N + 1 }, (_, i) => `<div class="pf-blok" style="left:${i * gen}%;width:${(i === N ? gen * 1.7 : gen) + .4}%;height:${yuk(i)}px"><i></i></div>
+          ${i ? `<span class="pf-yildiz" id="pfY${i}" style="left:calc(${i * gen + gen / 2}% - 15px);bottom:${yuk(i) + 44}px">⭐</span>` : ''}
+          ${i === 1 || i === N - 1 ? `<span class="pf-cali" style="left:calc(${i * gen}% + 4px);bottom:${yuk(i)}px"></span>` : ''}`).join('')}
+        <div class="pf-bayrak" style="left:calc(${N * gen + gen * 1.25}%);bottom:${yuk(N)}px"><b></b></div>
+        <div class="pf-robot" id="pfR" style="left:calc(${gen / 2}% - 26px);bottom:${yuk(0) - 14}px">${maskot('mutlu')}</div>
+        <div class="pf-skor" id="pfS">⭐ 0 / ${N}</div></div>
+      <div class="pf-panel"><div class="pf-no" id="pfNo"></div><div id="pfSoru"></div></div>`;
     yardimBagla(g, ek.yonerge || '');
     const R = g.querySelector('#pfR');
     const soru = () => {
       const q = ek.sorular[n], sira = kar(q.secenekler.map((t, i) => ({ t, i })));
-      g.querySelector('#pfSoru').innerHTML = `<div class="pf-q">${esc(q.soru)}</div>${sira.map(o => `<button class="pf-sec" data-i="${o.i}">${esc(o.t)}</button>`).join('')}`;
+      g.querySelector('#pfNo').textContent = `Görev ${n + 1} / ${N}`;
+      g.querySelector('#pfSoru').innerHTML = `<div class="pf-q">${esc(q.soru)}</div>${sira.map((o, j) => `<button class="pf-sec" data-i="${o.i}"><span class="pf-harf">${'ABC'[j]}</span>${esc(o.t)}</button>`).join('')}`;
       g.querySelectorAll('.pf-sec').forEach(b => b.onclick = () => {
         if (D._kilit) return;
         if (+b.dataset.i === q.dogru) {
-          D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); ses('dogru'); n++;
-          R.style.setProperty('--k', n); R.classList.remove('zipla'); void R.offsetWidth; R.classList.add('zipla');
-          setTimeout(() => { const y = g.querySelector('#pfY' + n); if (y) y.classList.add('alindi'); g.querySelector('#pfS').textContent = `⭐ ${n} / ${N}`; }, 450);
+          D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); n++;
+          R.style.left = `calc(${n * gen + gen / 2}% - 26px)`; R.style.bottom = (yuk(n) - 14) + 'px'; R.classList.remove('zipla'); void R.offsetWidth; R.classList.add('zipla');
+          setTimeout(() => { const y = g.querySelector('#pfY' + n); if (y) y.classList.add('alindi'); g.querySelector('#pfS').textContent = `⭐ ${n} / ${N}`; }, 500);
           setTimeout(() => { D._kilit = false; ilk = true;
-            if (n < N) soru(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: N }; konfeti();
-              g.querySelector('#pfSoru').innerHTML = `<div class="pf-q">🏆 Zirvedesin! ${N} yıldızın hepsini topladın!</div>`;
+            if (n < N) soru(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: N }; konfeti(); g.querySelector('.pf-bayrak').classList.add('yandi');
+              g.querySelector('#pfNo').textContent = '🏆 Görev tamamlandı!'; g.querySelector('#pfSoru').innerHTML = `<div class="pf-q">Zirvedesin! ${N} yıldızın hepsini topladın!</div>`;
               bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${N} sorunun ${ilkDogru} tanesini ilk denemede bildin!`, etiket: 'DEVAM', tikla: ileri }); } }, 1500);
-        } else { puan(false, ilk); ilk = false; b.classList.remove('yanlis'); void b.offsetWidth; b.classList.add('yanlis'); bilgiKutusu('Tırnak işaretlerine ve büyük harfe bak. Bir daha dene!', 2200); }
+        } else { puan(false, ilk); ilk = false; b.classList.remove('yanlis'); void b.offsetWidth; b.classList.add('yanlis'); R.classList.remove('salla'); void R.offsetWidth; R.classList.add('salla'); bilgiKutusu('Tırnak işaretlerine ve büyük harfe bak. Bir daha dene!', 2200); }
       });
     };
     bar({ etiket: 'DEVAM', aktif: false }); soru();
