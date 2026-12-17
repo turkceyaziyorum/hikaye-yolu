@@ -716,7 +716,7 @@ const RENDER = {
     const turlar = kar(ek.kartlar.map((k, i) => ({ ...k, i }))); let n = 0, ilk = true, ilkDogru = 0;
     const R = ['#ffe1ec', '#fff1c4', '#d9f7e3', '#dcecff'];
     const ciz = () => {
-      const h = turlar[n]; const sec = kar([h, ...kar(ek.kartlar.filter((_, i) => i !== h.i)).slice(0, 3)]);
+      const h = turlar[n]; const sec = kar([h, ...kar(ek.kartlar.filter((k, i) => i !== h.i && !(ek.ayri || []).some(c => c.includes(h.tr) && c.includes(k.tr)))).slice(0, 3)]);
       g.innerHTML = basHTML(ek) + `<div class="ds-ust"><div class="ds-noktalar">${turlar.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
         <button class="ds-hoparlor" id="dsOyn" aria-label="Sözcüğü dinle">🔊</button><div class="ds-ipucu">Dinle ve doğru resme dokun!</div></div>
         <div class="ds-izgara">${sec.map((k, j) => `<button class="ds-kart" data-i="${k.i}" style="background:${R[j]}">${k.resim ? `<img src="${k.resim}" alt="">` : `<span class="e">${k.emoji}</span>`}</button>`).join('')}</div>`;

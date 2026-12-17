@@ -37,6 +37,7 @@ window.HY_ICERIK = {
             { tur: 'dinleSec', baslik: '🎧 Dinle ve seç',
               yonerge: 'Sözcüğü dinle. Doğru resmi bul.',
               sv: 'Lyssna på ordet. Hitta rätt bild.',
+              ayri: [['damla', 'yağmur']],
               kartlar: [
                 { tr: 'damla', emoji: '💧' }, { tr: 'bulut', emoji: '☁️', resim: 'img/bulutlar.png' },
                 { tr: 'rüzgâr', emoji: '🌬️', resim: 'img/bulut.png' }, { tr: 'yağmur', emoji: '🌧️', resim: 'img/yagmur.png' },
