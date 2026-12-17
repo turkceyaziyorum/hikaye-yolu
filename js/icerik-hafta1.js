@@ -1,5 +1,8 @@
 // 1. HAFTA İÇERİĞİ
 // Her aşama bir "ada", her etkinlik bir "ders"tir. Bir etkinlik, sırayla açılan ekranlardan oluşur.
+const SVG_GIRIS = '<svg viewBox="0 0 80 60" width="70" height="52"><rect x="0" y="46" width="80" height="14" rx="4" fill="#8BC86A"/><circle cx="64" cy="14" r="9" fill="#FFC93C"/><path d="M10 46V28l14-12 14 12v18z" fill="#F4A259"/><path d="M7 30 24 15l17 15" fill="none" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/><rect x="20" y="34" width="8" height="12" fill="#7A4B2A"/><circle cx="52" cy="34" r="4" fill="#5B3A29"/><path d="M48 46v-8h8v8" fill="#3A86FF"/><circle cx="63" cy="36" r="3.4" fill="#5B3A29"/><path d="M60 46v-7h6v7" fill="#FF6B9A"/></svg>';
+const SVG_GELISME = '<svg viewBox="0 0 80 60" width="70" height="52"><path d="M10 22a10 10 0 0 1 12-9 13 13 0 0 1 25 2 9 9 0 0 1 2 18H14a8 8 0 0 1-4-11z" fill="#7D8597"/><path d="M34 31l-7 13h7l-4 13 13-17h-7l5-9z" fill="#FFC93C" stroke="#E07A00" stroke-width="1.5"/><circle cx="64" cy="40" r="13" fill="#EE6C2D"/><rect x="62" y="31" width="4" height="11" rx="2" fill="#fff"/><circle cx="64" cy="47" r="2.3" fill="#fff"/></svg>';
+const SVG_SONUC = '<svg viewBox="0 0 80 60" width="70" height="52"><path d="M4 56 40 12l36 44z" fill="#8BC86A"/><path d="M40 12v-10" stroke="#5B3A29" stroke-width="3"/><path d="M41 2h16l-4 5 4 5H41z" fill="#EE6C2D"/><path d="M40 30c-3-6-12-4-11 2 1 5 11 11 11 11s10-6 11-11c1-6-8-8-11-2z" fill="#FF4D6D"/><path d="M14 52l4-4 4 4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M58 52l4-4 4 4" fill="none" stroke="#fff" stroke-width="2.5"/></svg>';
 // Ekran türleri: bilgi, tahmin, oku, kartlar, eslestir, sirala, coktan, grupla, kelimeSec, zihinHaritasi, bosluk,
 //                rehberliYazma (3. aşama), bireyselYazma (4. aşama), kontrolListesi (5. aşama)
 
@@ -159,14 +162,14 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
               yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
-            { tur: 'sesliKart', baslik: '🦴 Hikâyenin iskeleti', ust: '🏠➡️🌋➡️🌈', stil: 'iskelet',
-              giris: 'Her hikâye üç bölümden oluşur. Bu üç bölüm hikâyenin iskeletidir.',
+            { tur: 'sesliKart', baslik: 'Giriş, Gelişme ve Sonuç', stil: 'iskelet',
+              giris: 'Her hikâye üç bölümden oluşur: giriş, gelişme ve sonuç.',
               maddeler: [
-                { ikon: '🏠', ad: 'Giriş', metin: 'Hikâyenin başıdır. Yer, zaman ve kahramanlar tanıtılır.' },
-                { ikon: '🌋', ad: 'Gelişme', metin: 'Kahramanların başından bir ya da birden fazla olay geçer. Belki bir sorun yaşarlar.' },
-                { ikon: '🌈', ad: 'Sonuç', metin: 'Hikâyenin sonudur. Sorun çözüme kavuşur.' }
+                { ikon: SVG_GIRIS, ad: 'Giriş', metin: 'Hikâyenin başıdır. Yer, zaman ve kahramanlar tanıtılır.' },
+                { ikon: SVG_GELISME, ad: 'Gelişme', metin: 'Kahramanların başından bir ya da birden fazla olay geçer. Bu bölümde bazen bir sorun ortaya çıkar. Bazen de sadece çok önemli bir olay olur.' },
+                { ikon: SVG_SONUC, ad: 'Sonuç', metin: 'Bu bölümde sorunlar çözülür. Okuyucuya bir mesaj verilir.' }
               ],
-              son: 'Şimdi Çiftçi ve Oğulları hikâyesinin iskeletini bulalım!' },
+              son: 'Şimdi Çiftçi ve Oğulları hikâyesinin bölümlerini bulalım!' },
             { tur: 'grupla', baslik: 'Hikâyenin üç bölümü', renkli: true,
               yonerge: 'Her kartı hikâyenin doğru bölümüne koy.',
               kutular: ['🏠 Giriş', '🌋 Gelişme', '🌈 Sonuç'],
@@ -184,7 +187,7 @@ window.HY_ICERIK = {
         {
           id: '2.2', ad: 'Sahne Sıralama', ikon: '🎬',
           ekranlar: [
-            { tur: 'sirala', baslik: 'Sahneleri sırala',
+            { tur: 'sirala', baslik: 'Hikâyedeki olayları sırala',
               yonerge: 'Hikâyedeki olayları oluş sırasına göre diz.',
               ogeler: ['😠 Kardeşler kavga ediyor.', '🪵 Oğullar birer çubuk getiriyor.', '🪢 Baba çubukları iple bağlıyor.',
                        '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'] },
@@ -205,7 +208,7 @@ window.HY_ICERIK = {
                 { metin: 'bir zamanlar', dal: 3 }, { metin: 'bir gün', dal: 3 },
                 { metin: 'kardeşlerin kavga etmesi', dal: 4 }, { metin: 'kardeşlerin birlik olması', dal: 5 }
               ],
-              kendiSoru: 'Haritaya senin eklemek istediğin bir sözcük var mı? Yaz ve hangi dala gideceğini seç. İstersen hiç eklemeden devam edebilirsin.',
+              kendiYok: true,
               sonra: 'Haritan hazır! Hikâyenin bütün parçaları yerinde.' },
             { tur: 'bilgi', maskot: 'mutlu',
               metin: 'Süper! Çiftçi ve Oğulları hikâyesinde de kahramanlar, yer, zaman, bir sorun ve bir sonuç var.' }
@@ -216,7 +219,7 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'grupla', baslik: 'İki hikâyeyi karşılaştır', renkli: true,
               yonerge: 'Aşağıda Küçük Su Damlası ve Çiftçinin Oğulları hikâyelerine ait bilgiler yer almaktadır. Bilgileri okuyunuz ve doğru karta yerleştiriniz.',
-              kutular: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'],
+              kutular: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'], siraliGoster: true,
               ogeler: [
                 { metin: 'Kahraman: bir su damlası', kutu: 0 }, { metin: 'Kahraman: yaşlı çiftçi ve dört oğlu', kutu: 1 },
                 { metin: 'Yer: deniz, gökyüzü, toprak', kutu: 0 }, { metin: 'Yer: uzak bir ülkedeki çiftlik', kutu: 1 },
@@ -233,9 +236,9 @@ window.HY_ICERIK = {
                 { t: 'Yaşlı bir çiftçinin dört oğlu vardı.', h: '0-1' }, { t: 'Kardeşler sürekli kavga ediyordu.', h: '1-1' }, { t: 'Kardeşler birlik olmayı öğrendi.', h: '2-1' }
               ],
               sonra: 'İki hikâyenin de yer, zaman, kahraman ve olayları farklı, ama ikisi de aynı iskelete sahiptir.' },
-            { tur: 'dogruYanlis', baslik: '👍 Doğru mu, yanlış mı? 👎',
-              yonerge: 'Cümleyi oku. Doğruysa 👍, yanlışsa 👎 seç.',
-              sv: 'Läs meningen. Tryck 👍 om den är rätt och 👎 om den är fel.',
+            { tur: 'dogruYanlisRota', baslik: '🛣️ Doğru-Yanlış Rotası',
+              yonerge: 'Her kavşakta cümleyi oku. Doğruysa Doğru yoluna, yanlışsa Yanlış yoluna git.',
+              sv: 'Läs meningen vid varje korsning. Välj vägen Rätt eller Fel.',
               cumleler: [
                 { t: 'Her iki hikâyede de bir kahraman vardır.', d: true, a: 'Evet! Birinde su damlası, diğerinde çiftçi ve oğulları var.' },
                 { t: 'Her iki hikâyede de farklı karakterler vardır.', d: true, a: 'Evet! İki hikâyenin karakterleri birbirinden farklı.' },
@@ -268,14 +271,24 @@ window.HY_ICERIK = {
         {
           id: '2.5', ad: 'Konuşma Cümleleri', ikon: '💬',
           ekranlar: [
-            { tur: 'bilgi', maskot: 'dusunen', baslik: 'Kahramanlar konuşunca',
-              metin: 'Birinin söylediği sözü tırnak içine alırız: Baba, “Haydi, bu çubukları kırın!” dedi. Sözün sonunda nokta, soru ya da ünlem işareti olur.' },
-            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
-              secenekler: ['Baba haydi bu çubukları kırın dedi.', 'Baba, “Haydi, bu çubukları kırın!” dedi.', 'Baba “haydi bu çubukları kırın” dedi'], dogru: 1 },
-            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
-              secenekler: ['Su damlası, “Nereye gidiyoruz acaba?” diye sordu.', 'Su damlası nereye gidiyoruz acaba diye sordu.', 'Su damlası, “nereye gidiyoruz acaba.” diye sordu.'], dogru: 0 },
-            { tur: 'coktan', soru: 'Hangisi doğru yazılmış?',
-              secenekler: ['Çocuklar, “baba bu çok kolay” demişler.', 'Çocuklar baba, bu çok kolay demişler.', 'Çocuklar, “Baba, bu çok kolay!” demişler.'], dogru: 2 },
+            { tur: 'sesliKart', baslik: '💬 Konuşma işareti', stil: 'iskelet',
+              giris: 'Hikâyede bir kahraman konuşunca onun söylediği sözü tırnak işareti içine yazarız.',
+              maddeler: [
+                { ikon: '🗣️', ad: 'Kim konuşuyor?', metin: 'Önce konuşan kişiyi yazarız ve virgül koyarız.' },
+                { ikon: '❝❞', ad: 'Tırnak işareti', metin: 'Söylenen söz tırnak içine alınır. Söz büyük harfle başlar.' },
+                { ikon: '❗', ad: 'Sözün sonu', metin: 'Sözün sonuna nokta, soru işareti ya da ünlem konur. Sonra dedi ya da diye sordu yazılır.' }
+              ],
+              son: 'Örnek: Baba, “Haydi, bu çubukları kırın!” dedi.' },
+            { tur: 'platformGorev', baslik: '🚀 Platform görevi',
+              yonerge: 'Doğru yazılmış cümleyi seç. Her doğru cevapta robot bir platform yukarı çıkar ve yıldız toplar.',
+              sv: 'Välj meningen som är rätt skriven. Roboten hoppar upp och tar en stjärna.',
+              sorular: [
+                { soru: 'Hangisi doğru yazılmış?', secenekler: ['Baba haydi bu çubukları kırın dedi.', 'Baba, “Haydi, bu çubukları kırın!” dedi.', 'Baba “haydi bu çubukları kırın” dedi'], dogru: 1 },
+                { soru: 'Hangisi doğru yazılmış?', secenekler: ['Su damlası, “Nereye gidiyoruz acaba?” diye sordu.', 'Su damlası nereye gidiyoruz acaba diye sordu.', 'Su damlası, “nereye gidiyoruz acaba.” diye sordu.'], dogru: 0 },
+                { soru: 'Hangisi doğru yazılmış?', secenekler: ['Çocuklar, “baba bu çok kolay” demişler.', 'Çocuklar baba, bu çok kolay demişler.', 'Çocuklar, “Baba, bu çok kolay!” demişler.'], dogru: 2 },
+                { soru: 'Hangisi doğru yazılmış?', secenekler: ['Tohum, “Merhaba, ben bir tohumum.” dedi.', 'Tohum “merhaba ben bir tohumum” dedi.', 'Tohum, merhaba, ben bir tohumum, dedi.'], dogru: 0 },
+                { soru: 'Hangi cümlede tırnak işareti doğru yerde?', secenekler: ['Baba “dedi, birlikte olursanız güçlü olursunuz.”', 'Baba, “Birlikte olursanız güçlü olursunuz.” dedi.', '“Baba, birlikte olursanız” güçlü olursunuz dedi.'], dogru: 1 }
+              ] },
             { tur: 'bilgi', maskot: 'mutlu',
               metin: 'Harika! Kendi hikâyende kahramanlarını konuşturursan tırnak işaretlerini unutma.' }
           ]
