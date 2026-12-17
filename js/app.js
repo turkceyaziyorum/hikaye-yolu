@@ -664,9 +664,13 @@ const RENDER = {
       : `<div class="balon not-kart">${ek.paragraflar.map(p => `<p>${bicim(p)}</p>`).join('')}</div>`);
     yardimBagla(g, '');
     let jeton = 0;
-    const oku = (j, i) => { if (j !== jeton || i >= ek.paragraflar.length || !g.isConnected) return; konus(duz(ek.paragraflar[i]), () => setTimeout(() => oku(j, i + 1), 300)); };
+    const devam = () => bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } });
+    // Kartlı notlar kendiliğinden okunur; DEVAM okuma bitince açılır.
+    const oto = !!ek.kartlar;
+    const oku = (j, i) => { if (j !== jeton || !g.isConnected) return; if (i >= ek.paragraflar.length) { if (oto) devam(); return; }
+      konus(duz(ek.paragraflar[i]), () => setTimeout(() => oku(j, i + 1), 300)); };
     g.querySelector('[data-dinle]').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
-    bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } });
+    if (oto) { bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false }); setTimeout(() => { jeton++; oku(jeton, 0); }, 600); } else devam();
   },
 
   tahmin(g, ek) {
