@@ -295,7 +295,7 @@ function yolculukSVG() {
   // 6 haftalık zikzak yolculuk çizgisi; robot bu yol üzerinde sürekli yürür.
   const xs = [50, 170, 290, 410, 530, 650], ys = [170, 120, 170, 120, 170, 110];
   const yol = xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${ys[i]}`).join(' ');
-  return `<svg class="yolculuk" viewBox="0 0 700 260" aria-hidden="true">
+  return `<svg class="yolculuk" viewBox="0 0 730 260" aria-hidden="true">
     <path d="${yol}" class="yol-arka"/><path d="${yol}" class="yol-on" id="kYol"/>
     ${xs.map((x, i) => `<g class="y-dugum" style="--g:${i * .5}s"><circle cx="${x}" cy="${ys[i]}" r="17"/><text x="${x}" y="${ys[i] + 6}">${i + 1}</text>
       <text class="y-ad" x="${x}" y="${ys[i] + 46}">${i + 1}. Hafta</text></g>`).join('')}
