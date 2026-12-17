@@ -636,7 +636,7 @@ const RENDER = {
     g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sesli-kart ${ek.stil || ''}">
       ${ek.ust ? `<div class="sk-ust">${ek.ust}</div>` : ''}${ek.giris ? `<p class="sk-giris" data-p="0">${esc(ek.giris)}</p>` : ''}
       <div class="sk-izgara">${ek.maddeler.map((x, i) => `<div class="sk-madde r${i}" data-p="${i + 1}"><span class="sk-ikon">${x.ikon}</span><b>${esc(x.ad)}</b><span>${esc(x.metin)}</span></div>`).join('')}</div>
-      ${ek.son ? `<p class="sk-giris son" data-p="${ek.maddeler.length + 1}">${esc(ek.son)}</p>` : ''}</div>
+      ${ek.son ? `<p class="sk-giris son${ek.solaDayali ? ' sola' : ''}" data-p="${ek.maddeler.length + 1}">${esc(ek.son).replace(/\n/g, '<br>')}</p>` : ''}</div>
       <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button></div>`;
     const parcalar = [ek.giris || '', ...ek.maddeler.map(x => x.ad + '. ' + x.metin), ek.son || ''];
     let jeton = 0, bitti = false;

@@ -96,7 +96,7 @@ window.HY_ICERIK = {
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
                 { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
               ],
-              son: 'Sen de bir hikâye yazmadan önce kim için, hangi konuda ve hangi amaçla yazacağına karar vermelisin. Sonra hikâyeni içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacağına karar ver.' }
+              son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?', solaDayali: true }
           ]
         },
         {

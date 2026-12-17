@@ -518,3 +518,4 @@ body.genis #app { max-width: 1240px; }
 .yan-metin .ym-ust { font-weight: 900; color: #1b82ba; margin-bottom: 6px; } .yan-metin p { margin: 0; }
 @media (max-width: 640px) { .yan-duzen { grid-template-columns: 1fr; } .yan-metin { order: -1; } }
 .mk-yonerge { font-weight: 800; font-size: 18px; color: #8a5226; margin: 6px 0 8px; }
+.sk-giris.son.sola { text-align: left; }
