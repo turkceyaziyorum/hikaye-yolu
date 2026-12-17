@@ -810,9 +810,9 @@ const RENDER = {
   coktan(g, ek) {
     const s = kar(ek.secenekler.map((t, i) => ({ t, i }))); let sec = null;
     g.innerHTML = basHTML(ek, ek.soru) + (ek._tekrar ? '<p class="yonerge">🔁 Bu soruyu bir daha deneyelim.</p>' : '') +
-      (ek.metinKutusu ? `<div class="metin-kutusu"><div class="mk-ust">${esc(ek.metinKutusu.baslik || '')}</div>${ek.metinKutusu.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '') +
+      (ek.metinKutusu ? `${ek.metinKutusu.yonerge ? `<p class="mk-yonerge">${esc(ek.metinKutusu.yonerge)}</p>` : ''}<div class="metin-kutusu">${ek.metinKutusu.baslik ? `<div class="mk-ust">${esc(ek.metinKutusu.baslik)}</div>` : ''}${ek.metinKutusu.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '') +
       `<div class="secenekler">${s.map(x => `<button class="secenek" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
-    yardimBagla(g, (ek.metinKutusu ? ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
+    yardimBagla(g, (ek.metinKutusu ? (ek.metinKutusu.yonerge || '') + ' ' + ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
     if (ek.yanMetin && I.metinler[ek.yanMetin.metin]) {
       const sc = g.querySelector('.secenekler'), m = I.metinler[ek.yanMetin.metin], w = document.createElement('div'); w.className = 'yan-duzen';
       sc.before(w); w.appendChild(sc);

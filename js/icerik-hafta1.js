@@ -85,10 +85,9 @@ window.HY_ICERIK = {
                   ],
                   sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
                 { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
-                  metinKutusu: { baslik: '💧 Hikâyemizin girişi, başka bir anlatıcıyla:',
+                  metinKutusu: { yonerge: 'Aşağıdaki giriş paragrafını oku ve anlatıcısının kim olduğuna karar ver.',
                     paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
-                  secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0,
-                  ipucu: 'Metinde “ben” diyen kim?', dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
+                  secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
               ] },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
