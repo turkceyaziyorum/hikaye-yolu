@@ -132,6 +132,7 @@ function sesleriYukle() {
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
   const kayit = KAYIT[sesAnahtar(metin)];
+  if (TEST && !kayit && metin) (window.__EKSIK = window.__EKSIK || new Set()).add(metin);
   if (kayit) {
     const a = new Audio('data:audio/mpeg;base64,' + kayit); calan = a; let tamam = false;
     const son = () => { if (tamam) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
@@ -502,6 +503,46 @@ function sayfaResmi(i) {
   ];
   return `<svg viewBox="0 0 400 170" role="img" aria-hidden="true">${S[[1, 2, 7, 3, 4, 5, 6][i]] || ''}</svg>`;
 }
+// Çiftçi ve Oğulları e-kitabının sayfa resimleri
+function ciftciResmi(i) {
+  const baba = (x, y, k = 1, ag = 'mutlu') => `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M-16 20 Q-20 52 -14 62 H14 Q20 52 16 20Z" fill="#4f8f3a" stroke="#2f5e22" stroke-width="2"/><path d="M-9 22 V40 M9 22 V40" stroke="#2f5e22" stroke-width="3"/>
+    <circle r="17" fill="#f6c9a0" stroke="#b8865a" stroke-width="2"/><path d="M-14 4 Q0 30 14 4 Q8 12 0 12 Q-8 12 -14 4Z" fill="#fff" stroke="#ccc"/>
+    <circle cx="-6" cy="-3" r="2.4" fill="#2a2a2a"/><circle cx="6" cy="-3" r="2.4" fill="#2a2a2a"/>${ag === 'konus' ? '<ellipse cx="0" cy="8" rx="3" ry="3.5" fill="#7a3a2a"/>' : '<path d="M-4 8 Q0 11 4 8" stroke="#7a3a2a" stroke-width="2" fill="none"/>'}
+    <path d="M-28 -12 Q0 -20 28 -12 L18 -16 Q0 -38 -18 -16Z" fill="#f2c94c" stroke="#b8902a" stroke-width="2"/><path d="M-18 -16 Q0 -22 18 -16" stroke="#c0392b" stroke-width="3" fill="none"/></g>`;
+  const RENK = ['#e74c3c', '#3498db', '#f39c12', '#9b59b6'];
+  const ogul = (x, y, n, yuz = 'mutlu', k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M-12 16 Q-14 40 -10 46 H10 Q14 40 12 16Z" fill="${RENK[n]}"/><rect x="-9" y="44" width="7" height="12" rx="2" fill="#34495e"/><rect x="2" y="44" width="7" height="12" rx="2" fill="#34495e"/>
+    <circle r="14" fill="#f6c9a0" stroke="#b8865a" stroke-width="1.5"/><path d="M-14 -3 Q-12 -17 0 -16 Q13 -17 14 -3 Q8 -10 0 -9 Q-8 -10 -14 -3Z" fill="${['#5a3a1a', '#2a2a2a', '#8a5a2a', '#3a2a1a'][n]}"/>
+    ${yuz === 'kizgin' ? '<path d="M-9 -6 L-3 -3 M9 -6 L3 -3" stroke="#2a2a2a" stroke-width="2"/><circle cx="-5" cy="1" r="2" fill="#2a2a2a"/><circle cx="5" cy="1" r="2" fill="#2a2a2a"/><path d="M-5 9 Q0 5 5 9" stroke="#7a3a2a" stroke-width="2" fill="none"/>'
+      : yuz === 'uzgun' ? '<circle cx="-5" cy="0" r="2" fill="#2a2a2a"/><circle cx="5" cy="0" r="2" fill="#2a2a2a"/><path d="M-5 9 Q0 5 5 9" stroke="#7a3a2a" stroke-width="2" fill="none"/>'
+      : yuz === 'zorlan' ? '<path d="M-8 -1 h5 M3 -1 h5" stroke="#2a2a2a" stroke-width="2.4"/><rect x="-5" y="5" width="10" height="5" rx="2" fill="#fff" stroke="#7a3a2a"/>'
+      : yuz === 'gul' ? '<path d="M-8 0 q3 -4 6 0 M2 0 q3 -4 6 0" stroke="#2a2a2a" stroke-width="2" fill="none"/><path d="M-6 5 Q0 13 6 5Z" fill="#7a3a2a"/>'
+      : '<circle cx="-5" cy="0" r="2" fill="#2a2a2a"/><circle cx="5" cy="0" r="2" fill="#2a2a2a"/><path d="M-5 6 Q0 10 5 6" stroke="#7a3a2a" stroke-width="2" fill="none"/>'}
+    <ellipse cx="-9" cy="5" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/><ellipse cx="9" cy="5" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/></g>`;
+  const cubuk = (x, y, r = 0, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><rect x="-3" y="-30" width="6" height="60" rx="3" fill="#a0692e" stroke="#6e4220" stroke-width="1.5"/><path d="M3 -12 l6 -5" stroke="#6e4220" stroke-width="2"/></g>`;
+  const demet = (x, y, r = 0, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${[-9, -3, 3, 9].map(d => `<rect x="${d - 3}" y="-32" width="6" height="64" rx="3" fill="#a0692e" stroke="#6e4220" stroke-width="1.5"/>`).join('')}<rect x="-14" y="-6" width="28" height="7" rx="3" fill="#e74c3c"/><rect x="-14" y="12" width="28" height="5" rx="2" fill="#e74c3c"/></g>`;
+  const cimen = '<rect y="125" width="400" height="45" fill="#7cc24f"/><path d="M0 125 Q50 116 100 125 T200 125 T300 125 T400 125" fill="#8fd65a"/>';
+  const gunes = '<circle cx="350" cy="34" r="18" fill="#ffd23f"/>';
+  const ahir = '<g transform="translate(300 62)"><path d="M-40 20 L0 -16 L40 20Z" fill="#c0392b"/><rect x="-34" y="18" width="68" height="46" fill="#e74c3c" stroke="#a0302a" stroke-width="2"/><rect x="-12" y="34" width="24" height="30" fill="#fff3d6"/><path d="M-12 34 L12 64 M12 34 L-12 64" stroke="#c0392b" stroke-width="3"/></g>';
+  const koyun = (x, y) => `<g transform="translate(${x} ${y})">${[-10, 0, 10].map(d => `<circle cx="${d}" cy="0" r="9" fill="#fff" stroke="#ddd"/>`).join('')}<circle cx="16" cy="-2" r="6" fill="#3a3a3a"/><path d="M-8 8 v8 M6 8 v8" stroke="#3a3a3a" stroke-width="3"/></g>`;
+  const tavuk = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="9" ry="7" fill="#fff" stroke="#ddd"/><circle cx="7" cy="-7" r="5" fill="#fff" stroke="#ddd"/><path d="M11 -7 l4 1 -4 2Z" fill="#f39c12"/><path d="M6 -12 q2 -3 4 0" fill="#e74c3c"/></g>`;
+  const balon = (x, y, w, metin) => `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${w}" height="28" rx="12" fill="#fff" stroke="#888"/><path d="M14 28 l-6 9 14 -9Z" fill="#fff" stroke="#888"/><text x="${w / 2}" y="19" text-anchor="middle" font-size="13" font-weight="800" fill="#333">${metin}</text></g>`;
+  const kalp = (x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 6 C-10 -4 -10 -12 -4 -12 C-1 -12 0 -9 0 -8 C0 -9 1 -12 4 -12 C10 -12 10 -4 0 6Z" fill="#ff5a7a"/>`;
+  const S = [
+    `<rect width="400" height="170" fill="#bfe8ff"/>${gunes}${cimen}${ahir}${koyun(70, 130)}${koyun(120, 140)}${tavuk(230, 145)}${tavuk(260, 150)}${baba(175, 78, 1)}`,
+    `<rect width="400" height="170" fill="#ffe0cc"/>${cimen}${ogul(80, 78, 0, 'kizgin')}${ogul(150, 80, 1, 'kizgin')}${ogul(250, 80, 2, 'kizgin')}${ogul(320, 78, 3, 'kizgin')}<path d="M190 40 l12 14 -8 2 12 16" stroke="#e74c3c" stroke-width="4" fill="none"/><text x="200" y="30" text-anchor="middle" font-size="22">💢</text>`,
+    `<rect width="400" height="170" fill="#e8f4ff"/>${cimen}${baba(80, 78, 1.05, 'konus')}${balon(110, 18, 150, 'Kavga etmeyin!')}${ogul(240, 84, 0, 'kizgin', .9)}${ogul(285, 86, 1, 'kizgin', .9)}${ogul(330, 84, 2, 'kizgin', .9)}${ogul(370, 86, 3, 'kizgin', .9)}`,
+    `<rect width="400" height="170" fill="#bfe8ff"/>${gunes}${cimen}${[40, 90, 360].map(x => `<g><rect x="${x - 5}" y="80" width="10" height="45" fill="#8a5a2c"/><circle cx="${x}" cy="72" r="26" fill="#4caf50"/></g>`).join('')}${baba(150, 74, .9, 'konus')}${balon(170, 14, 130, 'Çubuk getirin!')}${ogul(220, 86, 0, 'mutlu', .85)}${cubuk(236, 90, 20, .6)}${ogul(260, 88, 1, 'mutlu', .85)}${cubuk(276, 92, 20, .6)}${ogul(300, 86, 2, 'mutlu', .85)}${cubuk(316, 90, 20, .6)}${ogul(340, 88, 3, 'mutlu', .85)}`,
+    `<rect width="400" height="170" fill="#fff3d6"/>${cimen}${baba(150, 74, 1.1, 'konus')}${demet(215, 95, 0, 1)}<path d="M200 90 q-20 -20 -10 -40" stroke="#e74c3c" stroke-width="3" fill="none"/>${balon(240, 20, 130, 'Kırabilir misiniz?')}`,
+    `<rect width="400" height="170" fill="#e8f4ff"/>${cimen}${ogul(200, 70, 0, 'zorlan', 1.3)}${demet(200, 80, 90, .9)}${[[150, 50], [250, 45], [240, 70]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -6 C4 0 5 3 0 6 C-5 3 -4 0 0 -6Z" fill="#5cc8ff"/>`).join('')}${ogul(70, 88, 1, 'uzgun', .8)}${ogul(320, 88, 2, 'uzgun', .8)}${ogul(360, 90, 3, 'uzgun', .8)}`,
+    `<rect width="400" height="170" fill="#f0eaff"/>${cimen}${baba(70, 76, 1)}${demet(130, 100, -20, .8)}${ogul(190, 84, 0, 'uzgun', .9)}${ogul(240, 86, 1, 'uzgun', .9)}${ogul(290, 84, 2, 'uzgun', .9)}${ogul(340, 86, 3, 'uzgun', .9)}${balon(200, 14, 170, 'Biz kıramıyoruz.')}`,
+    `<rect width="400" height="170" fill="#fffbe0"/>${cimen}${[0, 1, 2, 3].map(n => { const x = 60 + n * 95; return `${ogul(x, 80, n, 'gul', .95)}${cubuk(x - 12, 108, -35, .5)}${cubuk(x + 12, 108, 35, .5)}<text x="${x}" y="40" text-anchor="middle" font-size="18">💥</text>`; }).join('')}`,
+    `<rect width="400" height="170" fill="#e6fff0"/>${cimen}${baba(110, 74, 1.15, 'konus')}${demet(200, 92, 0, 1)}<circle cx="200" cy="92" r="42" fill="#ffd23f" opacity=".25"/>${[[250, 40], [270, 70], [235, 115]].map(([x, y]) => `<text x="${x}" y="${y}" font-size="16">✨</text>`).join('')}${balon(250, 92, 140, 'Birlikte güçlüsünüz!')}`,
+    `<rect width="400" height="170" fill="#ffd9a8"/><circle cx="200" cy="130" r="60" fill="#ffb347" opacity=".6"/>${cimen}${ogul(130, 80, 0, 'gul')}${ogul(175, 78, 1, 'gul')}${ogul(225, 78, 2, 'gul')}${ogul(270, 80, 3, 'gul')}<path d="M138 96 Q200 112 262 96" stroke="#f6c9a0" stroke-width="8" fill="none" stroke-linecap="round"/>${kalp(200, 30, 1.6)}${kalp(150, 40)}${kalp(250, 40)}${baba(340, 80, .9)}`
+  ];
+  return `<svg viewBox="0 0 400 170" role="img" aria-hidden="true">${S[i] || ''}</svg>`;
+}
 function dedektifSVG() {
   return `<svg viewBox="0 0 320 170" class="dedektif-svg" aria-hidden="true">
   <rect width="320" height="170" rx="18" fill="#fff3d6"/><circle cx="270" cy="34" r="16" fill="#ffd23f"/>
@@ -590,7 +631,7 @@ const RENDER = {
       <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>`;
     const ciz = (yon) => {
       const el = g.querySelector('#sayfa');
-      el.innerHTML = `<div class="ek-resim">${sayfaResmi(s)}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
+      el.innerHTML = `<div class="ek-resim">${ek.metin === 'ciftci' ? ciftciResmi(s) : sayfaResmi(s)}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
         ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
       el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
       g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
@@ -713,6 +754,44 @@ const RENDER = {
     $('#dur').onclick = () => { calisiyor = false; sustur(); isaret(-1); };
     $('#hiz').onclick = e => { yavas = !yavas; e.currentTarget.classList.toggle('aktif', yavas); };
     bar({ etiket: 'OKUDUM', tikla: () => { calisiyor = false; sustur(); D.yanit[ek._i] = { okumaSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
+  },
+
+  // İskelet tablosu: cümleler iki hikâyenin giriş/gelişme/sonuç hücrelerine yerleştirilir.
+  iskeletTablo(g, ek) {
+    const C = kar(ek.cumleler.map((c, i) => ({ ...c, i }))); let sec = null, biten = 0, hata = 0;
+    g.innerHTML = basHTML(ek) + `<div class="it-ust"><span></span>${ek.sutunlar.map((s, j) => `<span class="it-s s${j}">${esc(s)}</span>`).join('')}</div>
+      <div class="it-tablo">${ek.satirlar.map((r, i) => `<div class="it-b r${i}">${esc(r)}</div>${ek.sutunlar.map((_, j) => `<button class="it-h" data-h="${i}-${j}">?</button>`).join('')}`).join('')}</div>
+      <div class="it-havuz">${C.map(c => `<button class="it-k" data-i="${c.i}">${esc(c.t)}</button>`).join('')}</div>`;
+    yardimBagla(g, ek.yonerge || '');
+    bar({ etiket: 'DEVAM', aktif: false });
+    const hedef = on => g.querySelectorAll('.it-h:not(.dolu)').forEach(h => h.classList.toggle('hedef', on));
+    g.querySelectorAll('.it-k').forEach(k => k.onclick = () => { g.querySelectorAll('.it-k').forEach(x => x.classList.remove('sec')); k.classList.add('sec'); sec = k; hedef(true); ses('tik'); sustur(); konus(k.textContent); });
+    g.querySelectorAll('.it-h').forEach(h => h.onclick = () => {
+      if (!sec || h.classList.contains('dolu')) return; const c = ek.cumleler[sec.dataset.i]; hedef(false);
+      if (c.h === h.dataset.h) { h.textContent = c.t; h.classList.add('dolu'); sec.remove(); sec = null; biten++; puan(true, true); ses('dogru');
+        if (biten === ek.cumleler.length) { D.yanit[ek._i] = { hata }; bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: esc(ek.sonra), etiket: 'DEVAM', tikla: ileri }); konus(ek.sonra); } }
+      else { hata++; puan(false, false); const k = sec; k.classList.remove('salla'); void k.offsetWidth; k.classList.add('salla'); k.classList.remove('sec'); sec = null; h.classList.add('red'); setTimeout(() => h.classList.remove('red'), 450); }
+    });
+  },
+
+  // Doğru mu, yanlış mı: cümleler sırayla gelir, 👍 / 👎 ile cevaplanır.
+  dogruYanlis(g, ek) {
+    let n = 0, ilk = true, ilkDogru = 0;
+    const ciz = () => {
+      const c = ek.cumleler[n];
+      g.innerHTML = basHTML(ek) + `<div class="ds-noktalar">${ek.cumleler.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
+        <div class="dy-kart">${esc(c.t)}</div><div class="dy-dug"><button class="dy-b evet" data-c="1">👍<small>Doğru</small></button><button class="dy-b hayir" data-c="0">👎<small>Yanlış</small></button></div><div class="dy-mesaj" id="dyM"></div>`;
+      yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); konus(c.t); } }, 300);
+      g.querySelectorAll('.dy-b').forEach(b => b.onclick = () => {
+        if (D._kilit) return;
+        if (+b.dataset.c === (c.d ? 1 : 0)) { D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); const m = g.querySelector('#dyM'); m.className = 'dy-mesaj iyi'; m.textContent = '✔ ' + c.a; sustur(); konus(c.a);
+          setTimeout(() => { D._kilit = false; n++; ilk = true; if (n < ek.cumleler.length) ciz(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: n };
+            g.querySelector('.ds-noktalar').innerHTML = ek.cumleler.map(() => '<i class="tamam"></i>').join('');
+            bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${n} cümlenin ${ilkDogru} tanesini ilk denemede bildin!`, etiket: 'DEVAM', tikla: ileri }); } }, 2600); }
+        else { puan(false, ilk); ilk = false; b.classList.remove('yanlis'); void b.offsetWidth; b.classList.add('yanlis'); const m = g.querySelector('#dyM'); m.className = 'dy-mesaj kotu'; m.textContent = 'Bir daha düşün!'; }
+      });
+    };
+    bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
   // Dinle ve seç: Türkçe sözcük sesli okunur, çocuk doğru resmi seçer.
@@ -849,7 +928,7 @@ const RENDER = {
     const ciz = () => {
       const akt = sira[k];
       g.innerHTML = basHTML(ek) + (akt ? `<div class="gr-sira">${k + 1} / ${sira.length}</div><div class="gr-aktif" id="akt">${esc(akt.metin)}</div>` : '') +
-        `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>
+        `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu${ek.renkli ? ' renkli r' + j : ''}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>
         ${ek.kutuAciklama ? `<div class="alt">${esc(ek.kutuAciklama[j])}</div>` : ''}${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</button>`).join('')}</div>`;
       yardimBagla(g, akt ? akt.metin : ek.kutular.join(', '));
       g.querySelectorAll('.gr-kutu').forEach(b => b.onclick = () => {

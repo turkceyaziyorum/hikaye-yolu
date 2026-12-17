@@ -155,23 +155,30 @@ window.HY_ICERIK = {
       aciklama: 'Çiftçi ve Oğulları ile bir hikâyenin nasıl kurulduğunu keşfet.',
       etkinlikler: [
         {
-          id: '2.1', ad: 'Hikâye Haritası', ikon: '🗺️',
+          id: '2.1', ad: 'Hikâyenin İskeleti', ikon: '🦴',
           ekranlar: [
-            { tur: 'oku', metin: 'ciftci', yonerge: 'Yeni hikâyemizi dinle ya da oku.' },
-            { tur: 'grupla', baslik: 'Hikâyenin üç bölümü',
+            { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
+              yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
+            { tur: 'sesliKart', baslik: '🦴 Hikâyenin iskeleti', ust: '🏠➡️🌋➡️🌈', stil: 'iskelet',
+              giris: 'Her hikâye üç bölümden oluşur. Bu üç bölüm hikâyenin iskeletidir.',
+              maddeler: [
+                { ikon: '🏠', ad: 'Giriş', metin: 'Hikâyenin başıdır. Yer, zaman ve kahramanlar tanıtılır.' },
+                { ikon: '🌋', ad: 'Gelişme', metin: 'Kahramanların başından bir ya da birden fazla olay geçer. Belki bir sorun yaşarlar.' },
+                { ikon: '🌈', ad: 'Sonuç', metin: 'Hikâyenin sonudur. Sorun çözüme kavuşur.' }
+              ],
+              son: 'Şimdi Çiftçi ve Oğulları hikâyesinin iskeletini bulalım!' },
+            { tur: 'grupla', baslik: 'Hikâyenin üç bölümü', renkli: true,
               yonerge: 'Her kartı hikâyenin doğru bölümüne koy.',
-              kutular: ['🏠 Serim', '🌋 Düğüm', '🌈 Çözüm'],
-              kutuAciklama: ['Kahramanları, yeri ve zamanı tanıtır; sorunu sezdirir.', 'Sorunun büyüdüğü, merak uyandıran bölümdür.', 'Sorun çözülür, kahramanların son durumu anlatılır.'],
+              kutular: ['🏠 Giriş', '🌋 Gelişme', '🌈 Sonuç'],
+              kutuAciklama: ['Yer, zaman ve kahramanlar tanıtılır.', 'Olaylar olur, bir sorun yaşanır.', 'Sorun çözüme kavuşur.'],
               ogeler: [
                 { metin: 'Uzak bir ülkede yaşlı bir çiftçi ve dört oğlu yaşarmış.', kutu: 0 },
-                { metin: 'Oğulları her gün kavga eder, babalarını dinlemezlermiş.', kutu: 0 },
-                { metin: 'Baba bir plan yapmış ve oğullarından birer çubuk getirmelerini istemiş.', kutu: 1 },
+                { metin: 'Çiftçinin çok büyük bir çiftliği varmış.', kutu: 0 },
+                { metin: 'Oğulları her gün kavga eder, babalarını dinlemezlermiş.', kutu: 1 },
                 { metin: 'Kardeşler bağlı çubukları kıramamışlar.', kutu: 1 },
                 { metin: 'Baba onlara birlikte olmanın gücünü anlatmış.', kutu: 2 },
                 { metin: 'Kardeşler hatalarını anlamış ve bir daha kavga etmemişler.', kutu: 2 }
-              ] },
-            { tur: 'bilgi', maskot: 'mutlu', baslik: 'Hikâyenin iskeleti',
-              metin: 'SERİM: kim, nerede, ne zaman? DÜĞÜM: sorun büyüyor, merak ediyoruz. ÇÖZÜM: sorun çözülüyor. Her hikâyede bu üç bölüm vardır.' }
+              ] }
           ]
         },
         {
@@ -181,17 +188,34 @@ window.HY_ICERIK = {
               yonerge: 'Hikâyedeki olayları oluş sırasına göre diz.',
               ogeler: ['😠 Kardeşler kavga ediyor.', '🪵 Oğullar birer çubuk getiriyor.', '🪢 Baba çubukları iple bağlıyor.',
                        '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'] },
-            { tur: 'tahmin', baslik: 'Bir sahneyi anlat', gorsel: '🤝',
-              soru: 'Son sahneyi bir cümleyle anlat. Kardeşler o günden sonra neler yapmış olabilir?',
-              sv: 'Beskriv den sista scenen med en mening.',
-              oneriler: ['O günden sonra', 'birlikte', 'yardım etmişler', 'oyun oynamışlar', 'çiftlikte'] }
+            { tur: 'tahmin', baslik: 'Hikâyenin sonu', gorsel: '🤝',
+              soru: 'Hikâyenin sonunda ne oldu? Yazınız.',
+              sv: 'Vad hände i slutet av berättelsen? Skriv.' },
+            { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi dersi veriyor?', sv: 'Vad lär oss berättelsen?',
+              secenekler: ['Birlikte olursak daha güçlü oluruz.', 'Çubuklar her zaman kırılır.', 'Çiftlikte çok hayvan olmalı.'], dogru: 0 },
+            { tur: 'zihinHaritasi', baslik: 'Hikâyenin zihin haritasını çıkar', metinAc: 'ciftci',
+              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun. İstersen hikâyeyi açıp yeniden bakabilirsin.',
+              sv: 'Tryck först på ett ord och sedan på rätt gren i tankekartan.',
+              merkez: 'Çiftçi ve Oğulları', merkezIkon: '👨‍🌾',
+              dallar: ['🦸 Kahramanlar', '✨ Kahramanların özellikleri', '📍 Yer', '⏰ Zaman', '⚡ Sorun', '🌈 Sonuç'],
+              kartlar: [
+                { metin: 'yaşlı bir çiftçi', dal: 0 }, { metin: 'dört oğul', dal: 0 },
+                { metin: 'akıllı baba', dal: 1 }, { metin: 'kavgacı kardeşler', dal: 1 },
+                { metin: 'çiftlik', dal: 2 }, { metin: 'bahçe', dal: 2 },
+                { metin: 'bir zamanlar', dal: 3 }, { metin: 'bir gün', dal: 3 },
+                { metin: 'kardeşlerin kavga etmesi', dal: 4 }, { metin: 'kardeşlerin birlik olması', dal: 5 }
+              ],
+              kendiSoru: 'Haritaya senin eklemek istediğin bir sözcük var mı? Yaz ve hangi dala gideceğini seç. İstersen hiç eklemeden devam edebilirsin.',
+              sonra: 'Haritan hazır! Hikâyenin bütün parçaları yerinde.' },
+            { tur: 'bilgi', maskot: 'mutlu',
+              metin: 'Süper! Çiftçi ve Oğulları hikâyesinde de kahramanlar, yer, zaman, bir sorun ve bir sonuç var.' }
           ]
         },
         {
           id: '2.3', ad: 'Unsur Kartı', ikon: '🃏',
           ekranlar: [
-            { tur: 'grupla', baslik: 'İki hikâyeyi karşılaştır',
-              yonerge: 'Her kart hangi hikâyeye ait?',
+            { tur: 'grupla', baslik: 'İki hikâyeyi karşılaştır', renkli: true,
+              yonerge: 'Aşağıda Küçük Su Damlası ve Çiftçinin Oğulları hikâyelerine ait bilgiler yer almaktadır. Bilgileri okuyunuz ve doğru karta yerleştiriniz.',
               kutular: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'],
               ogeler: [
                 { metin: 'Kahraman: bir su damlası', kutu: 0 }, { metin: 'Kahraman: yaşlı çiftçi ve dört oğlu', kutu: 1 },
@@ -200,32 +224,32 @@ window.HY_ICERIK = {
                 { metin: 'Sorun: yağmur olma hayali', kutu: 0 }, { metin: 'Sorun: kardeşlerin kavgası', kutu: 1 },
                 { metin: 'Çözüm: tohumla buluşup çiçek olur', kutu: 0 }, { metin: 'Çözüm: kardeşler birlik olur', kutu: 1 }
               ] },
-            { tur: 'coktan', soru: 'İki hikâyede de olan şey hangisi?', sv: 'Vad finns i båda berättelserna?',
-              secenekler: ['Konuşan hayvanlar', 'Serim, düğüm ve çözüm', 'Bir kral ve bir prenses'], dogru: 1 },
-            { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi dersi veriyor?', sv: 'Vad lär oss berättelsen?',
-              secenekler: ['Birlikte olursak daha güçlü oluruz.', 'Çubuklar her zaman kırılır.', 'Çiftlikte çok hayvan olmalı.'], dogru: 0 }
+            { tur: 'iskeletTablo', baslik: '🦴 İki hikâyenin iskeleti',
+              yonerge: 'Bir cümleye dokun, sonra tablodaki doğru kutuya dokun.',
+              sv: 'Tryck på en mening och sedan på rätt ruta i tabellen.',
+              satirlar: ['Giriş', 'Gelişme', 'Sonuç'], sutunlar: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'],
+              cumleler: [
+                { t: 'Küçük bir su damlası denizde yüzüyordu.', h: '0-0' }, { t: 'Su damlası yağmur olmak istiyordu.', h: '1-0' }, { t: 'Tohumla buluşup güzel bir çiçek oldu.', h: '2-0' },
+                { t: 'Yaşlı bir çiftçinin dört oğlu vardı.', h: '0-1' }, { t: 'Kardeşler sürekli kavga ediyordu.', h: '1-1' }, { t: 'Kardeşler birlik olmayı öğrendi.', h: '2-1' }
+              ],
+              sonra: 'İki hikâyenin de yer, zaman, kahraman ve olayları farklı, ama ikisi de aynı iskelete sahiptir.' },
+            { tur: 'dogruYanlis', baslik: '👍 Doğru mu, yanlış mı? 👎',
+              yonerge: 'Cümleyi oku. Doğruysa 👍, yanlışsa 👎 seç.',
+              sv: 'Läs meningen. Tryck 👍 om den är rätt och 👎 om den är fel.',
+              cumleler: [
+                { t: 'Her iki hikâyede de bir kahraman vardır.', d: true, a: 'Evet! Birinde su damlası, diğerinde çiftçi ve oğulları var.' },
+                { t: 'Her iki hikâyede de farklı karakterler vardır.', d: true, a: 'Evet! İki hikâyenin karakterleri birbirinden farklı.' },
+                { t: 'Her iki hikâyede de olayın geçtiği zaman bilgisi vardır.', d: true, a: 'Evet! Biri bir gün öğlen, diğeri bir zamanlar geçiyor.' },
+                { t: 'Sadece Çiftçi ve Oğulları hikâyesinde zaman bilgisi vardır.', d: false, a: 'Hayır! Küçük Su Damlası hikâyesinde de zaman bilgisi var: bir gün öğlen.' },
+                { t: 'Sadece Küçük Su Damlası hikâyesinde bir sorun vardır.', d: false, a: 'Hayır! Çiftçi ve Oğulları hikâyesinde de bir sorun var: kardeşler kavga ediyor.' },
+                { t: 'Her iki hikâyede de bir sorun vardır.', d: true, a: 'Evet! Her hikâyede bir sorun ortaya çıkar.' },
+                { t: 'Sadece Küçük Su Damlası hikâyesinde sorun çözülmüştür.', d: false, a: 'Hayır! Çiftçi ve Oğulları hikâyesinde de sorun çözülür: kardeşler barışır.' },
+                { t: 'Her iki hikâyede de sorun çözülmüştür.', d: true, a: 'Evet! İki hikâyede de sonunda sorun çözülür.' }
+              ] }
           ]
         },
         {
-          id: '2.4', ad: '-dı mı, -mış mı?', ikon: '⏳',
-          ekranlar: [
-            { tur: 'bilgi', maskot: 'dusunen', baslik: 'İki hikâye, iki anlatım',
-              metin: 'Küçük Su Damlası: “Hava ısındı.” → Olanları görmüş gibi anlatıyor (-dı). Çiftçi ve Oğulları: “Bir çiftçi yaşarmış.” → Duyduğunu anlatıyor, masal gibi (-mış).' },
-            { tur: 'grupla', baslik: 'Cümleleri ayır',
-              yonerge: 'Her cümleyi doğru kutuya koy.',
-              kutular: ['👀 Gördüm, biliyorum (-dı)', '👂 Duydum, anlatılıyor (-mış)'],
-              ogeler: [
-                { metin: 'Hava ısındı.', kutu: 0 }, { metin: 'Bulut doldu.', kutu: 0 }, { metin: 'Tohum kök saldı.', kutu: 0 },
-                { metin: 'Su damlası buluta girdi.', kutu: 0 },
-                { metin: 'Baba bir plan yapmış.', kutu: 1 }, { metin: 'Çocuklar bahçeye koşmuşlar.', kutu: 1 },
-                { metin: 'Çiftçinin dört oğlu varmış.', kutu: 1 }, { metin: 'Kardeşler barışmışlar.', kutu: 1 }
-              ] },
-            { tur: 'coktan', soru: 'Masallar çoğunlukla nasıl anlatılır?', sv: 'Hur berättas sagor oftast?',
-              secenekler: ['-mış ile: “Bir varmış, bir yokmuş…”', '-acak ile: “Yarın gidecek…”', '-ıyor ile: “Şimdi gidiyor…”'], dogru: 0 }
-          ]
-        },
-        {
-          id: '2.5', ad: 'Sıralama Sözcükleri', ikon: '🔢',
+          id: '2.4', ad: 'Sıralama Sözcükleri', ikon: '🔢',
           ekranlar: [
             { tur: 'grupla', baslik: 'Zaman sözcükleri',
               yonerge: 'Bu sözcükler hikâyenin neresinde kullanılır?',
@@ -242,7 +266,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '2.6', ad: 'Konuşma Cümleleri', ikon: '💬',
+          id: '2.5', ad: 'Konuşma Cümleleri', ikon: '💬',
           ekranlar: [
             { tur: 'bilgi', maskot: 'dusunen', baslik: 'Kahramanlar konuşunca',
               metin: 'Birinin söylediği sözü tırnak içine alırız: Baba, “Haydi, bu çubukları kırın!” dedi. Sözün sonunda nokta, soru ya da ünlem işareti olur.' },
