@@ -104,12 +104,20 @@ function yaziKaydet(asama, hemen) {
 
 // ───────────── Ses, konuşma, konfeti ─────────────
 let AC;
+// Yıldız alınınca parıltı halkası ve dağılan küçük yıldızlar.
+function yildizPatla(sahne, y) {
+  if (!sahne) return; const r = sahne.getBoundingClientRect(), b = y.getBoundingClientRect(), x = b.left - r.left + b.width / 2, yy = b.top - r.top + b.height / 2;
+  const halka = document.createElement('i'); halka.className = 'pf-halka'; halka.style.left = x + 'px'; halka.style.top = yy + 'px'; sahne.appendChild(halka); setTimeout(() => halka.remove(), 800);
+  for (let k = 0; k < 10; k++) { const p = document.createElement('span'); p.className = 'pf-kivilcim'; p.textContent = k % 2 ? '✨' : '⭐';
+    const a = k / 10 * Math.PI * 2, d = 50 + Math.random() * 30; p.style.left = x + 'px'; p.style.top = yy + 'px';
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); sahne.appendChild(p); setTimeout(() => p.remove(), 900); }
+}
 function ses(tur) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     // Tarayıcı sesi henüz açmadıysa notaları biriktirme; biriken sesler sonra topluca çalıp görüntüyle uyumsuz olur.
     if (AC.state !== 'running') { AC.resume(); return; }
-    const notalar = { dogru: [[660, 0], [880, .09]], yanlis: [[230, 0], [170, .13]], bitti: [[523, 0], [659, .11], [784, .22], [1047, .33]], tik: [[520, 0]] }[tur];
+    const notalar = { dogru: [[660, 0], [880, .09]], yanlis: [[230, 0], [170, .13]], bitti: [[523, 0], [659, .11], [784, .22], [1047, .33]], tik: [[520, 0]], yildiz: [[988, 0], [1319, .07], [1568, .14], [1976, .21], [2637, .3]] }[tur];
     notalar.forEach(([f, t]) => {
       const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + t;
       o.type = tur === 'yanlis' ? 'square' : 'triangle'; o.frequency.value = f;
@@ -846,14 +854,14 @@ const RENDER = {
         if (+b.dataset.c === (c.d ? 1 : 0)) {
           puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru');
           // Geri bildirim "evet/hayır" demez: doğru bilgiyi cümle olarak verir.
-          m.className = 'rt-geri iyi'; m.innerHTML = `<div class="rt-g-bas">🎯 Doğru yolu seçtin!</div><div class="rt-g-not">📌 ${esc(c.a)}</div>`; bar({ etiket: 'BİLGİ NOTU OKUNUYOR… 🎧', aktif: false }); setTimeout(() => m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 400);
+          m.className = 'rt-geri iyi'; m.innerHTML = `<div class="rt-g-bas">🎯 Aferin!</div><div class="rt-g-not">📌 ${esc(c.a)}</div>`; bar({ etiket: 'BİLGİ NOTU OKUNUYOR… 🎧', aktif: false }); setTimeout(() => m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 400);
           const sonraki = () => { if (!g.isConnected) return; D._kilit = false; n++; ilk = true;
             if (n < N) ciz(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: N };
               g.querySelector('.rt-ilerle i').style.width = '100%'; m.innerHTML = `<div class="rt-g-bas">🏁 Rotayı tamamladın!</div>`;
               bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: `${N} kavşağın ${ilkDogru} tanesinde ilk denemede doğru yolu seçtin!`, etiket: 'DEVAM', tikla: ileri }); } };
-          setTimeout(() => konus(c.a, () => { if (!g.isConnected) return; bar({ etiket: n + 1 < N ? 'SONRAKİ KAVŞAK ➜' : 'ROTAYI BİTİR 🏁', tikla: () => { sustur(); bar({ etiket: 'DEVAM', aktif: false }); sonraki(); } }); }), 500);
+          setTimeout(() => konus('Aferin!', () => setTimeout(() => konus(c.a, () => { if (!g.isConnected) return; bar({ etiket: n + 1 < N ? 'SONRAKİ KAVŞAK ➜' : 'ROTAYI BİTİR 🏁', tikla: () => { sustur(); bar({ etiket: 'DEVAM', aktif: false }); sonraki(); } }); }), 250)), 500);
         } else {
-          puan(false, ilk); ilk = false; b.classList.add('kapali'); m.className = 'rt-geri kotu'; m.innerHTML = '<div class="rt-g-bas">🚧 Bu yol kapalı.</div><div class="rt-g-not">Cümleyi bir daha oku ve öbür yolu dene.</div>';
+          puan(false, ilk); ilk = false; b.classList.add('kapali'); m.className = 'rt-geri kotu'; m.innerHTML = '<div class="rt-g-bas">🚧 Bu yol kapalı.</div><div class="rt-g-not">Cümleyi bir daha oku.</div>';
           setTimeout(() => { R.className = 'rt-robot'; b.classList.remove('kapali'); D._kilit = false; }, 1500);
         }
       });
@@ -885,7 +893,7 @@ const RENDER = {
         if (+b.dataset.i === q.dogru) {
           D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); n++;
           R.style.left = `calc(${n * gen + gen / 2}% - 26px)`; R.style.bottom = (yuk(n) - 14) + 'px'; R.classList.remove('zipla'); void R.offsetWidth; R.classList.add('zipla');
-          setTimeout(() => { const y = g.querySelector('#pfY' + n); if (y) y.classList.add('alindi'); g.querySelector('#pfS').textContent = `⭐ ${n} / ${N}`; }, 500);
+          setTimeout(() => { const y = g.querySelector('#pfY' + n); if (y) { yildizPatla(g.querySelector('.pf-sahne'), y); y.classList.add('alindi'); } ses('yildiz'); const sk = g.querySelector('#pfS'); sk.textContent = `⭐ ${n} / ${N}`; sk.classList.remove('parla'); void sk.offsetWidth; sk.classList.add('parla'); }, 520);
           setTimeout(() => { D._kilit = false; ilk = true;
             if (n < N) soru(); else { D.yanit[ek._i] = { ilkDenemedeDogru: ilkDogru, toplam: N }; konfeti(); g.querySelector('.pf-bayrak').classList.add('yandi');
               g.querySelector('#pfNo').textContent = '🏆 Görev tamamlandı!'; g.querySelector('#pfSoru').innerHTML = `<div class="pf-q">Zirvedesin! ${N} yıldızın hepsini topladın!</div>`;
@@ -1347,7 +1355,7 @@ function dersBitir() {
   const asamaBitti = !asamaOnceden && asamaTamam(D.a), sonraki = I.asamalar[D.a.no];
   ses('bitti'); konfeti();
   app.innerHTML = `<div class="sonuc">${maskot('mutlu', 'zipla')}
-    <h2>${asamaBitti ? `${D.a.ikon} ${D.a.no}. aşama tamamlandı!` : 'Etkinlik tamamlandı!'}</h2>
+    <h2>${D.a.no === 2 && D.e === D.a.etkinlikler[D.a.etkinlikler.length - 1] ? `${D.a.ikon} İkinci aşamayı tamamladın!` : asamaBitti ? `${D.a.ikon} ${D.a.no}. aşama tamamlandı!` : 'Etkinlik tamamlandı!'}</h2>
     <div class="buyuk-yildiz">${'⭐'.repeat(yildiz)}<span style="opacity:.2">${'⭐'.repeat(3 - yildiz)}</span></div>
     <div class="kutucuklar"><div class="kutucuk"><small>PUAN</small><b>✏️ ${xp}</b></div>
       ${D.toplam ? `<div class="kutucuk"><small>DOĞRU</small><b>🎯 %${Math.round(oran * 100)}</b></div>` : ''}

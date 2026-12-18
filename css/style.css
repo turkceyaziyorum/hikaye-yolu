@@ -629,3 +629,12 @@ body.genis #app { max-width: 1240px; }
 .pf-harf { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #e6def7; color: #5a3fb8; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 .pf-sec.dogru { border-color: #2fb36d; background: #dff7e8; } .pf-sec.dogru .pf-harf { background: #2fb36d; color: #fff; }
 .pf-sec.yanlis { border-color: #e5534b; animation: salla .4s; }
+/* Yıldız alma efekti */
+.pf-yildiz.alindi { animation: pfAl2 .7s forwards; }
+@keyframes pfAl2 { 0% { transform: scale(1); filter: drop-shadow(0 0 0 #fff36b); } 35% { transform: scale(2.2) rotate(25deg); filter: drop-shadow(0 0 18px #fff36b); } 100% { transform: translateY(-80px) scale(.4) rotate(180deg); opacity: 0; } }
+.pf-halka { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 5px solid #ffd84d; box-shadow: 0 0 22px #fff36b; pointer-events: none; z-index: 3; animation: pfHalka .7s ease-out forwards; }
+@keyframes pfHalka { to { transform: scale(6); opacity: 0; border-width: 1px; } }
+.pf-kivilcim { position: absolute; font-size: 16px; margin: -10px 0 0 -8px; pointer-events: none; z-index: 3; animation: pfKiv .85s ease-out forwards; }
+@keyframes pfKiv { to { transform: translate(var(--dx), var(--dy)) scale(.3) rotate(160deg); opacity: 0; } }
+.pf-skor.parla { animation: pfSkor .6s; }
+@keyframes pfSkor { 40% { transform: scale(1.35); box-shadow: 0 0 0 6px #ffe680, 0 0 24px #ffd84d; } }

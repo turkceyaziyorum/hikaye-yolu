@@ -103,7 +103,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '1.4', ad: 'Hikâye Haritası', ikon: '🗺️',
+          id: '1.4', ad: 'Hikâyenin Önemli Unsurları', ikon: '🗺️',
           ekranlar: [
             { tur: 'kelimeSec', metin: 'damla', adet: 3,
               soru: 'Sence bu hikâyede en çok kullanılan üç sözcük hangisi?',
@@ -143,7 +143,7 @@ window.HY_ICERIK = {
       aciklama: 'Çiftçi ve Oğulları ile bir hikâyenin nasıl kurulduğunu keşfet.',
       etkinlikler: [
         {
-          id: '2.1', ad: 'Çiftçi ve Oğulları', ikon: '👨‍🌾',
+          id: '2.1', ad: 'Hikâyeyi Dinliyorum ve Anlıyorum', ikon: '👨‍🌾',
           ekranlar: [
             { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
               yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
@@ -243,7 +243,7 @@ window.HY_ICERIK = {
         {
           id: '2.5', ad: 'Konuşma Cümleleri', ikon: '💬',
           ekranlar: [
-            { tur: 'sesliKart', baslik: '💬 Konuşma işareti', stil: 'iskelet',
+            { tur: 'sesliKart', baslik: '✏️ Yazım ve noktalama', stil: 'iskelet',
               giris: 'Hikâyede bir kahraman konuşunca onun söylediği sözü tırnak işareti içine yazarız.',
               maddeler: [
                 { ikon: '🗣️', ad: 'Kim konuşuyor?', metin: 'Önce konuşan kişiyi yazarız ve virgül koyarız.' },
@@ -251,7 +251,7 @@ window.HY_ICERIK = {
                 { ikon: '❗', ad: 'Sözün sonu', metin: 'Sözün sonuna nokta, soru işareti ya da ünlem konur. Sonra dedi ya da diye sordu yazılır.' }
               ],
               son: 'Örnek: Baba, “Haydi, bu çubukları kırın!” dedi.' },
-            { tur: 'platformGorev', baslik: '🚀 Platform görevi',
+            { tur: 'platformGorev', baslik: '⭐ Yıldızları topla',
               yonerge: 'Doğru yazılmış cümleyi seç. Her doğru cevapta robot bir platform yukarı çıkar ve yıldız toplar.',
               sv: 'Välj meningen som är rätt skriven. Roboten hoppar upp och tar en stjärna.',
               sorular: [
