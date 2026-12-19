@@ -33,7 +33,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '1.2', ad: 'Hikâye Dinleme', ikon: '🎧',
+          id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
             { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
               yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
@@ -143,7 +143,7 @@ window.HY_ICERIK = {
       aciklama: 'Çiftçi ve Oğulları ile bir hikâyenin nasıl kurulduğunu keşfet.',
       etkinlikler: [
         {
-          id: '2.1', ad: 'Hikâye Dinleme ve Anlama', ikon: '👨‍🌾',
+          id: '2.1', ad: 'Hikâyeyi Dinliyorum', ikon: '👨‍🌾',
           ekranlar: [
             { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
               yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
