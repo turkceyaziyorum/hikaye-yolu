@@ -374,7 +374,6 @@ window.HY_ICERIK = {
               bolumler: [
                 { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Girişte kahramanımı, yeri ve zamanı tanıttım.', 'Gelişmede kahramanımın başına gelen sorunu anlattım.', 'Sonuçta sorunun nasıl çözüldüğünü anlattım.', 'Hikâyem seçtiğim resme uygun.'] },
                 { ad: 'Anlam bütünlüğü', maddeler: ['Olayları sırasıyla anlattım.', 'Sıralama sözcükleri kullandım (önce, sonra, bir gün, sonunda…).', 'Hikâyemi baştan sona bir kez daha okudum.'] },
-                { ad: 'Dil ve anlatım', maddeler: ['Hikâyemin her yerinde aynı zamanı kullandım (-dı ya da -mış).', 'Aynı sözcüğü çok tekrar etmedim.', 'Eksik ya da yanlış yazılmış sözcükleri düzelttim.'] },
                 { ad: 'Yazım ve noktalama', maddeler: ['Cümlelerime büyük harfle başladım.', 'Kişi ve yer adlarını büyük harfle yazdım.', 'Cümlelerimin sonuna nokta, soru işareti ya da ünlem koydum.', 'Konuşma cümlelerini tırnak içinde yazdım.', 'Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullandım.'] },
                 { ad: 'Sözcük, görsel ve ses', maddeler: ['Hikâyeme resmimi ekledim.', 'Hikâyemi sesli okuyup dinledim.'] }
               ],
