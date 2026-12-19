@@ -21,7 +21,7 @@ window.HY_ICERIK = {
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
-          id: '1.1', ad: 'Hikâye Dinleme', ikon: '💧',
+          id: '1.1', ad: 'Bir Su Damlasının Yolculuğu', ikon: '💧',
           ekranlar: [
             { tur: 'nereden', baslik: 'Hayal et!',
               soru: 'Bir su damlasının yolculuğa çıktığını hayal edin. Sizce bu su damlası nereden nereye yolculuk ederdi?',
@@ -33,7 +33,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
+          id: '1.2', ad: 'Hikâye Dinleme', ikon: '🎧',
           ekranlar: [
             { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
               yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
