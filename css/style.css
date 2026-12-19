@@ -684,3 +684,5 @@ body.genis #app { max-width: 1240px; }
 /* Sandık tam ortada: zıplama animasyonu transform kullandığı için ortalama margin ile yapılır */
 .rt-uzak { transform: none; margin-left: -32px; }
 .rt-cali { width: 100%; height: auto; display: block; }
+.rt-iz { stroke: #dcbf94; opacity: 1; stroke-width: 34; }
+.rt-robot { transition: none; bottom: 0; } .rt-robot.git-sol, .rt-robot.git-sag { left: auto; bottom: auto; }
