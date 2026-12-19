@@ -683,3 +683,4 @@ body.genis #app { max-width: 1240px; }
 .rt-agac { font-size: 0; } .rt-svg-agac { width: 66px; height: auto; display: block; filter: drop-shadow(2px 4px 0 rgba(0,0,0,.12)); }
 /* Sandık tam ortada: zıplama animasyonu transform kullandığı için ortalama margin ile yapılır */
 .rt-uzak { transform: none; margin-left: -32px; }
+.rt-cali { width: 100%; height: auto; display: block; }
