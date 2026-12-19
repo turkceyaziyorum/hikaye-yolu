@@ -311,7 +311,7 @@ window.HY_ICERIK = {
                     sincap: ['Fındık ve Kış', 'Paylaşan Arkadaşlar']
                   }, baslik: true },
                 { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true,
-                  sorular: ['Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
+                  sorular: ['Giriş bölümünde kahraman, yer ve zaman hakkında bilgi verildi mi?', 'Gelişme bölümünde bir sorun ortaya çıktı mı?', 'Sonuç bölümünde sorun çözüldü mü?', 'Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
               ] }
           ]
         }
