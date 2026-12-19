@@ -681,3 +681,5 @@ body.genis #app { max-width: 1240px; }
 .rt-tabela.sag em { clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); }
 .rt-yol.dogru .rt-tabela { box-shadow: none; filter: drop-shadow(0 0 6px #ffd84d) drop-shadow(0 0 3px #ffd84d); }
 .rt-agac { font-size: 0; } .rt-svg-agac { width: 66px; height: auto; display: block; filter: drop-shadow(2px 4px 0 rgba(0,0,0,.12)); }
+/* Sandık tam ortada: zıplama animasyonu transform kullandığı için ortalama margin ile yapılır */
+.rt-uzak { transform: none; margin-left: -32px; }
