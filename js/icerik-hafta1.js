@@ -213,7 +213,7 @@ window.HY_ICERIK = {
               cumleler: [
                 { t: 'Her iki hikâyede de bir kahraman vardır.', d: true, a: 'Küçük Su Damlası hikâyesinin kahramanı bir su damlasıdır. Çiftçi ve Oğulları hikâyesinin kahramanları ise yaşlı çiftçi ve dört oğludur.' },
                 { t: 'İki hikâyenin kahramanları birbirinden farklıdır.', d: true, a: 'Kahramanlar farklıdır: birinde bir su damlası, diğerinde bir baba ve oğulları vardır.' },
-                { t: 'Sadece Çiftçi ve Oğulları hikâyesinde zaman bilgisi vardır.', d: false, a: 'Her iki hikâyede de zaman bilgisi vardır. Küçük Su Damlası bir gün öğlen, Çiftçi ve Oğulları ise bir zamanlar geçer.' },
+                { t: 'Her iki hikâyenin de sonuç bölümünde kahramanlar, yer ve zaman bilgisi verilir.', d: false, a: 'Kahramanlar, yer ve zaman bilgisi hikâyenin giriş bölümünde verilir. Sonuç bölümünde ise sorun çözülür.' },
                 { t: 'Küçük Su Damlası hikâyesi bir çiftlikte geçer.', d: false, a: 'Çiftlik, Çiftçi ve Oğulları hikâyesinin yeridir. Küçük Su Damlası denizde, gökyüzünde ve toprakta geçer.' },
                 { t: 'Sadece Küçük Su Damlası hikâyesinde bir sorun vardır.', d: false, a: 'Her iki hikâyede de bir sorun vardır. Su damlası yağmur olmak ister, kardeşler ise sürekli kavga eder.' },
                 { t: 'Her iki hikâyenin gelişme bölümünde önemli bir olay olur.', d: true, a: 'Gelişme bölümünde su damlası yağmur olur, kardeşler ise bağlı çubukları kıramaz.' },
