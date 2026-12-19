@@ -283,8 +283,6 @@ window.HY_ICERIK = {
                 { id: 'sincap', ad: 'Ormandaki küçük sincap', emoji: '🐿️' }
               ],
               adimlar: [
-                { ad: 'Plan yap', ikon: '📝', soru: 'Hikâyemizi kimin için yazıyoruz?',
-                  secenekler: { hepsi: ['Bu hikâyeyi küçük kardeşlerimiz için yazıyoruz.', 'Bu hikâyeyi sınıf arkadaşlarımız için yazıyoruz.', 'Bu hikâyeyi ailemiz için yazıyoruz.'] }, plan: true },
                 { ad: 'Serim', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
                   baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
                   secenekler: {
