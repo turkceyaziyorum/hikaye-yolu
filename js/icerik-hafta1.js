@@ -21,7 +21,7 @@ window.HY_ICERIK = {
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
-          id: '1.1', ad: 'Bir Su Damlasının Yolculuğu', ikon: '💧',
+          id: '1.1', ad: 'Hikâye Dinleme', ikon: '💧',
           ekranlar: [
             { tur: 'nereden', baslik: 'Hayal et!',
               soru: 'Bir su damlasının yolculuğa çıktığını hayal edin. Sizce bu su damlası nereden nereye yolculuk ederdi?',
@@ -143,7 +143,7 @@ window.HY_ICERIK = {
       aciklama: 'Çiftçi ve Oğulları ile bir hikâyenin nasıl kurulduğunu keşfet.',
       etkinlikler: [
         {
-          id: '2.1', ad: 'Hikâyeyi Dinliyorum ve Anlıyorum', ikon: '👨‍🌾',
+          id: '2.1', ad: 'Hikâye Dinleme ve Anlama', ikon: '👨‍🌾',
           ekranlar: [
             { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
               yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
