@@ -283,21 +283,21 @@ window.HY_ICERIK = {
                 { id: 'sincap', ad: 'Ormandaki küçük sincap', emoji: '🐿️' }
               ],
               adimlar: [
-                { ad: 'Serim', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
+                { ad: 'Giriş', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
                   baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
                   secenekler: {
                     kar: ['Bir zamanlar, karlı bir dağda Pamuk adında küçük bir kar tanesi yaşarmış.', 'Pamuk çok meraklıymış ve dağın aşağısını görmek istermiş.'],
                     kus: ['Bir zamanlar, yüksek bir ağaçta Cik adında küçük bir kuş yaşarmış.', 'Bütün kardeşleri uçabiliyormuş ama Cik bir türlü uçamıyormuş.'],
                     sincap: ['Bir zamanlar, büyük bir ormanda Fındık adında küçük bir sincap yaşarmış.', 'Fındık kış için yiyecek toplamayı hiç sevmezmiş.']
                   } },
-                { ad: 'Düğüm', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.',
+                { ad: 'Gelişme', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.',
                   baslatici: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'],
                   secenekler: {
                     kar: ['Ama bir gün güçlü bir rüzgâr esmiş ve Pamuk’u uzaklara savurmuş.', 'Pamuk bir şehrin ortasına düşmüş. Yolunu kaybetmiş ve çok korkmuş.'],
                     kus: ['Ama bir gün annesi yiyecek aramaya gitmiş ve büyük bir fırtına çıkmış.', 'Dal sallanmaya başlamış. Cik çok korkmuş, çünkü yuvası düşmek üzereymiş.'],
                     sincap: ['Ama bir gün kar yağmaya başlamış ve her yer bembeyaz olmuş.', 'Fındık’ın hiç yiyeceği yokmuş. Karnı çok acıkmış.']
                   } },
-                { ad: 'Çözüm', ikon: '🌈', soru: 'Sorun nasıl çözüldü? Kahramanımız ne öğrendi?',
+                { ad: 'Sonuç', ikon: '🌈', soru: 'Sorun nasıl çözüldü? Kahramanımız ne öğrendi?',
                   baslatici: ['Sonunda…', 'O günden sonra…', 'Artık…'],
                   secenekler: {
                     kar: ['Sonunda küçük bir kız Pamuk’u avucuna almış ve onu bir kardan adamın burnuna koymuş.', 'Pamuk artık yalnız değilmiş. Yeni yerinde çok mutluymuş.'],
