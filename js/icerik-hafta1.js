@@ -207,9 +207,9 @@ window.HY_ICERIK = {
                 { t: 'Yaşlı bir çiftçinin dört oğlu vardı.', h: '0-1' }, { t: 'Kardeşler sürekli kavga ediyordu.', h: '1-1' }, { t: 'Kardeşler birlik olmayı öğrendi.', h: '2-1' }
               ],
               sonra: 'İki hikâyenin de yer, zaman, kahraman ve olayları farklı, ama ikisi de aynı iskelete sahiptir.' },
-            { tur: 'dogruYanlisRota', baslik: '🛣️ Doğru-Yanlış Rotası',
-              yonerge: 'Her kavşakta cümleyi oku. Cümle doğruysa Doğru yoluna, yanlışsa Yanlış yoluna git.',
-              sv: 'Läs meningen vid varje korsning. Välj vägen Rätt om meningen stämmer, annars vägen Fel.',
+            { tur: 'dogruYanlisRota', baslik: '🗺️ Doğru-Yanlış Rotası: Hazine Avı',
+              yonerge: 'Her adımda cümleyi oku. Cümle doğruysa Doğru yoluna, yanlışsa Yanlış yoluna git.',
+              sv: 'Läs meningen i varje steg. Välj vägen Rätt om meningen stämmer, annars vägen Fel.',
               cumleler: [
                 { t: 'Her iki hikâyede de bir kahraman vardır.', d: true, a: 'Küçük Su Damlası hikâyesinin kahramanı bir su damlasıdır. Çiftçi ve Oğulları hikâyesinin kahramanları ise yaşlı çiftçi ve dört oğludur.' },
                 { t: 'İki hikâyenin kahramanları birbirinden farklıdır.', d: true, a: 'Kahramanlar farklıdır: birinde bir su damlası, diğerinde bir baba ve oğulları vardır.' },
