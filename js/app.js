@@ -481,6 +481,7 @@ function ekranGoster() {
     <div class="ders-govde" id="govde"></div></div><div class="alt-bar" id="altbar"></div>`;
   $('#kapat').onclick = () => { if (confirm('Etkinlikten çıkmak istiyor musun? Bu etkinliğe sonra baştan başlarsın.')) harita(); };
   seriGuncelle();
+  document.body.classList.toggle('genis', ek.tur === 'kitapYap');
   RENDER[ek.tur]($('#govde'), ek);
   window.scrollTo(0, 0);
 }
@@ -1332,6 +1333,26 @@ const RENDER = {
       guncel();
     };
     if (!Y.resim) resimSec(); else adimCiz();
+  },
+
+  // ── 4. aşama sonu: hikâyeden e-kitap ──
+  kitapYap(g, ek) {
+    const Y = S.yazilar[4] = S.yazilar[4] || { adimlar: {} }, A = Y.adimlar || {};
+    const metin = (Y.metin || '').trim(), par = metin.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    let giris = A.serim || '', gelisme = A.dugum || '', sonuc = A.cozum || '';
+    if (par.length >= 3) { giris = par[0]; sonuc = par[par.length - 1]; gelisme = par.slice(1, -1).join(' '); }
+    else if (metin && !giris) { giris = metin; }
+    const kok = document.createElement('div');
+    g.innerHTML = `<h3>📚 Kitabımı yapıyorum</h3><div class="maskot-sira">${maskot('mutlu', 'zipla')}<div class="balon">Hikâyenden bir kitap yaptım! Her sayfaya bir sahne seç. Karakter ve eşya ekle. İstersen kendi kahramanını tasarla.</div></div>`;
+    g.appendChild(kok);
+    konus('Hikâyenden bir kitap yaptım! Her sayfaya bir sahne seç. Karakter ve eşya ekle. İstersen kendi kahramanını tasarla.');
+    const bitir = () => bar({ etiket: 'KİTABIM HAZIR 📚', tikla: () => { Y.kitapBitti = new Date().toISOString(); yaziKaydet(4, true); D.yanit[ek._i] = { sayfa: (Y.kitap && Y.kitap.sayfalar || []).length }; ileri(); } });
+    window.HY_KITAP(kok, { baslik: (A.baslik || '').trim() || 'Hikâyem', yazar: S.ad || S.kod || '', giris, gelisme, sonuc, kayit: Y.kitap }, {
+      kaydet: k => { Y.kitap = k; yaziKaydet(4); },
+      konus: t => { sustur(); konus(t); }, sustur,
+      okundu: () => { D.yardim.dinle++; }
+    });
+    bitir();
   },
 
   // ── 5. aşama: kontrol listesi ──

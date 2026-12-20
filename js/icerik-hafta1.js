@@ -356,7 +356,8 @@ window.HY_ICERIK = {
                   baslaticilar: ['Sonunda…', 'O günden sonra…', 'Artık…'] },
                 { ad: 'Başlık', ikon: '🏷️', anahtar: 'baslik', tekSatir: true,
                   sorular: ['Hikâyene merak uyandıran bir başlık bul.'], baslaticilar: [] }
-              ] }
+              ] },
+            { tur: 'kitapYap' }
           ]
         }
       ]
