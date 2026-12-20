@@ -146,7 +146,7 @@ function kitapYap() {
 }
 const kaydet = () => { if (cb.kaydet) cb.kaydet({ sayfalar: SAYFALAR.map(s => ({ sahne: s.sahne, cik: s.cik })), tasarimlar }); };
 function sayfaHTML(s, duzen) {
-  const cik = s.cik.map((c, i) => `<div class="cik ${duzen && secili === i ? 'sec' : ''}" data-i="${i}" style="left:${c.x}%;top:${c.y}%;${c.img ? `width:${c.s}cqw;height:${c.s * (c.h ? 1 : 1.58)}cqw` : `font-size:${c.s}cqw`};transform:translate(-50%,-50%) scaleX(${c.f ? -1 : 1})">${c.img ? `<img src="${c.img}" alt="">` : c.e}</div>`).join('');
+  const cik = s.cik.map((c, i) => `<div class="cik ${duzen && secili === i ? 'sec' : ''}" data-i="${i}" style="left:${c.x}%;top:${c.y}%;${c.img ? `width:${c.s}cqw;height:${c.s * (c.h ? 1 : 1.58)}cqw` : `font-size:${c.s}cqw`};transform:translate(-50%,-50%) scaleX(${c.f ? -1 : 1})">${c.img ? `<img src="${c.img}" alt="">` : c.e}${duzen && secili === i ? '<span class="tut"></span>' : ''}</div>`).join('');
   const yazi = s.kapak ? `<div class="kapakYazi"><h1>${esc(s.baslik)}</h1><p>Yazan: ${esc(s.yazar)}</p></div>` : `<div class="metin">${esc(s.metin)}</div>`;
   return `<div class="arka">${s.sahne.r ? `<img src="${s.sahne.r}" alt="">` : sahne(s.sahne.y, s.sahne.h)}</div>${cik}${yazi}`;
 }
@@ -155,7 +155,15 @@ function ciz() {
   kok.querySelectorAll('.sekme').forEach(b => b.onclick = () => { p = +b.dataset.i; secili = null; ciz(); if (ptab === 'sahne') panel(); });
   $('#sayfa').innerHTML = sayfaHTML(SAYFALAR[p], true);
   kok.querySelectorAll('#sayfa .cik').forEach(el => el.onpointerdown = e => {
-    e.preventDefault(); secili = +el.dataset.i; kok.querySelectorAll('#sayfa .cik').forEach(x => x.classList.toggle('sec', x === el));
+    e.preventDefault();
+    if (e.target.classList.contains('tut')) {
+      const c = SAYFALAR[p].cik[+el.dataset.i], r = $('#sayfa').getBoundingClientRect(), mx = r.left + c.x / 100 * r.width, my = r.top + c.y / 100 * r.height;
+      const d0 = Math.hypot(e.clientX - mx, e.clientY - my) || 1, s0 = c.s;
+      const boyut = ev => { c.s = Math.max(4, Math.min(70, s0 * Math.hypot(ev.clientX - mx, ev.clientY - my) / d0)); el.style[c.img ? 'width' : 'fontSize'] = c.s + 'cqw'; if (c.img) el.style.height = c.s * (c.h ? 1 : 1.58) + 'cqw'; };
+      const bitir = () => { removeEventListener('pointermove', boyut); removeEventListener('pointerup', bitir); kaydet(); };
+      addEventListener('pointermove', boyut); addEventListener('pointerup', bitir); return;
+    }
+    secili = +el.dataset.i; kok.querySelectorAll('#sayfa .cik').forEach(x => { x.classList.toggle('sec', x === el); const t = x.querySelector('.tut'); if (t && x !== el) t.remove(); }); if (!el.querySelector('.tut')) el.insertAdjacentHTML('beforeend', '<span class="tut"></span>');
     const r = $('#sayfa').getBoundingClientRect(), c = SAYFALAR[p].cik[secili];
     const tasi = ev => { c.x = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100)); c.y = Math.max(0, Math.min(100, (ev.clientY - r.top) / r.height * 100)); el.style.left = c.x + '%'; el.style.top = c.y + '%'; };
     const bit = () => { removeEventListener('pointermove', tasi); removeEventListener('pointerup', bit); kaydet(); };
