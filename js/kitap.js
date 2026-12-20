@@ -172,7 +172,7 @@ function ciz() {
   });
   kaydet();
 }
-const ekleCik = c => { SAYFALAR[p].cik.push({ x: 50, y: 48, ...c }); secili = SAYFALAR[p].cik.length - 1; ciz(); };
+const ekleCik = c => { SAYFALAR[p].cik.push({ x: 50, y: 48, ...c }); secili = SAYFALAR[p].cik.length - 1; ciz(); if (innerWidth < 1000) $('#sayfa').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 function panel() {
   const T = [['sahne', '🖼️ Sahneler'], ['kar', '🧑 İnsanlar'], ['hayvan', '🐾 Hayvanlar'], ['esya', '🎒 Eşyalar'], ['tasarla', '🎨 Tasarla']];
   $('#ptab').innerHTML = T.map(([k, a]) => `<button class="${ptab === k ? 'sec' : ''}" data-k="${k}">${a}</button>`).join('');

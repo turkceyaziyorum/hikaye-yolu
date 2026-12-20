@@ -1325,7 +1325,7 @@ const RENDER = {
         if (gir) {
           const kaydetP = () => { P[acik] = gir.value; Y.adimlar.plan = ozet(); yaziKaydet(4); };
           gir.oninput = kaydetP;
-          const kapat = () => { kaydetP(); if (gir.value.trim().length > 1) { ses('dogru'); yeni = acik; const sira = a.unsurlar.find(x => !(P[x.k] || '').trim()); acik = sira ? sira.k : null; } ciz(); };
+          const kapat = () => { kaydetP(); if (gir.value.trim().length > 1) { ses('dogru'); yeni = acik; const sira = a.unsurlar.find(x => !(P[x.k] || '').trim()); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
           gir.onkeydown = e => { if (e.key === 'Enter') kapat(); };
           g.querySelector('#plTamam').onclick = kapat;
           g.querySelectorAll('.pl-cip').forEach(c => c.onclick = () => { gir.value = c.dataset.o; konus(c.dataset.o); kapat(); });
