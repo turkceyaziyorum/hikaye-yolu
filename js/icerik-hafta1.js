@@ -321,10 +321,10 @@ window.HY_ICERIK = {
     // ───────────────────────── 4. AŞAMA ─────────────────────────
     {
       no: 4, ad: 'Hikâyeni Yaz', resmiAd: 'Bireysel yazma', renk: 'mercan', ikon: '✏️',
-      aciklama: 'Bir resim seç ve kendi hikâyeni yaz.',
+      aciklama: 'Kendi hikâyeni yaz.',
       etkinlikler: [
         {
-          id: '4.1', ad: 'Resmini Seç, Hikâyeni Yaz', ikon: '🖼️',
+          id: '4.1', ad: 'Hikâyeni Yaz', ikon: '✏️',
           ekranlar: [
             { tur: 'bireyselYazma', hedefCumle: 8,
               resimler: [

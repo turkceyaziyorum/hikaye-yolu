@@ -1283,17 +1283,15 @@ const RENDER = {
     const adimCiz = () => {
       window.scrollTo(0, 0);
       if (Y.adim >= ek.adimlar.length) return birlestirCiz();
-      const a = ek.adimlar[Y.adim], r = resim();
-      g.innerHTML = `${ust()}<div class="resim-kart" style="padding:8px;margin-bottom:12px"><div class="sahne" style="font-size:36px">${r.sahne}</div></div>
+      const a = ek.adimlar[Y.adim];
+      g.innerHTML = `${ust()}
         <div class="maskot-sira">${maskot('kalem')}<div class="balon"><ul class="soru-liste">${a.sorular.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-        <small style="color:var(--soluk)">Resimdeki sorular: ${r.sorular.map(esc).join(' ')}</small></div></div>
-        <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button><button class="ikon-btn" data-sv>🇸🇪 Sözcükler</button></div>
-        <div class="sv" data-svk>${r.sozcukler.map(s => `${esc(s[0])} = ${esc(s[1])}`).join(' · ')}</div>
+</div></div>
+        <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
         ${a.baslaticilar.length ? `<div class="cipler">${a.baslaticilar.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
-        <div class="cipler">${r.sozcukler.map(s => `<button class="cip" data-w="${esc(s[0])}" style="font-size:14px">${esc(s[0])}</button>`).join('')}</div>
         ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="Buraya yaz…">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>
-        ${Y.adim > 0 ? '<button class="ikon-btn" id="geri" style="margin-top:8px">⬅ Önceki adım</button>' : '<button class="ikon-btn" id="resimDegis" style="margin-top:8px">🖼️ Resmi değiştir</button>'}`;
+        ${Y.adim > 0 ? '<button class="ikon-btn" id="geri" style="margin-top:8px">⬅ Önceki adım</button>' : ''}`;
       yardimBagla(g, a.sorular.join(' '));
       const ta = g.querySelector('#ta');
       const guncel = () => {
@@ -1307,13 +1305,11 @@ const RENDER = {
       g.querySelectorAll('[data-w]').forEach(c => c.onclick = () => { ekle(c.dataset.w + ' '); konus(c.dataset.w); });
       ta.oninput = guncel;
       const gb = g.querySelector('#geri'); if (gb) gb.onclick = () => { Y.adim--; adimCiz(); };
-      const rd = g.querySelector('#resimDegis'); if (rd) rd.onclick = resimSec;
       guncel();
     };
     const birlestirCiz = () => {
-      const r = resim(); if (!Y.metin) Y.metin = birlestir();
+      if (!Y.metin) Y.metin = birlestir();
       g.innerHTML = `${ust()}<h3>📖 Hikâyem</h3><div class="maskot-sira">${maskot('mutlu', 'zipla')}<div class="balon">Bütün adımları birleştirdim! Hikâyeni oku. İstersen burada düzeltebilirsin. Hikâyen en az ${ek.hedefCumle} cümle olsun.</div></div>
-        <div class="resim-kart" style="padding:8px;margin-bottom:10px"><div class="sahne" style="font-size:36px">${r.sahne}</div></div>
         <input class="metin-gir" id="bas" value="${esc(Y.adimlar.baslik || '')}" style="text-align:center;font-weight:900;margin-bottom:10px">
         <textarea id="ta" style="min-height:260px">${esc(Y.metin)}</textarea><div class="sayac" id="sayac"></div>
         <div class="yardim-sira"><button class="ikon-btn" id="dinleH">🔊 Hikâyemi dinle</button><button class="ikon-btn" id="geri">⬅ Adımlara dön</button><button class="ikon-btn" id="yenile">🔄 Adımlardan yeniden birleştir</button></div>`;
@@ -1323,7 +1319,7 @@ const RENDER = {
         const n = cumleSay(ta.value); g.querySelector('#sayac').textContent = `${n} cümle ${n >= ek.hedefCumle ? '✅' : `(hedef: ${ek.hedefCumle})`}`;
         bar({ etiket: 'HİKÂYEM TAMAM', aktif: ta.value.trim().length > 20, tikla: () => {
           Y.dinlendi = Y.dinlendi || false; Y.bitti = new Date().toISOString(); yaziKaydet(4, true);
-          D.yanit[ek._i] = { resim: Y.resim, cumle: n }; ileri();
+          D.yanit[ek._i] = { cumle: n }; ileri();
         } });
       };
       ta.oninput = guncel; bas.oninput = guncel;
@@ -1332,7 +1328,7 @@ const RENDER = {
       $('#yenile').onclick = () => { if (confirm('Burada yaptığın düzeltmeler silinip adımlardaki yazıların yeniden birleştirilsin mi?')) { Y.metin = birlestir(); birlestirCiz(); } };
       guncel();
     };
-    if (!Y.resim) resimSec(); else adimCiz();
+    adimCiz();
   },
 
   // ── 4. aşama sonu: hikâyeden e-kitap ──
