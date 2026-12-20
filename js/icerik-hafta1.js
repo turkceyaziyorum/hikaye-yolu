@@ -342,9 +342,13 @@ window.HY_ICERIK = {
                   sozcukler: [['kızak', 'pulka'], ['tepe', 'backe'], ['kar', 'snö'], ['kırılmak', 'gå sönder'], ['kardeş', 'syskon'], ['tamir etmek', 'laga']] }
               ],
               adimlar: [
-                { ad: 'Plan yap', ikon: '📝', anahtar: 'plan',
-                  sorular: ['Kimin için ve neden yazıyorsun?', 'Hikâyen ne hakkında olacak?'],
-                  baslaticilar: ['Bu hikâye … hakkında.', 'Bu hikâyeyi … için yazıyorum.'] },
+                { ad: 'Plan yap', ikon: '📝', anahtar: 'plan', planOyun: true, sorular: [], baslaticilar: [],
+                  unsurlar: [
+                    { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
+                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', ornek: ['ormanda', 'okulda', 'parkta', 'denizin kenarında', 'evde', 'karlı bir dağda'] },
+                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'bir gece', 'doğum gününde', 'yağmurlu bir günde', 'bayramda'] },
+                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', ornek: ['kayboldu', 'bir hazine buldu', 'yeni bir arkadaş edindi', 'bir yarışmaya katıldı', 'bir sorunla karşılaştı', 'gizli bir kapı buldu'] }
+                  ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
                   sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'],
                   baslaticilar: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'] },

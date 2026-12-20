@@ -686,3 +686,26 @@ body.genis #app { max-width: 1240px; }
 .rt-cali { width: 100%; height: auto; display: block; }
 .rt-iz { stroke: #dcbf94; opacity: 1; stroke-width: 34; }
 .rt-robot { transition: none; bottom: 0; } .rt-robot.git-sol, .rt-robot.git-sag { left: auto; bottom: auto; }
+/* bireysel yazma: plan oyunu */
+.pl-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pl-yildiz span { font-size: 26px; filter: grayscale(1) opacity(.35); transition: .3s; display: inline-block; }
+.pl-yildiz span.dolu { filter: none; animation: plZipla .5s; }
+@keyframes plZipla { 50% { transform: scale(1.5) rotate(15deg); } }
+.pl-izgara { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+.pl-kart { position: relative; border: 0; border-radius: 22px; padding: 16px 12px; background: var(--r); color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 6px 0 rgba(0,0,0,.18); transition: transform .15s; min-height: 130px; justify-content: center; }
+.pl-kart:hover { transform: translateY(-3px) rotate(-1deg); }
+.pl-kart.acik { outline: 4px solid #1e3a34; transform: scale(1.03); }
+.pl-kart .pl-ikon { font-size: 40px; animation: plSalla 2.4s ease-in-out infinite; }
+.pl-kart b { font-size: 20px; font-weight: 900; }
+.pl-kart .pl-deger { background: rgba(255,255,255,.25); border-radius: 99px; padding: 3px 12px; font-weight: 800; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-kart.yeni { animation: plCevir .5s; }
+.pl-kart .pl-tik { position: absolute; top: 8px; right: 10px; background: #fff; color: var(--r); width: 28px; height: 28px; border-radius: 50%; font-weight: 900; line-height: 28px; }
+@keyframes plSalla { 50% { transform: rotate(-8deg) scale(1.08); } }
+@keyframes plCevir { from { transform: rotateY(90deg); } }
+.pl-panel { background: #fff; border: 4px solid var(--r); border-radius: 20px; padding: 14px; margin-bottom: 12px; animation: plAc .3s; }
+.pl-panel h4 { margin: 0 0 8px; font-size: 19px; }
+.pl-panel .pl-cip { border-color: var(--r); }
+.pl-panel .metin-gir { margin-top: 8px; }
+.pl-panel .pl-tamam { margin-top: 8px; background: var(--r); color: #fff; border: 0; }
+@keyframes plAc { from { opacity: 0; transform: translateY(-8px); } }
+.pl-ozet { background: #fff7e0; border: 3px dashed #e0b45a; border-radius: 16px; padding: 10px 14px; font-weight: 800; line-height: 1.5; }
