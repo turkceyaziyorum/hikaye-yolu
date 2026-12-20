@@ -1285,10 +1285,15 @@ const RENDER = {
       if (Y.adim >= ek.adimlar.length) return birlestirCiz();
       const a = ek.adimlar[Y.adim];
       if (a.planOyun) return planCiz(a);
-      g.innerHTML = `${ust()}
+      const PL = Y.plan || {}, PU = (ek.adimlar.find(x => x.planOyun) || {}).unsurlar || [];
+      const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc((PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
+      const betim = a.betimle && PU.length ? `<div class="bt-izgara">${['kahraman', 'yer', 'zaman'].map(k => { const u = PU.find(x => x.k === k), b = a.betimle[k], v = (PL[k] || '').trim(); return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${u.ad}</b></div>
+          ${v ? `<button class="bt-deger" data-w="${esc(v)}">${esc(v)} <small>➕</small></button>` : ''}<p>${esc(b.soru)}</p><div class="bt-sozler">${b.sozler.map(w => `<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`; }).join('')}</div>` : '';
+      g.innerHTML = `${ust()}${serit}
         <div class="maskot-sira">${maskot('kalem')}<div class="balon"><ul class="soru-liste">${a.sorular.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
 </div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
+        ${betim ? `<div class="bt-ust">🎨 Planındaki kahramanı, yeri ve zamanı anlat. Renkli kelimelere dokun, yazına eklensin. Sonra kendi cümlelerinle betimle!</div>${betim}` : ''}
         ${a.baslaticilar.length ? `<div class="cipler">${a.baslaticilar.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
         ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="Buraya yaz…">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>

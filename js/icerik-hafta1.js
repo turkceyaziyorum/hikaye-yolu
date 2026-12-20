@@ -351,7 +351,12 @@ window.HY_ICERIK = {
                   ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
                   sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'],
-                  baslaticilar: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'] },
+                  baslaticilar: ['Bir gün…', 'Bir zamanlar…'],
+                  betimle: {
+                    kahraman: { soru: 'Nasıl görünüyor? Nasıl biri?', sozler: ['uzun boylu', 'kısa boylu', 'kıvırcık saçlı', 'kocaman gözlü', 'gülümseyen', 'meraklı', 'cesur', 'neşeli', 'utangaç', 'yardımsever'] },
+                    yer: { soru: 'Orada neler var? Neler görülüyor, duyuluyor?', sozler: ['yemyeşil', 'karla kaplı', 'kocaman', 'sessiz', 'kalabalık', 'rengârenk', 'kuş sesleriyle dolu', 'uzak'] },
+                    zaman: { soru: 'Hava nasıldı? Ortalık nasıldı?', sozler: ['güneşli', 'soğuk', 'sıcak', 'karanlık', 'rüzgârlı', 'yağmurlu', 'sakin', 'aydınlık'] }
+                  } },
                 { ad: 'Gelişme', ikon: '🌋', anahtar: 'dugum',
                   sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'],
                   baslaticilar: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'] },

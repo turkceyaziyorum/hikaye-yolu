@@ -709,3 +709,19 @@ body.genis #app { max-width: 1240px; }
 .pl-panel .pl-tamam { margin-top: 8px; background: var(--r); color: #fff; border: 0; }
 @keyframes plAc { from { opacity: 0; transform: translateY(-8px); } }
 .pl-ozet { background: #fff7e0; border: 3px dashed #e0b45a; border-radius: 16px; padding: 10px 14px; font-weight: 800; line-height: 1.5; }
+/* bireysel yazma: sabit plan şeridi ve betimleme */
+.pl-serit { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 0; margin-bottom: 8px; background: var(--zemin); box-shadow: 0 6px 8px -8px rgba(0,0,0,.25); }
+.pl-serit span { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 2px solid var(--r); color: #1e3a34; border-radius: 99px; padding: 3px 11px 3px 4px; font-size: 13px; font-weight: 800; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-serit i { font-style: normal; background: var(--r); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
+.bt-ust { background: #eef6ff; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 15px; margin: 6px 0 10px; color: #24507a; }
+.bt-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 640px) { .bt-izgara { grid-template-columns: 1fr; } }
+.bt-kart { background: #fff; border-radius: 18px; border-top: 6px solid var(--r); box-shadow: 0 4px 0 #e6e1d5; padding: 10px 12px; }
+.bt-bas { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.bt-bas i { font-style: normal; font-size: 22px; } .bt-bas b { font-size: 16px; color: var(--r); font-weight: 900; }
+.bt-deger { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--r); color: #fff; font: inherit; font-weight: 900; font-size: 15px; padding: 7px 10px; cursor: pointer; text-align: left; margin-bottom: 6px; }
+.bt-deger small { float: right; opacity: .85; }
+.bt-kart p { margin: 2px 0 6px; font-size: 13px; font-weight: 700; color: #5d6f6a; }
+.bt-sozler { display: flex; flex-wrap: wrap; gap: 5px; }
+.bt-sozler button { border: 2px solid var(--r); background: #fff; color: #1e3a34; border-radius: 99px; padding: 3px 9px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.bt-sozler button:active, .bt-deger:active { transform: scale(.95); }
