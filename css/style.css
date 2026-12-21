@@ -711,8 +711,8 @@ body.genis #app { max-width: 1240px; }
 @keyframes plAc { from { opacity: 0; transform: translateY(-8px); } }
 .pl-ozet { background: #fff7e0; border: 3px dashed #e0b45a; border-radius: 16px; padding: 10px 14px; font-weight: 800; line-height: 1.5; }
 /* bireysel yazma: sabit plan şeridi ve betimleme */
-.pl-serit { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 0; margin-bottom: 8px; background: var(--zemin); box-shadow: 0 6px 8px -8px rgba(0,0,0,.25); }
-.pl-serit span { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 2px solid var(--r); color: #1e3a34; border-radius: 99px; padding: 3px 11px 3px 4px; font-size: 13px; font-weight: 800; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-serit { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 0; margin-bottom: 8px; background: var(--zemin); box-shadow: 0 6px 8px -8px rgba(0,0,0,.25); }
+.pl-serit span { display: flex; align-items: center; gap: 5px; background: #fff; border: 2px solid var(--r); color: #1e3a34; border-radius: 18px; padding: 3px 11px 3px 4px; font-size: 13px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 .pl-serit i { font-style: normal; background: var(--r); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
 .bt-ust { background: #eef6ff; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 15px; margin: 6px 0 10px; color: #24507a; }
 .bt-izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
