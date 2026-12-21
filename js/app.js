@@ -1245,7 +1245,7 @@ const RENDER = {
     const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return [P.kahraman && `Hikâyemizin kahramanı ${n(P.kahraman)}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(n).join(', ')} geçiyor.`, P.olay && `Olay: ${n(P.olay)}.`].filter(Boolean).join(' '); };
     // Plan: dört kart. Her kartta kahramana uygun üç öneri var; çocuk birini seçer ya da kendisi yazar.
     const planSec = () => {
-      const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartın hepsini doldur.', 'Nu planerar vi vår berättelse tillsammans! Fyll i alla fyra korten.'];
+      const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartı da dolduralım.', 'Nu planerar vi vår berättelse tillsammans! Vi fyller i alla fyra korten.'];
       const OK = ['Harika! Planımız hazır. Şimdi hikâyemizi yazmaya başlayalım.', 'Toppen! Vår plan är klar. Nu börjar vi skriva vår berättelse.'];
       const U = planAdim.unsurlar, P = R.plan, dolu = u => (P[u.k] || '').trim().length > 1; let acik = null, yeni = null;
       const KH = U.find(x => x.k === 'kahraman'), oneri = u => u.k === 'kahraman' ? ek.karakterler.map(k => KH.secenekler[k.id][0]) : u.secenekler[R.karakter] || u.secenekler.hepsi;
