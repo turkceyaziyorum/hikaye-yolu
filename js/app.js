@@ -1319,7 +1319,7 @@ const RENDER = {
       const BT = a.betimle && PU.length ? Y.betim : null;
       const deger = v => v ? `<div class="bt-deger">${esc(v)}</div>` : '';
       const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Buraya anlat…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
-      const betim = BT ? `<div class="bt-izgara">${['kahraman', 'yer', 'zaman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
+      const betim = BT ? `<div class="bt-izgara">${['zaman', 'yer', 'kahraman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
         return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${i + 1}. ${u.ad}</b></div><p class="bt-soru">${esc(q.soru)}</p>${yonergeHTML(q.soru, q.sv, true)}${k === 'kahraman'
           ? BT.karakterler.map((x, j) => `<div class="bt-kar"><div class="bt-ad">${deger(x.ad)}${BT.karakterler.length > 1 ? `<button class="bt-sil" data-sil="${j}" title="Bu karakteri çıkar" aria-label="${esc(x.ad)} karakterini çıkar">✕</button>` : ''}</div>${kutu('k' + j, x.metin, x.ad)}</div>`).join('') + '<div class="bt-ekle"><input id="btAd" placeholder="Başka karakter…" aria-label="Başka karakterin adı"><button data-ekle>➕ Ekle</button></div>'
           : deger((PL[k] || '').trim()) + kutu(k, BT[k], u.ad)}</div>`; }).join('')}</div>` : '';
