@@ -278,49 +278,34 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'rehberliYazma',
               karakterler: [
-                { id: 'kar', ad: 'Yolunu kaybeden kar tanesi', emoji: '❄️', resim: 'img/kahraman/kar.webp' },
-                { id: 'kus', ad: 'Uçmayı bilmeyen yavru kuş', emoji: '🐦', resim: 'img/kahraman/kus.webp' },
-                { id: 'sincap', ad: 'Ormandaki küçük sincap', emoji: '🐿️', resim: 'img/kahraman/sincap.webp' }
+                { id: 'korsan', ad: 'Neşeli korsan', resim: 'img/kahraman/korsan.webp' },
+                { id: 'kiz', ad: 'Neşeli kız', resim: 'img/kahraman/kiz.webp' },
+                { id: 'cocuk', ad: 'Yere düşen çocuk', resim: 'img/kahraman/cocuk.webp' }
               ],
+              // {yer} ve {Zaman}, plan kartında seçilen öneriyle doldurulur; olaya bağlı cümleler seçilen olaya göre gelir.
               adimlar: [
                 { ad: 'Plan yap', ikon: '📝', plan: true,
                   unsurlar: [
                     { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', sv: 'Vem är huvudpersonen i berättelsen?',
-                      secenekler: { kar: ['Pamuk adında küçük bir kar tanesi', 'meraklı bir kar tanesi'], kus: ['Cik adında küçük bir kuş', 'uçmayı bilmeyen yavru bir kuş'], sincap: ['Fındık adında küçük bir sincap', 'çalışmayı sevmeyen bir sincap'] } },
+                      secenekler: { korsan: ['Kaptan Kara Sakal adında neşeli bir korsan'], kiz: ['Ela adında neşeli bir kız'], cocuk: ['Can adında küçük bir çocuk'] } },
                     { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?',
-                      secenekler: { kar: ['karlı bir dağda', 'yüksek bir dağın tepesinde'], kus: ['yüksek bir ağaçta', 'ağaçtaki küçük bir yuvada'], sincap: ['büyük bir ormanda', 'ormandaki bir ağaçta'], hepsi: ['küçük bir köyde', 'büyük bir şehirde'] } },
+                      secenekler: { korsan: ['kayalık bir koyda', 'büyük bir gemide', 'karanlık bir mağarada'], kiz: ['hayvan barınağında', 'evlerinin bahçesinde', 'çocuk parkında'], cocuk: ['futbol sahasında', 'okul bahçesinde', 'mahallede'], hepsi: ['küçük bir köyde', 'büyük bir şehirde', 'bir ormanda'] } },
                     { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?',
-                      secenekler: { kar: ['uzun yıllar önce', 'soğuk bir kış günü'], kus: ['uzun yıllar önce', 'fırtınalı bir günde'], sincap: ['uzun yıllar önce', 'karlı bir kış günü'], hepsi: ['uzun yıllar önce', 'güzel bir yaz günü'] } },
+                      secenekler: { korsan: ['sabahın erken saatlerinde', 'güneş batarken', 'bir sonbahar gününde'], kiz: ['güneşli bir pazar gününde', 'bir kış gününde', 'doğum gününde'], cocuk: ['akşamüstü', 'bir cumartesi sabahı', 'öğle arasında'], hepsi: ['uzun yıllar önce', 'güzel bir yaz gününde', 'bir kış gününde'] } },
                     { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?',
-                      secenekler: { kar: ['Rüzgâr onu uzaklara savuracak.', 'Yolunu kaybedecek.'], kus: ['Büyük bir fırtına çıkacak.', 'Yuvası düşmek üzere olacak.'], sincap: ['Kar yağacak ve yiyecek bulamayacak.', 'Kışın aç kalacak.'], hepsi: ['Yolunu kaybedecek.', 'Yeni bir arkadaş bulacak.'] } }
+                      secenekler: { korsan: ['Bir hazine haritası bulacak.', 'Kayıp bir adayı arayacak.', 'Büyük bir fırtınaya yakalanacak.'], kiz: ['Bir köpek sahiplenecek.', 'Hayalindeki bisikleti alacak.', 'Babaannesi ziyarete gelecek.'], cocuk: ['Ayağı kayıp düşecek.', 'Arkadaşı onu itecek.', 'Bir çukura düşecek.'], hepsi: ['Yolunu kaybedecek.', 'Yeni bir arkadaş bulacak.', 'Bir sürprizle karşılaşacak.'] } }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
                   baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
-                  secenekler: {
-                    kar: ['Bir zamanlar, karlı bir dağda Pamuk adında küçük bir kar tanesi yaşarmış.', 'Pamuk çok meraklıymış ve dağın aşağısını görmek istermiş.'],
-                    kus: ['Bir zamanlar, yüksek bir ağaçta Cik adında küçük bir kuş yaşarmış.', 'Bütün kardeşleri uçabiliyormuş ama Cik bir türlü uçamıyormuş.'],
-                    sincap: ['Bir zamanlar, büyük bir ormanda Fındık adında küçük bir sincap yaşarmış.', 'Fındık kış için yiyecek toplamayı hiç sevmezmiş.']
-                  } },
+                  secenekler: { korsan: ['Bir zamanlar {yer} Kaptan Kara Sakal adında neşeli bir korsan yaşarmış.', '{Zaman} Kaptan dürbünüyle denizi seyredermiş.', 'Kocaman bir sakalı ve tek gözünde siyah bir bandı varmış.'], kiz: ['Bir zamanlar Ela adında neşeli bir kız varmış.', '{Zaman} Ela {yer} oyun oynuyormuş.', 'Ela’nın örgülü saçları ve sarı bir elbisesi varmış.'], cocuk: ['Bir zamanlar Can adında küçük bir çocuk varmış.', '{Zaman} Can {yer} futbol oynuyormuş.', 'Can’ın en sevdiği oyuncak, siyah beyaz topuymuş.'] } },
                 { ad: 'Gelişme', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.',
                   baslatici: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'],
-                  secenekler: {
-                    kar: ['Ama bir gün güçlü bir rüzgâr esmiş ve Pamuk’u uzaklara savurmuş.', 'Pamuk bir şehrin ortasına düşmüş. Yolunu kaybetmiş ve çok korkmuş.'],
-                    kus: ['Ama bir gün annesi yiyecek aramaya gitmiş ve büyük bir fırtına çıkmış.', 'Dal sallanmaya başlamış. Cik çok korkmuş, çünkü yuvası düşmek üzereymiş.'],
-                    sincap: ['Ama bir gün kar yağmaya başlamış ve her yer bembeyaz olmuş.', 'Fındık’ın hiç yiyeceği yokmuş. Karnı çok acıkmış.']
-                  } },
+                  secenekler: { korsan: { olay: [['Ama bir gün eski bir sandığın içinde bir hazine haritası bulmuş.', 'Haritada kırmızı bir çarpı işareti varmış. Kaptan hemen yola çıkmış.'], ['Ama bir gün yaşlı bir denizci ona kayıp bir adadan söz etmiş.', 'Kaptan adayı bulmak için günlerce yol almış ama ada hiç görünmemiş.'], ['Ama bir gün gökyüzü kararmış ve büyük bir fırtına çıkmış.', 'Dalgalar gemiyi sallamış. Kaptan çok korkmuş.']] }, kiz: { olay: [['Ama bir gün barınakta yalnız ve üzgün bir köpek görmüş.', 'Ela köpeği sahiplenmek istemiş ama annesi önce iyice düşünmeleri gerektiğini söylemiş.'], ['Ela’nın hayali kırmızı bir bisikletmiş.', 'Ama bisiklet çok pahalıymış. Ela çok üzülmüş.'], ['Ama bir gün kapı çalmış. Gelen, uzak bir şehirde yaşayan babaannesiymiş.', 'Ela babaannesini çok özlemiş ama ona nasıl bir sürpriz yapacağını bilememiş.']] }, cocuk: { olay: [['Ama bir gün top peşinde koşarken ayağı kaymış ve yere düşmüş.', 'Dizi kanamış ve Can’ın canı çok yanmış.'], ['Ama bir gün top için yarışırken arkadaşı Mert onu itmiş.', 'Can yere düşmüş ve arkadaşına çok kızmış.'], ['Ama bir gün topun peşinden koşarken bir çukuru görmemiş ve içine düşmüş.', 'Can çukurdan tek başına çıkamamış ve çok korkmuş.']] } } },
                 { ad: 'Sonuç', ikon: '🌈', soru: 'Sorun nasıl çözüldü? Kahramanımız ne öğrendi?',
                   baslatici: ['Sonunda…', 'O günden sonra…', 'Artık…'],
-                  secenekler: {
-                    kar: ['Sonunda küçük bir kız Pamuk’u avucuna almış ve onu bir kardan adamın burnuna koymuş.', 'Pamuk artık yalnız değilmiş. Yeni yerinde çok mutluymuş.'],
-                    kus: ['Sonunda Cik kanatlarını açmış ve ilk kez uçmuş!', 'O günden sonra Cik korkularıyla cesurca yüzleşmiş.'],
-                    sincap: ['Sonunda arkadaşları Fındık ile yiyeceklerini paylaşmışlar.', 'O günden sonra Fındık her sonbahar çalışkan bir sincap olmuş.']
-                  } },
+                  secenekler: { korsan: { olay: [['Sonunda çarpı işaretinin olduğu yeri kazmış ve hazineyi bulmuş.', 'Hazineyi tayfalarıyla paylaşmış ve hepsi çok mutlu olmuş.'], ['Sonunda bir martıyı izlemiş ve kayıp adaya ulaşmış.', 'O günden sonra Kaptan Kara Sakal hiç pes etmemeyi öğrenmiş.'], ['Sonunda tayfalarıyla birlikte yelkenleri toplamış ve gemiyi kurtarmış.', 'O günden sonra birlikte çalışmanın gücünü anlamış.']] }, kiz: { olay: [['Sonunda Ela köpeğe nasıl bakacağını öğrenmiş ve ailesi ona izin vermiş.', 'O günden sonra Ela ile köpeği en iyi arkadaş olmuşlar.'], ['Sonunda Ela harçlıklarını biriktirmiş ve hayalindeki bisikleti almış.', 'O günden sonra sabırlı olmanın önemini anlamış.'], ['Sonunda Ela babaannesi için güzel bir resim çizmiş.', 'Babaannesi resme bakıp gülümsemiş ve Ela’ya sımsıkı sarılmış.']] }, cocuk: { olay: [['Sonunda arkadaşları ona yardım etmiş ve dizini temizlemişler.', 'O günden sonra Can oyun oynarken daha dikkatli olmuş.'], ['Sonunda Mert yanına gelmiş ve ondan özür dilemiş.', 'Can onu affetmiş ve ikisi yeniden birlikte oynamışlar.'], ['Sonunda arkadaşları ona el uzatmış ve onu çukurdan çıkarmışlar.', 'O günden sonra Can arkadaşlarının değerini daha iyi anlamış.']] } } },
                 { ad: 'Başlık', ikon: '🏷️', soru: 'Hikâyemize bir başlık seçelim.',
-                  secenekler: {
-                    kar: ['Pamuk’un Büyük Yolculuğu', 'Yolunu Kaybeden Kar Tanesi'],
-                    kus: ['Cik Uçmayı Öğreniyor', 'Fırtınadaki Küçük Kuş'],
-                    sincap: ['Fındık ve Kış', 'Paylaşan Arkadaşlar']
-                  }, baslik: true },
+                  secenekler: { korsan: { olay: [['Kaptan Kara Sakal’ın Hazinesi', 'Gizemli Harita'], ['Kayıp Ada', 'Martının Gösterdiği Yol'], ['Büyük Fırtına', 'Kaptan ve Tayfaları']] }, kiz: { olay: [['Ela’nın Yeni Arkadaşı', 'Barınaktaki Köpek'], ['Hayalimdeki Bisiklet', 'Ela’nın Kumbarası'], ['Babaannem Geldi', 'Ela’nın Sürprizi']] }, cocuk: { olay: [['Can’ın Dizi', 'Kayan Ayak'], ['Özür Dileyen Arkadaş', 'Barışan Dostlar'], ['Çukurdaki Can', 'Yardımsever Arkadaşlar']] } }, baslik: true },
                 { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true,
                   sorular: ['Giriş bölümünde kahraman, yer ve zaman hakkında bilgi verildi mi?', 'Gelişme bölümünde bir sorun ortaya çıktı mı?', 'Sonuç bölümünde sorun çözüldü mü?', 'Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
               ] }

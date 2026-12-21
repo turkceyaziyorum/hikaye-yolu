@@ -7,7 +7,7 @@
   <script>
     // Kendiliğinden güncelleme: sunucudaki sürüm bu sayfadakinden yeniyse sayfayı taze hâliyle yeniden açar.
     (function () {
-      var bu = 'v=113'.slice(2);
+      var bu = 'v=114'.slice(2);
       fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
         var m = t.match(/app\.js\?v=(\d+)/); if (!m || m[1] === bu) return;
         if (sessionStorage.getItem('hy_guncelleme') === m[1]) return; // döngüye girmesin
@@ -19,18 +19,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=113">
-  <link rel="stylesheet" href="css/kitap.css?v=113">
+  <link rel="stylesheet" href="css/style.css?v=114">
+  <link rel="stylesheet" href="css/kitap.css?v=114">
 </head>
 <body>
   <div id="app"></div>
   <canvas id="konfeti"></canvas>
-  <script src="js/config.js?v=113"></script>
-  <script src="js/icerik-hafta1.js?v=113"></script>
-  <script src="js/karakter.js?v=113"></script>
-  <script src="js/sahne.js?v=113"></script>
-  <script src="js/kitap.js?v=113"></script>
-  <script src="js/karakter-bul.js?v=113"></script>
-  <script src="js/app.js?v=113"></script>
+  <script src="js/config.js?v=114"></script>
+  <script src="js/icerik-hafta1.js?v=114"></script>
+  <script src="js/karakter.js?v=114"></script>
+  <script src="js/sahne.js?v=114"></script>
+  <script src="js/kitap.js?v=114"></script>
+  <script src="js/karakter-bul.js?v=114"></script>
+  <script src="js/app.js?v=114"></script>
 </body>
 </html>

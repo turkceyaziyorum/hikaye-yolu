@@ -1232,8 +1232,18 @@ const RENDER = {
     // Dolan plan kartları sonraki adımlarda da üstte görünür (bireysel yazmadaki gibi).
     const serit = () => planAdim ? `<div class="pl-serit">${planAdim.unsurlar.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc((R.plan[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
     const onizleme = () => { const m = metinAl(); return m.govde || m.baslik ? `<div class="hikaye-onizleme">${m.baslik ? `<h4>${esc(m.baslik)}</h4>` : ''}${esc(m.govde)}</div>` : ''; };
+    // Hazır cümleler plana göre: {yer}/{Zaman} kartta seçilen öneriyle dolar (öğrenci kendisi yazdıysa o cümle gösterilmez),
+    // olaya bağlı cümleler seçilen olaya göre gelir. Kendi kahramanını yazan öğrenci cümlelerini kendisi yazar.
+    const hazir = a => {
+      const v = a.secenekler[R.karakter]; if (!v) return [];
+      const U = planAdim ? planAdim.unsurlar : [], liste = k => (U.find(u => u.k === k) || { secenekler: {} }).secenekler[R.karakter] || [];
+      if (v.olay) { const i = liste('olay').indexOf(R.plan.olay); return i < 0 ? [] : v.olay[i]; }
+      const yer = liste('yer').includes(R.plan.yer) ? R.plan.yer : null, zm = liste('zaman').includes(R.plan.zaman) ? R.plan.zaman : null;
+      return v.filter(x => (!x.includes('{yer}') || yer) && (!x.includes('{Zaman}') || zm))
+        .map(x => x.replace('{yer}', yer).replace('{Zaman}', zm && zm.charAt(0).toLocaleUpperCase('tr') + zm.slice(1)));
+    };
     const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return [P.kahraman && `Hikâyemizin kahramanı ${n(P.kahraman)}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(n).join(', ')} geçiyor.`, P.olay && `Olay: ${n(P.olay)}.`].filter(Boolean).join(' '); };
-    // Plan: dört kart. Her kartta kahramana uygun iki öneri var; çocuk birini seçer ya da kendisi yazar.
+    // Plan: dört kart. Her kartta kahramana uygun üç öneri var; çocuk birini seçer ya da kendisi yazar.
     const planSec = () => {
       const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartın hepsini doldur.', 'Nu planerar vi vår berättelse tillsammans! Fyll i alla fyra korten.'];
       const OK = ['Harika! Planımız hazır. Şimdi hikâyemizi yazmaya başlayalım.', 'Toppen! Vår plan är klar. Nu börjar vi skriva vår berättelse.'];
@@ -1273,7 +1283,7 @@ const RENDER = {
       const a = ek.adimlar[R.adim];
       if (a.gozdenGecir) return gozdenGecir();
       if (a.plan) return planSec();
-      const sec = a.secenekler[R.karakter] || a.secenekler.hepsi || []; const tek = a.baslik;
+      const sec = hazir(a); const tek = a.baslik;
       R.secim[R.adim] = R.secim[R.adim] || [];
       g.innerHTML = `${ust()}${serit()}<div class="maskot-sira">${maskot('kalem')}<div class="balon">${esc(a.soru)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
