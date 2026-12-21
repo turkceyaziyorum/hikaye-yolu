@@ -350,8 +350,8 @@ window.HY_ICERIK = {
                     { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?', ornek: [] }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
-                  sorular: ['Karakterlerini, yeri ve zamanı anlat!', 'Her kutuya kendi cümlelerini yaz.', 'Ben yazdıklarını aşağıda birleştirip girişini hazırlarım.'],
-                  sv: 'Berätta om dina karaktärer, platsen och tiden! Skriv egna meningar i varje ruta. Jag sätter ihop dem här nedanför till din inledning.',
+                  sorular: ['Karakterlerini, yeri ve zamanı anlat!', 'Her kutuya kendi cümlelerini yaz.'],
+                  sv: 'Berätta om dina karaktärer, platsen och tiden! Skriv egna meningar i varje ruta.',
                   baslaticilar: ['Bir gün…', 'Bir zamanlar…'],
                   betimle: {
                     kahraman: { soru: 'Karakteri ya da karakterleri tarif et. Ne tür özellikleri var?', sv: 'Beskriv karaktären eller karaktärerna. Vilka egenskaper har de?' },

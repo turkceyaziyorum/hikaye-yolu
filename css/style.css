@@ -705,7 +705,7 @@ body.genis #app { max-width: 1240px; }
 @keyframes plCevir { from { transform: rotateY(90deg); } }
 .pl-panel { background: #fff; border: 4px solid var(--r); border-radius: 20px; padding: 14px; margin-bottom: 12px; animation: plAc .3s; }
 .pl-panel h4 { margin: 0 0 8px; font-size: 19px; }
-.pl-ipucu { background: #fff7e0; border-radius: 14px; padding: 9px 12px; font-size: 15px; line-height: 1.6; color: #6b5a34; user-select: none; -webkit-user-select: none; } .pl-ipucu b { margin-right: 8px; } .pl-ipucu span + span::before { content: '•'; margin: 0 8px; color: #e0b45a; }
+.pl-ipucu { background: #fff7e0; border-radius: 14px; padding: 9px 12px; font-size: 15px; line-height: 1.6; color: #6b5a34; user-select: none; -webkit-user-select: none; } .pl-ipucu b { margin-right: 8px; } .pl-ipucu + textarea { margin-top: 10px; } .pl-ipucu span + span::before { content: '•'; margin: 0 8px; color: #e0b45a; }
 .pl-panel .metin-gir { margin-top: 8px; }
 .pl-panel .pl-tamam { margin-top: 8px; background: var(--r); color: #fff; border: 0; }
 @keyframes plAc { from { opacity: 0; transform: translateY(-8px); } }
@@ -715,22 +715,19 @@ body.genis #app { max-width: 1240px; }
 .pl-serit span { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 2px solid var(--r); color: #1e3a34; border-radius: 99px; padding: 3px 11px 3px 4px; font-size: 13px; font-weight: 800; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-serit i { font-style: normal; background: var(--r); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
 .bt-ust { background: #eef6ff; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 15px; margin: 6px 0 10px; color: #24507a; }
-.bt-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
-@media (max-width: 640px) { .bt-izgara { grid-template-columns: 1fr; } }
+.bt-izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
 .bt-kart { background: #fff; border-radius: 18px; border-top: 6px solid var(--r); box-shadow: 0 4px 0 #e6e1d5; padding: 10px 12px; }
 .bt-bas { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-.bt-bas i { font-style: normal; font-size: 22px; } .bt-bas b { font-size: 16px; color: var(--r); font-weight: 900; }
-.bt-deger { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--r); color: #fff; font: inherit; font-weight: 900; font-size: 15px; padding: 7px 10px; cursor: pointer; text-align: left; margin-bottom: 6px; }
-.bt-deger small { float: right; opacity: .85; }
+.bt-bas i { font-style: normal; font-size: 22px; } .bt-bas b { font-size: 20px; color: var(--r); font-weight: 900; }
+.bt-deger { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--r); color: #fff; font: inherit; font-weight: 900; font-size: 15px; padding: 7px 12px; text-align: left; margin-bottom: 6px; }
 .bt-kart p { margin: 2px 0 6px; font-size: 13px; font-weight: 700; color: #5d6f6a; }
-.bt-deger:active { transform: scale(.97); }
-.bt-kart textarea.bt-yaz { min-height: 92px; padding: 9px 11px; font-size: 16px; border-radius: 12px; border-color: color-mix(in srgb, var(--r) 45%, #fff); resize: none; overflow: hidden; }
+.bt-kart textarea.bt-yaz { min-height: 150px; padding: 12px 15px; font-size: 18px; border-radius: 12px; border-color: color-mix(in srgb, var(--r) 45%, #fff); resize: none; overflow: hidden; }
 .bt-kart textarea.bt-yaz:focus { border-color: var(--r); }
 .bt-kar + .bt-kar { margin-top: 10px; padding-top: 10px; border-top: 2px dashed #e6e1d5; }
 .bt-ad { display: flex; gap: 6px; } .bt-sil { flex: none; width: 36px; border: 2px solid #e6e1d5; border-radius: 12px; background: #fff; color: #8a7f6d; font: inherit; font-weight: 900; cursor: pointer; margin-bottom: 6px; }
 .bt-ekle { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .bt-ekle input { flex: 1 1 140px; min-width: 0; border: 2px dashed #d8d0bf; border-radius: 12px; padding: 7px 10px; font: inherit; font-size: 15px; font-weight: 700; background: #fff; color: inherit; } .bt-ekle button { border: 0; border-radius: 12px; background: var(--r); color: #fff; font: inherit; font-size: 14px; font-weight: 900; padding: 7px 10px; cursor: pointer; }
 .bt-birlik { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; font-size: 18px; }
-@media (max-width: 820px) { .bt-izgara { grid-template-columns: 1fr; } }
+.bt-kart .bt-soru { margin: 4px 0 10px; padding: 12px 15px; border-left: 7px solid var(--r); border-radius: 12px; background: color-mix(in srgb, var(--r) 14%, #fff); color: #1e3a34; font-size: 21px; font-weight: 900; line-height: 1.35; }
 
 /* 4. aşama yönergelerinin küçük ses / İsveççe düğmeleri */
 .yn-k { margin: 4px 0 6px; gap: 6px; } .yn-k .ikon-btn { padding: 4px 10px; min-height: 0; font-size: 15px; }

@@ -1317,18 +1317,18 @@ const RENDER = {
       const PL = Y.plan || {}, PU = (ek.adimlar.find(x => x.planOyun) || {}).unsurlar || [];
       const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc(u.k === 'kahraman' ? (karakterler().map(x => x.ad).join(', ') || '…') : (PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
       const BT = a.betimle && PU.length ? Y.betim : null;
-      const deger = (v, h) => v ? `<button class="bt-deger" data-w="${esc(v)}" data-h="${h}">${esc(v)} <small>➕</small></button>` : '';
+      const deger = v => v ? `<div class="bt-deger">${esc(v)}</div>` : '';
       const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Buraya anlat…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
       const betim = BT ? `<div class="bt-izgara">${['kahraman', 'yer', 'zaman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
-        return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${i + 1}. ${u.ad}</b></div><p>${esc(q.soru)}</p>${yonergeHTML(q.soru, q.sv, true)}${k === 'kahraman'
-          ? BT.karakterler.map((x, j) => `<div class="bt-kar"><div class="bt-ad">${deger(x.ad, 'k' + j)}${BT.karakterler.length > 1 ? `<button class="bt-sil" data-sil="${j}" title="Bu karakteri çıkar" aria-label="${esc(x.ad)} karakterini çıkar">✕</button>` : ''}</div>${kutu('k' + j, x.metin, x.ad)}</div>`).join('') + '<div class="bt-ekle"><input id="btAd" placeholder="Başka karakter…" aria-label="Başka karakterin adı"><button data-ekle>➕ Ekle</button></div>'
-          : deger((PL[k] || '').trim(), k) + kutu(k, BT[k], u.ad)}</div>`; }).join('')}</div>` : '';
+        return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${i + 1}. ${u.ad}</b></div><p class="bt-soru">${esc(q.soru)}</p>${yonergeHTML(q.soru, q.sv, true)}${k === 'kahraman'
+          ? BT.karakterler.map((x, j) => `<div class="bt-kar"><div class="bt-ad">${deger(x.ad)}${BT.karakterler.length > 1 ? `<button class="bt-sil" data-sil="${j}" title="Bu karakteri çıkar" aria-label="${esc(x.ad)} karakterini çıkar">✕</button>` : ''}</div>${kutu('k' + j, x.metin, x.ad)}</div>`).join('') + '<div class="bt-ekle"><input id="btAd" placeholder="Başka karakter…" aria-label="Başka karakterin adı"><button data-ekle>➕ Ekle</button></div>'
+          : deger((PL[k] || '').trim()) + kutu(k, BT[k], u.ad)}</div>`; }).join('')}</div>` : '';
       g.innerHTML = `${ust()}${serit}
         <div class="maskot-sira">${maskot('kalem')}<div class="balon"><ul class="soru-liste">${a.sorular.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
 </div></div>
         ${yonergeHTML(a.sorular.join(' '), a.sv)}
         ${betim}
-        ${a.baslaticilar.length ? `<div class="cipler">${a.baslaticilar.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
+        ${a.baslaticilar.length ? `<div class="pl-ipucu"><b>💡 İpucu</b>${a.baslaticilar.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
         ${betim ? '<div class="bt-birlik"><b>🏠 Hikâyemin girişi</b><button class="ikon-btn" id="btBirles">🧩 Kutulardan yeniden birleştir</button></div>' : ''}
         ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="${betim ? 'Kutulara yazdıkların burada birleşecek…' : 'Buraya yaz…'}">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>
@@ -1341,8 +1341,6 @@ const RENDER = {
         const yeter = ta.value.trim().length >= (a.tekSatir ? 2 : 8);
         bar({ etiket: Y.adim === ek.adimlar.length - 1 ? 'HİKÂYEMİ BİRLEŞTİR' : 'SONRAKİ ADIM', aktif: yeter, tikla: () => { ses('dogru'); Y.adim++; yaziKaydet(4); adimCiz(); } });
       };
-      const ekle = s => { const p = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, p) + s + ta.value.slice(p); ta.focus(); guncel(); };
-      if (!BT) g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => ekle((ta.value && !/\s$/.test(ta.value) ? ' ' : '') + c.dataset.b.replace(/…$/, ' ').replace(' … ', ' ')));
       ta.oninput = guncel;
       if (BT) {
         // Kutular → giriş: önce zaman, sonra yer, sonra karakterler. Öğrencinin yazdığı hiç değiştirilmez, yalnızca yan yana konur.
@@ -1351,12 +1349,8 @@ const RENDER = {
         const dugme = () => { g.querySelector('#btBirles').style.display = topla() && kendi() ? '' : 'none'; };
         const birles = () => { ta.value = BT.oto = topla(); guncel(); dugme(); };
         const yazildi = t => { const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; if (kendi()) { yaziKaydet(4); dugme(); } else birles(); };
-        const boy = t => { t.style.height = 'auto'; t.style.height = Math.max(92, t.scrollHeight + 4) + 'px'; };
-        let son = g.querySelector('[data-bt=zaman]');
-        const kutuyaEkle = (t, m) => { const p = t.selectionStart ?? t.value.length, on = t.value.slice(0, p), x = (on && !/\s$/.test(on) ? ' ' : '') + m; t.value = on + x + t.value.slice(p); t.focus(); t.setSelectionRange(p + x.length, p + x.length); boy(t); yazildi(t); };
-        g.querySelectorAll('[data-bt]').forEach(t => { boy(t); t.onfocus = () => { son = t; }; t.oninput = () => { boy(t); yazildi(t); }; });
-        g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => kutuyaEkle(son, c.dataset.b.replace(/…$/, ' ')));
-        g.querySelectorAll('[data-w]').forEach(c => c.onclick = () => { kutuyaEkle(g.querySelector(`[data-bt="${c.dataset.h}"]`), c.dataset.w + ' '); konus(c.dataset.w); });
+        const boy = t => { t.style.height = 'auto'; t.style.height = Math.max(150, t.scrollHeight + 4) + 'px'; };
+        g.querySelectorAll('[data-bt]').forEach(t => { boy(t); t.oninput = () => { boy(t); yazildi(t); }; });
         g.querySelectorAll('[data-sil]').forEach(c => c.onclick = () => { const x = BT.karakterler[+c.dataset.sil]; if ((x.metin || '').trim() && !confirm(`${x.ad} için yazdıkların kutudan silinsin mi?`)) return;
           const elle = kendi(); BT.karakterler.splice(+c.dataset.sil, 1); BT.silinen.push(x.ad); if (!elle) birles(); yaziKaydet(4); adimCiz(true); });
         const adG = g.querySelector('#btAd'), ekleK = () => { const ad = adG.value.trim(); if (!ad) return adG.focus(); BT.karakterler.push({ ad, metin: '', elle: true }); BT.silinen = BT.silinen.filter(x => x !== ad); yaziKaydet(4); adimCiz(true); g.querySelector(`[data-bt=k${BT.karakterler.length - 1}]`).focus(); };
