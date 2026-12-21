@@ -1238,49 +1238,48 @@ const RENDER = {
       const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartın hepsini doldur.', 'Nu planerar vi vår berättelse tillsammans! Fyll i alla fyra korten.'];
       const OK = ['Harika! Planımız hazır. Şimdi hikâyemizi yazmaya başlayalım.', 'Toppen! Vår plan är klar. Nu börjar vi skriva vår berättelse.'];
       const U = planAdim.unsurlar, P = R.plan, dolu = u => (P[u.k] || '').trim().length > 1; let acik = null, yeni = null;
+      const KH = U.find(x => x.k === 'kahraman'), oneri = u => u.k === 'kahraman' ? ek.karakterler.map(k => KH.secenekler[k.id][0]) : u.secenekler[R.karakter] || u.secenekler.hepsi;
       const ciz = () => {
-        const n = U.filter(dolu).length, hepsi = n === U.length, u = U.find(x => x.k === acik), sec = u && u.secenekler[R.karakter];
+        const n = U.filter(dolu).length, hepsi = n === U.length, u = U.find(x => x.k === acik), sec = u && oneri(u);
         g.innerHTML = `${ust()}<div class="pl-ust"><div class="maskot-sira">${maskot(hepsi ? 'mutlu' : 'kalem', hepsi ? 'zipla' : '')}<div class="balon">${hepsi ? '🎉 ' + OK[0] : BAS[0]}</div></div>${yonergeHTML(...(hepsi ? OK : BAS))}
           <div class="pl-yildiz">${U.map((x, i) => `<span class="${i < n ? 'dolu' : ''}">⭐</span>`).join('')}</div></div>
           <div class="pl-izgara">${U.map(x => `<button class="pl-kart ${dolu(x) ? 'bitti' : ''} ${yeni === x.k ? 'yeni' : ''} ${acik === x.k ? 'acik' : ''}" data-k="${x.k}" style="--r:${x.renk}"><span class="pl-ikon">${x.ikon}</span><b>${x.ad}</b><span class="pl-deger">${dolu(x) ? esc(P[x.k].trim()) : 'Dokun ve seç'}</span>${dolu(x) ? '<span class="pl-tik">✓</span>' : ''}</button>`).join('')}</div>
           ${u ? `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML([u.soru, ...sec.map(x => x.replace(/\.$/, '') + '.')].join(' '), u.sv, true)}
-            <div class="secenekler">${sec.map((x, i) => `<button class="secenek ${P[u.k] === x ? 'secili' : ''}" data-i="${i}">${esc(x)}</button>`).join('')}</div>
+            ${u.k === 'kahraman' ? `<div class="kh-sec">${ek.karakterler.map((k, i) => `<button class="secenek ${R.karakter === k.id ? 'secili' : ''}" data-i="${i}"><img src="${k.resim}" alt=""><span>${esc(sec[i])}</span></button>`).join('')}</div>`
+              : `<div class="secenekler">${sec.map((x, i) => `<button class="secenek ${P[u.k] === x ? 'secili' : ''}" data-i="${i}">${esc(x)}</button>`).join('')}</div>`}
             <input class="metin-gir" id="plGir" placeholder="İstersen kendin yaz…" value="${esc(sec.includes(P[u.k]) ? '' : P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>` : ''}
           ${n ? `<div class="pl-ozet">📝 ${esc(planOzet())}</div>` : ''}`;
         yonergeBagla(g);
         g.querySelectorAll('.pl-kart').forEach(b => b.onclick = () => { yeni = null; acik = acik === b.dataset.k ? null : b.dataset.k; ses('tik'); sustur(); ciz(); if (acik) { konus(U.find(x => x.k === acik).soru); g.querySelector('.pl-panel').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
         if (u) {
           const gir = g.querySelector('#plGir');
-          const kapat = v => { if (v.trim().length > 1) { P[u.k] = v; ses('dogru'); yeni = u.k; const sira = U.find(x => !dolu(x)); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-          g.querySelectorAll('.secenek').forEach(b => b.onclick = () => kapat(sec[+b.dataset.i]));
-          gir.oninput = () => { P[u.k] = gir.value; };
-          gir.onkeydown = e => { if (e.key === 'Enter') kapat(gir.value); };
-          g.querySelector('#plTamam').onclick = () => kapat(gir.value.trim() ? gir.value : P[u.k] || '');
+          const kapat = (v, kim) => { if (v.trim().length > 1) {
+            if (u.k === 'kahraman') {
+              // Kahraman değişince önceki kahramana ait hazır öneriler kartlardan silinir.
+              const yeniK = kim === undefined ? null : kim;
+              if (yeniK !== R.karakter) { U.forEach(x => { if (x !== KH && Object.values(x.secenekler).some(l => l.includes(P[x.k]))) delete P[x.k]; }); R.secim = {}; R.kendi = {}; }
+              R.karakter = yeniK;
+            }
+            P[u.k] = v; ses('dogru'); yeni = u.k; const sira = U.find(x => !dolu(x)); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+          g.querySelectorAll('.pl-panel .secenek').forEach(b => b.onclick = () => kapat(sec[+b.dataset.i], u.k === 'kahraman' ? ek.karakterler[+b.dataset.i].id : undefined));
+                    gir.onkeydown = e => { if (e.key === 'Enter' && gir.value.trim()) kapat(gir.value); };
+          g.querySelector('#plTamam').onclick = () => gir.value.trim() ? kapat(gir.value) : kapat(P[u.k] || '', u.k === 'kahraman' ? R.karakter : undefined);
         }
         bar({ etiket: hepsi ? 'YAZMAYA BAŞLA ✏️' : `${n} / ${U.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); sustur(); R.adim++; adimCiz(); window.scrollTo(0, 0); } });
       };
       ciz(); if (!U.every(dolu)) konus(BAS[0]);
     };
-    const karakterSec = () => {
-      g.innerHTML = `<h3>Birlikte yazalım!</h3><div class="maskot-sira">${maskot('kalem', 'zipla')}<div class="balon">Merhaba yazar arkadaşım! Bugün birlikte bir hikâye yazacağız. Önce kahramanımızı seç.</div></div>
-        <div class="secenekler">${ek.karakterler.map(k => `<button class="resim-kart" data-k="${k.id}"><div class="sahne">${k.emoji}</div><h4>${esc(k.ad)}</h4></button>`).join('')}</div>`;
-      bar({ etiket: 'BAŞLA', aktif: false });
-      g.querySelectorAll('.resim-kart').forEach(b => b.onclick = () => {
-        g.querySelectorAll('.resim-kart').forEach(x => x.classList.remove('secili')); b.classList.add('secili'); R.karakter = b.dataset.k; ses('tik');
-        bar({ etiket: 'BAŞLA', tikla: adimCiz });
-      });
-    };
     const adimCiz = () => {
       const a = ek.adimlar[R.adim];
       if (a.gozdenGecir) return gozdenGecir();
       if (a.plan) return planSec();
-      const sec = a.secenekler[R.karakter] || a.secenekler.hepsi; const tek = a.baslik;
+      const sec = a.secenekler[R.karakter] || a.secenekler.hepsi || []; const tek = a.baslik;
       R.secim[R.adim] = R.secim[R.adim] || [];
       g.innerHTML = `${ust()}${serit()}<div class="maskot-sira">${maskot('kalem')}<div class="balon">${esc(a.soru)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
-        <p class="yonerge">${tek ? 'Birini seç.' : 'Beğendiğin cümlelere dokun. İstersen kendi cümleni de ekle.'}</p>
+        <p class="yonerge">${!sec.length ? 'Cümleni kendin yaz.' : tek ? 'Birini seç.' : 'Beğendiğin cümlelere dokun. İstersen kendi cümleni de ekle.'}</p>
         <div class="secenekler">${sec.map((s, i) => `<button class="secenek ${R.secim[R.adim].includes(s) ? 'secili' : ''}" data-i="${i}">${esc(s)}</button>`).join('')}</div>
-        <p class="yonerge" style="margin-top:16px">✏️ Kendi cümlen (isteğe bağlı):</p>
+        <p class="yonerge" style="margin-top:16px">${sec.length ? '✏️ Kendi cümlen (isteğe bağlı):' : '✏️ Kendi cümlen:'}</p>
         ${a.baslatici ? `<div class="cipler">${a.baslatici.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
         <textarea id="kendi" placeholder="Buraya yazabilirsin…" style="min-height:80px">${esc(R.kendi[R.adim] || '')}</textarea>
         <div id="oniz">${onizleme()}</div>`;
@@ -1315,7 +1314,7 @@ const RENDER = {
         } });
       });
     };
-    karakterSec();
+    adimCiz();
   },
 
   // ── 4. aşama: bireysel yazma ──
