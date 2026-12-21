@@ -356,10 +356,7 @@ window.HY_ICERIK = {
                   yaz: {
                     metin: 'Şimdi girişini yaz! Notlarını kullan ve cümlelerini birbirine bağla.',
                     sv: 'Skriv din inledning nu! Använd dina anteckningar och bind ihop dina meningar.',
-                    baglar: [['Yeri anlatırken', ['O sabah…', 'O gün…', 'Orada…']], ['Karakteri tanıtırken', ['Burada … yaşıyordu.', 'Tam o sırada…']], ['Başka bir karaktere geçerken', ['Onun bir de … vardı.', 'Oysa…']]],
-                    kontrolBas: 'Girişini oku ve kontrol et!',
-                    kontrol: ['Zamanı anlattım.', 'Yeri anlattım.', 'Karakterlerimi tanıttım.', 'Cümlelerimi birbirine bağladım.'],
-                    kontrolSv: 'Läs din inledning och kontrollera! Jag har berättat om tiden. Jag har berättat om platsen. Jag har presenterat mina karaktärer. Jag har bundit ihop mina meningar.'
+                    baglar: [['Yeri anlatırken', ['O sabah…', 'O gün…', 'Orada…']], ['Karakteri tanıtırken', ['Burada … yaşıyordu.', 'Tam o sırada…']], ['Başka bir karaktere geçerken', ['Onun bir de … vardı.', 'Oysa…']]]
                   },
                   betimle: {
                     kahraman: { soru: 'Karakteri ya da karakterleri tarif et. Ne tür özellikleri var?', sv: 'Beskriv karaktären eller karaktärerna. Vilka egenskaper har de?' },

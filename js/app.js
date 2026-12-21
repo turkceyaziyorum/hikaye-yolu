@@ -1324,12 +1324,10 @@ const RENDER = {
       const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc(u.k === 'kahraman' ? (karakterler().map(x => x.ad).join(', ') || '…') : (PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
       const BT = a.betimle && PU.length ? Y.betim : null;
       if (BT) {
-        // Girişin ilk cümlesi plandaki zamandan hazır gelir ("bir yaz sabahı" → "Bir yaz sabahıydı."), devamını öğrenci yazar.
-        // Hazır cümle BT.ilk'te, öğrencinin notları kutularda, kendi yazdığı giriş adimlar.serim'de ayrı ayrı saklanır.
-        const ilk = window.HY_ZAMAN_CUMLE(PL.zaman), eski = BT.ilk || '', yazi = Y.adimlar[a.anahtar] || '';
-        if (!BT.notlar) { if (eski && (BT.zaman || '').startsWith(eski)) BT.zaman = BT.zaman.slice(eski.length).trim(); BT.notlar = 1; }
-        if (ilk && !eski && !yazi.trim()) { Y.adimlar[a.anahtar] = ilk + ' '; BT.ilk = ilk; }
-        else if (ilk && eski && ilk !== eski && yazi.startsWith(eski)) { Y.adimlar[a.anahtar] = ilk + yazi.slice(eski.length); BT.ilk = ilk; }
+        // Kutular yalnızca nottur; yazma alanına hiçbir şey aktarılmaz, girişi baştan sona öğrenci yazar.
+        // Eski sürümün hazır koyduğu ilk cümle, öğrenci devamını yazmadıysa kaldırılır.
+        if (BT.ilk && (Y.adimlar[a.anahtar] || '').trim() === BT.ilk) Y.adimlar[a.anahtar] = '';
+        delete BT.ilk;
       }
       const deger = v => v ? `<div class="bt-deger">${esc(v)}</div>` : '';
       const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Kısa notlar yaz…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
@@ -1344,37 +1342,27 @@ const RENDER = {
         ${betim}
         ${a.baslaticilar.length ? `<div class="pl-ipucu"><b>💡 İpucu</b>${a.baslaticilar.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
         ${betim ? `<div class="gy"><h3>🏠 Hikâyemin girişi</h3><p class="gy-soru">${esc(a.yaz.metin)}</p>${yonergeHTML(a.yaz.metin, a.yaz.sv, true)}
-          <div class="gy-not" id="gyNot"></div>
           <div class="pl-ipucu gy-bag"><b>💡 Cümlelerini bağlamak için ipuçları</b>${a.yaz.baglar.map(([ad, l]) => `<div><i>${esc(ad)}</i>${l.map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>` : ''}
         ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="${betim ? 'Girişini buraya yaz…' : 'Buraya yaz…'}">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>
-        ${betim ? `<div class="gy-kontrol"><b>✅ ${esc(a.yaz.kontrolBas)}</b>${yonergeHTML([a.yaz.kontrolBas, ...a.yaz.kontrol].join(' '), a.yaz.kontrolSv, true)}${a.yaz.kontrol.map((x, i) => `<label><input type="checkbox" data-kon="${i}" ${(BT.kontrol || [])[i] ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>` : ''}
         ${Y.adim > 0 ? '<button class="ikon-btn" id="geri" style="margin-top:8px">⬅ Önceki adım</button>' : ''}`;
       yonergeBagla(g);
       const ta = g.querySelector('#ta');
       const guncel = () => {
         Y.adimlar[a.anahtar] = ta.value; yaziKaydet(4);
         if (!a.tekSatir) g.querySelector('#sayac').textContent = `${cumleSay(ta.value)} cümle`;
-        const yeter = ta.value.replace(BT && BT.ilk || '', '').trim().length >= (a.tekSatir ? 2 : 8);   // hazır gelen cümle sayılmaz
+        const yeter = ta.value.trim().length >= (a.tekSatir ? 2 : 8);
         bar({ etiket: Y.adim === ek.adimlar.length - 1 ? 'HİKÂYEMİ BİRLEŞTİR' : 'SONRAKİ ADIM', aktif: yeter, tikla: () => { ses('dogru'); Y.adim++; yaziKaydet(4); adimCiz(); } });
       };
       ta.oninput = guncel;
       if (BT) {
-        // Kutular yalnızca nottur; giriş metnini öğrenci kendisi yazar. Notlar yazarken gözünün önünde dursun diye üstte gösterilir.
-        const notlar = () => {
-          const sat = (k, ad, v) => { const u = PU.find(x => x.k === k); return (v || '').trim() ? `<div style="--r:${u.renk}"><i>${u.ikon}</i><p><b>${esc(ad)}:</b> ${esc(v.trim())}</p></div>` : ''; };
-          const h = sat('zaman', 'Zaman', BT.zaman) + sat('yer', 'Yer', BT.yer) + BT.karakterler.map(x => sat('kahraman', x.ad, x.metin)).join('');
-          g.querySelector('#gyNot').innerHTML = `<b>📝 Notlarım</b>${h || '<p>Yukarıdaki kutulara yazdığın notlar burada görünecek.</p>'}`;
-        };
         const boy = (t, en) => { t.style.height = 'auto'; t.style.height = Math.max(en, t.scrollHeight + 4) + 'px'; };
-        g.querySelectorAll('[data-bt]').forEach(t => { boy(t, 150); t.oninput = () => { boy(t, 150); const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; yaziKaydet(4); notlar(); }; });
+        g.querySelectorAll('[data-bt]').forEach(t => { boy(t, 150); t.oninput = () => { boy(t, 150); const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; yaziKaydet(4); }; });
         g.querySelectorAll('[data-sil]').forEach(c => c.onclick = () => { const x = BT.karakterler[+c.dataset.sil]; if ((x.metin || '').trim() && !confirm(`${x.ad} için yazdığın notlar silinsin mi?`)) return;
           BT.karakterler.splice(+c.dataset.sil, 1); BT.silinen.push(x.ad); yaziKaydet(4); adimCiz(true); });
-        g.querySelectorAll('[data-kon]').forEach(c => c.onchange = () => { BT.kontrol = BT.kontrol || []; BT.kontrol[+c.dataset.kon] = c.checked; if (c.checked) ses('tik'); yaziKaydet(4); });
         const adG = g.querySelector('#btAd'), ekleK = () => { const ad = adG.value.trim(); if (!ad) return adG.focus(); BT.karakterler.push({ ad, metin: '', elle: true }); BT.silinen = BT.silinen.filter(x => x !== ad); yaziKaydet(4); adimCiz(true); g.querySelector(`[data-bt=k${BT.karakterler.length - 1}]`).focus(); };
         g.querySelector('[data-ekle]').onclick = ekleK; adG.onkeydown = e => { if (e.key === 'Enter') ekleK(); };
         boy(ta, 220); ta.oninput = () => { boy(ta, 220); guncel(); };
-        notlar();
       }
       const gb = g.querySelector('#geri'); if (gb) gb.onclick = () => { Y.adim--; adimCiz(); };
       guncel();
