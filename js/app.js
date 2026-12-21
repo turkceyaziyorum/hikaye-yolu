@@ -696,7 +696,7 @@ const RENDER = {
     a.oninput = b.oninput = guncelle; guncelle();
   },
 
-  // E-kitap: her paragraf bir sayfa. Sesli okuma cümleleri işaretler, sayfaları kendisi çevirir.
+  // E-kitap: her paragraf bir sayfa. Sesli okuma cümleleri işaretler, sayfayı çocuk çevirir.
   // Sesli okuma bir kez bitmeden devam düğmesi açılmaz.
   ekitap(g, ek) {
     const m = I.metinler[ek.metin], t0 = Date.now();
@@ -713,7 +713,7 @@ const RENDER = {
         ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
       el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
       g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
-      g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1;
+      g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1 || !okunan.has(s);
       g.querySelector('#ileriS').classList.toggle('dikkat', okunan.has(s) && s < sayfalar.length - 1);
       el.querySelectorAll('.soz').forEach(z => z.onclick = () => {
         D.yardim.sozluk++; const v = m.sozluk[z.dataset.k]; durdur();
@@ -726,14 +726,14 @@ const RENDER = {
       if (bitti) return; bitti = true; ses('dogru');
       bar({ durum: 'dogru', mesaj: 'İstersen bir kez de kendin okuyabilirsin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { durdur(); D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
     };
-    // Yalnızca açık sayfayı okur; sayfa bitince susar ve çocuğun ▶ ile sayfayı çevirmesini bekler.
+    // Yalnızca açık sayfayı okur; ▶ düğmesi sayfa sonuna kadar dinlenmeden açılmaz.
     const oku = (j, i) => {
       if (j !== jeton || !g.isConnected) return;
       if (i >= sayfalar[s].length) {
         isaret(-1); okunan.add(s);
-        // Son sayfa sesli okunup bitince devam açılır (arada sayfa atlanmış olsa da takılmaz).
+        // Son sayfa sesli okunup bitince devam açılır.
         if (s === sayfalar.length - 1) kilidiAc();
-        else if (s < sayfalar.length - 1) { g.querySelector('#ileriS').classList.add('dikkat'); bilgiKutusu('Bilmediğin sözcüklere bakabilirsin. Hazırsan ▶ ile sayfayı çevir.', 3500); }
+        else { const b = g.querySelector('#ileriS'); b.disabled = false; b.classList.add('dikkat'); }
         return;
       }
       isaret(i); const bas = Date.now();
