@@ -88,9 +88,9 @@ function ayakkabi(k) {
 function ustParca(k) {
   const t = k.ten, tk = koyu(t, .86), u = k.ustRenk, elbise = k.ust === 'elbise';
   const kol = 'M90 178 C76 198 70 222 68 246', kisaKol = 'M90 178 C83 189 78 200 75 210';
-  const disKol = ['ceket', 'mont', 'hirka'].includes(k.dis), uzunKol = ['kazak', 'kapuson', 'gomlek'].includes(k.ust);
+  const disKol = ['ceket', 'mont', 'hirka', 'yagmurluk'].includes(k.dis), uzunKol = ['kazak', 'kapuson', 'gomlek'].includes(k.ust);
   let g = iki(uzuv(kol, 16, t) + D(67, 252, 10, t) + cz('M61 253 C62 257 65 258 67 257', tk, 2));
-  g += iki(disKol ? uzuv(kol, k.dis === 'mont' ? 25 : 21, k.disRenk, 'butt') + cz('M55 243 L81 247') : uzunKol ? uzuv(kol, 19, u, 'butt') + cz('M57 244 L79 247') : uzuv(kisaKol, 21, u, 'butt') + cz('M64 206 L87 214'));
+  g += iki(disKol ? uzuv(kol, k.dis === 'mont' ? 25 : k.dis === 'yagmurluk' ? 23 : 21, k.disRenk, 'butt') + cz('M55 243 L81 247') : uzunKol ? uzuv(kol, 19, u, 'butt') + cz('M57 244 L79 247') : uzuv(kisaKol, 21, u, 'butt') + cz('M64 206 L87 214'));
   g += `<path d="M108 142 V170 H132 V142Z" fill="${tk}"/>` + cz('M108 148 V166 M132 148 V166');
   const govde = 'M84 173 C92 163 104 162 110 162 C114 171 126 171 130 162 C136 162 148 163 156 173 L157 252 C140 257 100 257 83 252Z';
   g += Y(govde, u);
@@ -111,6 +111,9 @@ function disParca(k) {
   if (k.dis === 'hirka') return iki(Y(yarim, r) + cz('M82 250 H103', koyu(r), 4)) + [198, 218, 238].map(y => D(101, y, 3, '#ffffff', 1.5)).join('');
   if (k.dis === 'yelek') return iki(Y(yarim, r) + cz('M84 206 H104 M83 230 H103', koyu(r)));
   if (k.dis === 'mont') return Y('M83 172 C100 160 140 160 157 172 L163 262 C140 268 100 268 77 262Z', r) + cz('M84 194 C100 200 140 200 156 194 M82 218 C100 224 140 224 158 218 M80 242 C100 248 140 248 160 242', koyu(r), 3) + cz('M120 168 V265') + Y('M96 158 C100 176 140 176 144 158 C150 168 146 180 120 182 C94 180 90 168 96 158Z', '#fff8ec');
+  if (k.dis === 'yagmurluk') return Y('M83 172 C100 160 140 160 157 172 L160 246 L172 296 C146 305 94 305 68 296 L80 246Z', r) + cz('M71 288 C96 297 144 297 169 288', koyu(r), 3) + cz('M126 176 V301') + cz('M88 190 L92 214', '#ffffff99', 4)
+    + iki(Y('M80 244 H104 V252 H79Z', koyu(r, .9)) + cz('M82 256 L80 272 H102 V256', koyu(r, .75))) + [196, 218, 240, 262].map(y => D(118, y, 3.6, '#ffffff', 2)).join('')
+    + Y('M94 156 C84 168 90 186 120 188 C150 186 156 168 146 156 C142 172 98 172 94 156Z', koyu(r, .9)) + cz('M112 186 V202 M130 186 V200', '#ffffff', 3);
   if (k.dis === 'pelerin') return Y('M88 172 C100 160 140 160 152 172 C140 184 100 184 88 172Z', r) + D(120, 177, 5, '#ffd166', 2);
   return '';
 }
@@ -236,7 +239,7 @@ const katlar = k => { const kz = k.cins === 'kiz', cc = !['yetiskin', 'yasli'].i
   kat('Gözlük', '👓', 'gozluk', BAS, [yok, ['yuvarlak', 'Yuvarlak'], ['kare', 'Kare'], ['gunes', 'Güneş gözlüğü']]),
   kat('Üst', '👕', 'ust', BOY, [['tisort', 'Tişört'], ['cizgili', 'Çizgili'], ['yildizli', 'Yıldızlı'], ...(kz ? [['kalpli', 'Kalpli'], ['elbise', 'Elbise']] : []), ['forma', 'Forma'], ['gomlek', 'Gömlek'], ['kazak', 'Kazak'], ['kapuson', 'Kapüşonlu']], ['ustRenk', RENK]),
   kat('Alt', '👖', 'alt', '34 194 172 172', [['pantolon', 'Pantolon'], ['sort', 'Şort'], ['tulum', 'Tulum'], ...(kz ? [['etek', 'Etek'], ['tayt', 'Tayt']] : [])], ['altRenk', RENK]),
-  kat('Dış giyim', '🧥', 'dis', BOY, [yok, ['ceket', 'Ceket'], ['hirka', 'Hırka'], ['yelek', 'Yelek'], ['mont', 'Mont'], ['pelerin', 'Pelerin']], ['disRenk', RENK]),
+  kat('Dış giyim', '🧥', 'dis', BOY, [yok, ['ceket', 'Ceket'], ['hirka', 'Hırka'], ['yelek', 'Yelek'], ['mont', 'Mont'], ['yagmurluk', 'Yağmurluk'], ['pelerin', 'Pelerin']], ['disRenk', RENK]),
   kat('Çorap', '🧦', 'corap', AYAK, [yok, ['kisa', 'Kısa'], ['uzun', 'Uzun'], ['renkli', 'Renkli']]),
   kat('Ayakkabı', '👟', 'ayak', AYAK, [['spor', 'Spor'], ['bot', 'Bot'], ...(kz ? [['babet', 'Babet']] : []), ['sandalet', 'Sandalet']], ['ayakRenk', RENK]),
   kat('Şapka', '🧢', 'bas', BAS, [yok, ['kep', 'Kep'], ['bere', 'Bere'], ['hasir', 'Hasır şapka'], ['tac', 'Taç'], ...(kz ? [['kurdele', 'Kurdele'], ['bant', 'Saç bandı'], ['basortu', 'Başörtüsü']] : [])], ['basRenk', RENK]),
