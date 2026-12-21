@@ -391,7 +391,7 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'kontrolListesi',
               bolumler: [
-                { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Giriş bölümünde kahramanımı, yeri ve zamanı tanıttım.', 'Gelişme bölümünde kahramanımın yaşadığı olayları anlattım.', 'Sonuç bölümünde sorunun nasıl çözüldüğünü anlattım.'] },
+                { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Giriş bölümünde kahramanımı, yeri ve zamanı tanıttım.', 'Gelişme bölümünde kahramanımın yaşadığı olayları anlattım.', 'Sonuç bölümünde sorunun nasıl çözüldüğünü anlattım.', 'Sonuç bölümüne hikâyenin verdiği mesajı yazdım.'] },
                 { ad: 'Anlam bütünlüğü', maddeler: ['Olayları sırasıyla anlattım.', 'Sıralama sözcükleri kullandım (önce, sonra, bir gün, sonunda…).'] },
                 { ad: 'Yazım ve noktalama', maddeler: ['Cümlelerime büyük harfle başladım.', 'Kişi ve yer adlarını büyük harfle yazdım.', 'Cümlelerimin sonuna nokta, soru işareti ya da ünlem koydum.', 'Konuşma cümlelerini tırnak içinde yazdım.', 'Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullandım.'] },
                 { ad: 'Sözcük, görsel ve ses', maddeler: ['Hikâyenin konusuna uygun görseller seçtim.', 'Hikâyeye sesli okuma ekledim.'] }
