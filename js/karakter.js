@@ -5,7 +5,8 @@ const koyu = (h, o = .82) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, 
 const Y = (d, f, ek = '') => `<path d="${d}" fill="${f}" stroke="${CIZ}" ${ek.includes('stroke-width') ? '' : 'stroke-width="3"'} stroke-linejoin="round" ${ek}/>`;
 const cz = (d, r = CIZ, w = 2.5) => `<path d="${d}" fill="none" stroke="${r}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const D = (x, y, r, f, s = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s ? ` stroke="${CIZ}" stroke-width="${s}"` : ''}/>`;
-const uzuv = (d, w, f, uc = 'round') => `<path d="${d}" fill="none" stroke="${CIZ}" stroke-width="${w + 6}" stroke-linecap="${uc}"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="${uc}"/>`;
+let KAL = 1; // kol ve bacak kalınlığı
+const uzuv = (d, w, f, uc = 'round') => (w *= KAL, `<path d="${d}" fill="none" stroke="${CIZ}" stroke-width="${w + 6}" stroke-linecap="${uc}"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="${uc}"/>`);
 const ayna = g => `<g transform="translate(240 0) scale(-1 1)">${g}</g>`;
 const iki = g => g + ayna(g);
 const bukle = (l, f) => l.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="${CIZ}"/>`).join('') + l.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r - 1.5}" fill="${f}"/>`).join('');
@@ -86,11 +87,11 @@ function ayakkabi(k) {
   }[k.ayak]);
 }
 function ustParca(k) {
-  const t = k.ten, tk = koyu(t, .86), u = k.ustRenk, elbise = k.ust === 'elbise';
+  const tb = k.beden === 'tombul' ? 5 : 0, t = k.ten, tk = koyu(t, .86), u = k.ustRenk, elbise = k.ust === 'elbise';
   const kol = 'M90 178 C76 198 70 222 68 246', kisaKol = 'M90 178 C83 189 78 200 75 210';
   const disKol = ['ceket', 'mont', 'hirka', 'yagmurluk'].includes(k.dis), uzunKol = ['kazak', 'kapuson', 'gomlek'].includes(k.ust);
   let g = iki(uzuv(kol, 16, t) + D(67, 252, 10, t) + cz('M61 253 C62 257 65 258 67 257', tk, 2));
-  g += iki(disKol ? uzuv(kol, k.dis === 'mont' ? 25 : k.dis === 'yagmurluk' ? 23 : 21, k.disRenk, 'butt') + cz('M55 243 L81 247') : uzunKol ? uzuv(kol, 19, u, 'butt') + cz('M57 244 L79 247') : uzuv(kisaKol, 21, u, 'butt') + cz('M64 206 L87 214'));
+  g += iki(disKol ? uzuv(kol, k.dis === 'mont' ? 25 : k.dis === 'yagmurluk' ? 23 : 21, k.disRenk, 'butt') + cz(`M${55 + tb} 243.5 L81 247`) : uzunKol ? uzuv(kol, 19, u, 'butt') + cz(`M${57 + tb} 244.5 L79 247`) : uzuv(kisaKol, 21, u, 'butt') + cz('M64 206 L87 214'));
   g += `<path d="M108 142 V170 H132 V142Z" fill="${tk}"/>` + cz('M108 148 V166 M132 148 V166');
   const govde = 'M84 173 C92 163 104 162 110 162 C114 171 126 171 130 162 C136 162 148 163 156 173 L157 252 C140 257 100 257 83 252Z';
   g += Y(govde, u);
@@ -124,7 +125,7 @@ function eldeParca(k) {
     baston: () => cz('M188 362 V236 C188 218 166 218 166 234', CIZ, 11) + cz('M188 362 V236 C188 218 166 218 166 234', '#9a6236', 6) + D(180, 250, 10, t),
     atki: () => Y('M130 172 L148 172 L152 222 L136 224Z', '#e5534b') + cz('M135 194 L149 192 M137 208 L150 206', '#ffffff', 4) + Y('M96 154 C104 168 136 168 144 154 C152 162 150 178 140 180 C126 186 112 186 100 180 C90 178 88 162 96 154Z', '#e5534b'),
     kitap: () => Y('M152 232 L190 226 L194 264 L156 270Z', '#3a86ff') + cz('M162 242 L183 239 M163 250 L178 248', '#ffffff', 3) + D(172, 259, 8, t),
-    balon: () => cz('M174 250 C188 220 196 190 206 152', CIZ, 2) + `<ellipse cx="208" cy="124" rx="24" ry="29" fill="#ef476f" stroke="${CIZ}" stroke-width="3"/>` + cz('M197 110 C201 103 206 101 211 101', '#ffc2d1', 4) + el,
+    balon: () => cz(k.beden === 'tombul' ? 'M174 250 C180 220 184 190 186 152' : 'M174 250 C188 220 196 190 206 152', CIZ, 2) + `<ellipse cx="${k.beden === 'tombul' ? 188 : 208}" cy="124" rx="24" ry="29" fill="#ef476f" stroke="${CIZ}" stroke-width="3"/>` + cz(k.beden === 'tombul' ? 'M177 110 C181 103 186 101 191 101' : 'M197 110 C201 103 206 101 211 101', '#ffc2d1', 4) + el,
     cicek: () => cz('M174 262 L182 206', '#2f8f4e', 5) + [0, 72, 144, 216, 288].map(q => `<circle cx="${(182 + 11 * Math.cos(q * Math.PI / 180)).toFixed(1)}" cy="${(198 + 11 * Math.sin(q * Math.PI / 180)).toFixed(1)}" r="8" fill="#ff8fab" stroke="${CIZ}" stroke-width="2"/>`).join('') + D(182, 198, 6, '#ffd166', 2) + el,
     top: () => D(186, 272, 22, '#ff8c42') + cz('M164 272 H208 M186 250 V294 M170 257 C180 266 180 278 170 287 M202 257 C192 266 192 278 202 287', CIZ, 2) + D(173, 253, 9, t),
     asa: () => cz('M174 270 L190 196', CIZ, 9) + cz('M174 270 L190 196', '#8d5a34', 5) + Y('M195 166 L201 181 L217 182 L205 192 L209 208 L195 199 L181 208 L185 192 L173 182 L189 181Z', '#ffd166') + el,
@@ -135,7 +136,9 @@ function yuzParca(k) {
   const kiz = k.cins === 'kiz', ortu = k.bas === 'basortu', t = k.ten, tk = koyu(t, .86), r = k.sacRenk, gz = k.goz, gr = k.gozRenk;
   let b = ortu ? '' : iki(D(68, 104, 11, t) + cz('M64 101 C68 99 70 104 67 108', tk));
   const buyuk = k.yas === 'yetiskin' || k.yas === 'yasli';
+  if (k.beden === 'tombul' && !ortu) b += Y('M86 138 C88 172 152 172 154 138Z', tk);
   b += Y(k.yas === 'cocuk' ? 'M69 96 C69 46 171 46 171 96 C174 134 152 153 120 153 C88 153 66 134 69 96Z' : !kiz && buyuk ? 'M69 94 C69 46 171 46 171 94 C171 124 165 141 144 153 C131 159 109 159 96 153 C75 141 69 124 69 94Z' : 'M70 94 C70 46 170 46 170 94 C170 128 147 157 120 157 C93 157 70 128 70 94Z', t);
+  if (k.beden === 'zayif') b += iki(cz('M80 126 Q88 131 90 139', koyu(t, .78), 2.2));
   if (kiz && buyuk && !ortu) b += iki(D(66, 121, 4.5, k.yas === 'yasli' ? '#ffffff' : '#ffcb3d', 2));
   if (k.yanak !== 'sade') b += iki(`<ellipse cx="87" cy="124" rx="10" ry="6.5" fill="#ff7b7b" opacity="${k.yas === 'cocuk' ? .5 : buyuk ? .18 : .3}"/>`);
   if (k.yanak === 'cil') b += iki([[80, 119], [88, 117], [94, 122], [84, 125]].map(([x, y]) => D(x, y, 1.7, koyu(t, .62), 0)).join(''));
@@ -205,6 +208,32 @@ function basParca(k) {
     bant: cz('M70 76 C80 46 160 46 170 76', CIZ, 14) + cz('M70 76 C80 46 160 46 170 76', br, 8.5),
   }[k.bas] || '');
 }
+/* zayıf / tombul: çizimin eni yüksekliğe göre daralır ya da genişler (göbek ve yanaklar en çok) */
+const can = (y, m, g) => Math.exp(-(((y - m) / g) ** 2));
+const EN = {
+  zayif: { kal: .7, govde: y => .8 - .06 * can(y, 235, 40), bas: y => .95 - .1 * can(y, 134, 32) },
+  tombul: { kal: 1.25, govde: y => 1.14 + .32 * can(y, 236, 34), bas: y => 1.05 + .19 * can(y, 134, 34) },
+};
+function bicim(g, f) {
+  const X = (x, y) => (120 + (x - 120) * f(y)).toFixed(1);
+  const yol = d => {
+    let o = '', x = 0, y = 0, bx = 0, by = 0;
+    const cizgi = (a, b) => { const n = Math.max(1, Math.ceil(Math.abs(b - y) / 10)); for (let i = 1; i <= n; i++) { const yy = y + (b - y) * i / n; o += `L${X(x + (a - x) * i / n, yy)} ${yy.toFixed(1)} `; } x = a; y = b; };
+    for (const [, h, r] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+      const n = (r.match(/-?[\d.]+/g) || []).map(Number);
+      if (h === 'Z') { if (Math.abs(y - by) > 10) cizgi(bx, by); o += 'Z '; x = bx; y = by; }
+      else if (h === 'H') n.forEach(a => cizgi(a, y));
+      else if (h === 'V') n.forEach(b => cizgi(x, b));
+      else if (h === 'L') for (let i = 0; i < n.length; i += 2) cizgi(n[i], n[i + 1]);
+      else { o += h; for (let i = 0; i < n.length; i += 2) { o += `${X(n[i], n[i + 1])} ${n[i + 1]} `; x = n[i]; y = n[i + 1]; } if (h === 'M') { bx = x; by = y; } }
+    }
+    return o.trim();
+  };
+  return g.replace(/ d="([^"]+)"/g, (_, d) => ` d="${yol(d)}"`)
+    .replace(/cx="([-\d.]+)" cy="([-\d.]+)"(?: rx="([\d.]+)")?/g, (_, x, y, r) => `cx="${X(+x, +y)}" cy="${y}"` + (r ? ` rx="${(r * f(+y)).toFixed(1)}"` : ''))
+    .replace(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/g, (_, x, y, w) => `<rect x="${X(+x, +y)}" y="${y}" width="${(w * f(+y)).toFixed(1)}"`);
+}
+
 /* yaşa göre: boy, baş büyüklüğü, genişlik, başın öne eğilmesi (x, y, derece) */
 const BOYUT = { cocuk: [.8, 1, 1, 0, 0, 0], genc: [1.04, .86, .9, 0, 0, 0], yetiskin: [1.18, .8, 1.08, 0, 0, 0], yasli: [.98, .84, 1.06, 9, 9, 6] };
 function svg(k, kutu) {
@@ -213,11 +242,20 @@ function svg(k, kutu) {
   let g = '';
   if (k.dis === 'pelerin') g += Y('M92 166 C70 210 58 270 50 322 C90 334 150 334 190 322 C182 270 170 210 148 166Z', koyu(k.disRenk, .9)) + iki(cz('M80 240 C75 270 72 296 71 322', koyu(k.disRenk, .75)));
   if (k.elde === 'cantasi') g += Y('M72 176 H168 C178 180 178 250 170 256 H70 C62 250 62 180 72 176Z', '#c95f2e');
-  g += altParca(k) + ayakkabi(k) + ustParca(k) + disParca(k) + eldeParca(k);
+  const E = EN[k.beden]; KAL = E ? E.kal : 1;
+  g += altParca(k) + ayakkabi(k) + ustParca(k) + disParca(k);
+  KAL = 1;
+  if (k.beden === 'tombul') g += cz('M94 232 Q120 249 146 232', '#00000030', 3);
+  const elde = eldeParca(k), giyilen = ['cantasi', 'atki'].includes(k.elde);
+  if (giyilen) g += elde;
+  if (E) g = bicim(g, E.govde);
+  if (!giyilen) g += E ? `<g transform="translate(${(53 * (E.govde(252) - 1)).toFixed(1)} 0)">${elde}</g>` : elde;
+  let on = yuzParca(k) + basParca(k);
+  if (E) { on = bicim(on, E.bas); ark = bicim(ark, E.bas); }
   const ham = kutu && kutu !== TUM, [by1, ba, en1, dx, dy, don] = ham ? [1, 1, 1, 0, 0, 0] : BOYUT[k.yas];
-  const en = { zayif: .88, orta: 1, tombul: 1.2 }[k.beden] * en1, omuz = 368 - 210 * by1 + dy;
+  const en = en1, omuz = 368 - 210 * by1 + dy;
   const gt = `translate(${(120 - 120 * en).toFixed(1)} ${(368 - 368 * by1).toFixed(1)}) scale(${en.toFixed(3)} ${by1})`, bt = `translate(${(120 - 120 * ba + dx).toFixed(1)} ${(omuz - 158 * ba).toFixed(1)}) scale(${ba}) rotate(${don} 120 158)`;
-  return `<svg viewBox="${kutu || '0 -8 240 380'}" xmlns="http://www.w3.org/2000/svg"><g transform="${bt}">${ark}</g><g transform="${gt}">${g}</g><g transform="${bt}">${yuzParca(k)}${basParca(k)}</g></svg>`;
+  return `<svg viewBox="${kutu || '0 -8 240 380'}" xmlns="http://www.w3.org/2000/svg"><g transform="${bt}">${ark}</g><g transform="${gt}">${g}</g><g transform="${bt}">${on}</g></svg>`;
 }
 
 /* ---- seçenekler ---- */
@@ -229,7 +267,7 @@ const kat = (ad, ikon, a, kutu, sec, renk) => ({ ad, ikon, a, kutu, sec, renk })
 const katlar = k => { const kz = k.cins === 'kiz', cc = !['yetiskin', 'yasli'].includes(k.yas), yok = ['yok', 'Yok']; return [
   kat('Ten', '🖐️', null, null, null, ['ten', TEN]),
   kat('Yaş', '🎂', 'yas', TUM, [['cocuk', 'Çocuk'], ['genc', 'Genç'], ['yetiskin', 'Yetişkin'], ['yasli', 'Yaşlı']]),
-  kat('Vücut', '🧍', 'beden', TUM, [['zayif', 'Zayıf'], ['orta', 'Orta'], ['tombul', 'Tombul']]),
+  kat('Vücut', '🧍', 'beden', TUM, [['zayif', 'Zayıf'], ['orta', 'Normal'], ['tombul', 'Tombul']]),
   kat('Saç', '💇', 'sac', kz ? '14 -6 212 224' : BAS, kz ? [['duz', 'Uzun düz'], ['dalgali', 'Dalgalı'], ['atkuyrugu', 'At kuyruğu'], ['orgu', 'Örgülü'], ['ikikuyruk', 'İki kuyruk'], ['topuzlar', 'İki topuz'], ['topuz', 'Topuz'], ['kut', 'Küt'], ['kivircikuzun', 'Kıvırcık'], ['omuz', 'Omuz boyu'], ['bob', 'Yana ayrık küt'], ['inceorgu', 'İnce örgüler'], ['afro', 'Afro'], ['uzunkivircik', 'Uzun kıvırcık'], ['kivircikkut', 'Kıvırcık küt'], ['kivircik', 'Kısa kıvırcık'], ['kel', 'Saçsız']] : [['kisa', 'Kısa'], ['yandan', 'Yana taralı'], ['dik', 'Dik'], ['daginik', 'Dağınık'], ['kivircik', 'Kıvırcık'], ['uzunerkek', 'Uzun'], ['kisacik', 'Çok kısa'], ['kabarik', 'Kabarık'], ['kirpi', 'Kirpi'], ['kase', 'Düz kâküllü'], ['afro', 'Afro'], ['inceorgu', 'İnce örgüler'], ['kel', 'Saçsız']], ['sacRenk', SACR]),
   kat('Göz', '👁️', 'goz', BAS, [['acik', 'Açık'], ['gulen', 'Gülen'], ['saskin', 'Şaşkın'], ['yarim', 'Sakin'], ['uykulu', 'Uykulu']], ['gozRenk', ['#6b4226', '#2b1d1a', '#3a86d8', '#3f9b5f', '#a3813c', '#7d8794']]),
   kat('Kaş', '🤨', 'kas', '66 58 108 84', [['normal', 'Normal'], ['kalkik', 'Kalkık'], ['kalin', 'Kalın'], ['uzgun', 'Üzgün'], ['kizgin', 'Kızgın'], ['kemerli', 'Kemerli'], ['ince', 'İnce'], ['duz', 'Düz'], ['kisa', 'Kısa'], ['dalgali', 'Dalgalı'], ['blok', 'Dolgun']], ['kasRenk', SACR.slice(0, 10)]),
