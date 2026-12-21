@@ -66,7 +66,8 @@ button { font-family: inherit; font-weight: 800; cursor: pointer; border: 0; }
   color: #fff; transition: transform .1s; }
 .dugum:active { transform: translateY(5px); }
 .dugum.kilitli { background: #E5E9F0 !important; box-shadow: 0 7px 0 #CBD2DD !important; filter: grayscale(1); opacity: .8; cursor: not-allowed; }
-.dugum .yildizlar { position: absolute; bottom: -20px; left: 0; right: 0; font-size: 13px; letter-spacing: -1px; }
+.dugum .yildizlar { position: absolute; bottom: -28px; left: 0; right: 0; font-size: 13px; line-height: 18px; letter-spacing: -1px; }
+.dugum:has(.yildizlar) { margin-bottom: 24px; } /* yıldızlar düğme ile yazı arasında kendi satırında dursun */
 .dugum.siradaki::after { content: 'BAŞLA'; position: absolute; top: -34px; background: #fff; color: var(--murekkep); font-size: 13px; padding: 5px 10px;
   border-radius: 10px; border: 2px solid var(--cizgi); animation: zipla 1.2s infinite; white-space: nowrap; }
 .dugum-ad { font-size: 13px; color: var(--soluk); margin-top: -12px; max-width: 160px; text-align: center; }
