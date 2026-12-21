@@ -103,6 +103,20 @@ function onSahne(b) {
   return sec;
 }
 
+// ── Hikâyeye göre üretilen sahne (js/sahne.js). Kitaba resim değil, küçük bir tarif kaydedilir.
+const URET = window.HY_SAHNE, UCACHE = new Map();
+const uretSahne = u => { const k = JSON.stringify(u); if (!UCACHE.has(k)) { if (UCACHE.size > 40) UCACHE.clear(); UCACHE.set(k, URET.sahne(u)); } return UCACHE.get(k); };
+const ZAMAN_AD = { sabah: 'sabah', gunduz: 'gündüz', aksam: 'akşam', gece: 'gece' }, HAVA_AD = { yagmur: 'yağmurlu', kar: 'karlı', ruzgar: 'rüzgârlı', sis: 'sisli' };
+const oneriAd = u => [URET.YER_AD[u.yer], u.yer === 'uzay' ? '' : ZAMAN_AD[u.zaman], u.yer === 'uzay' ? '' : HAVA_AD[u.hava]].filter(Boolean).join(' · ');
+const ONERI = {};   // sayfa no → { tur, liste, html }
+function oneriYap() {
+  const s = SAYFALAR[p], tum = SAYFALAR.map(x => x.metin || x.baslik || '').join('. '), tur = ONERI[p] ? ONERI[p].tur + 1 : 0;
+  const o = URET.oner(s.kapak ? tum : s.metin || s.baslik || '', tur, 3, tum);
+  ONERI[p] = { tur, yer: !!o.bulunan.yer, liste: o.oneriler, resim: o.oneriler.map(u => URET.sahne(u)) };
+}
+const oneriHTML = () => { const o = ONERI[p], sec = JSON.stringify(SAYFALAR[p].sahne.u || 0);
+  return `<div class="oneri"><button class="btn" data-oner>${o ? '🎲 Başka öner' : '✨ Hikâyeme göre öner'}</button>${o ? `<p>${o.yer ? 'Hikâyene göre bu sahneleri çizdim. Beğendiğine dokun!' : 'Hikâyende bir yer bulamadım. Sana farklı yerler çizdim.'}</p><div class="izgara">${o.liste.map((u, i) => `<button data-u="${i}" class="${JSON.stringify(u) === sec ? 'secS' : ''}">${o.resim[i]}<small>${oneriAd(u)}</small></button>`).join('')}</div>` : '<p>Sayfandaki yazıyı okur, sana 3 yeni sahne çizerim.</p>'}</div>`; };
+
 // ── Karakter tasarımcısı
 let K = null, KSEK = 'Ten';
 const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
@@ -131,7 +145,7 @@ const kaydet = () => { if (cb.kaydet) cb.kaydet({ sayfalar: SAYFALAR.map(s => ({
 function sayfaHTML(s, duzen) {
   const cik = s.cik.map((c, i) => `<div class="cik ${duzen && secili === i ? 'sec' : ''}" data-i="${i}" style="left:${c.x}%;top:${c.y}%;${c.img ? `width:${c.s}cqw;height:${c.s * (c.h ? 1 : 1.58)}cqw` : `font-size:${c.s}cqw`};transform:translate(-50%,-50%) scaleX(${c.f ? -1 : 1})">${c.img ? `<img src="${c.img}" alt="">` : c.e}${duzen && secili === i ? '<span class="tut"></span>' : ''}</div>`).join('');
   const yazi = s.kapak ? `<div class="kapakYazi"><h1>${esc(s.baslik)}</h1><p>Yazan: ${esc(s.yazar)}</p></div>` : `<div class="metin">${esc(s.metin)}</div>`;
-  return `<div class="arka">${s.sahne.r ? `<img src="${s.sahne.r}" alt="">` : sahne(s.sahne.y, s.sahne.h)}</div>${cik}${yazi}`;
+  return `<div class="arka">${s.sahne.u ? uretSahne(s.sahne.u) : s.sahne.r ? `<img src="${s.sahne.r}" alt="">` : sahne(s.sahne.y, s.sahne.h)}</div>${cik}${yazi}`;
 }
 function ciz() {
   $('#sekmeler').innerHTML = SAYFALAR.map((s, i) => `<button class="sekme ${i === p ? 'simdi' : ''}" data-i="${i}">${s.ad}</button>`).join('');
@@ -164,12 +178,14 @@ function panel() {
     const S = onSahne(BUL), sayfaM = SAYFALAR[p].metin || SAYFALAR[p].baslik || '', uy = [...new Set([...fotoSirala(sayfaM), ...fotoSirala(SAYFALAR.map(x => x.metin || x.baslik || '').join(' '))])];
     const fb = f => `<button data-f="${f[0]}" class="${SAYFALAR[p].sahne.r === f[0] ? 'secS' : ''}"><img class="fs" src="${f[0]}" alt="" loading="lazy"><small>${esc(f[1])}</small></button>`;
     const ciz2 = q => { const qq = kucuk(q || '').trim(), tum = qq ? FOTO.filter(f => kucuk(f[1] + ' ' + f[2]).includes(qq)) : FOTO;
-      P.innerHTML = `${uy.length ? `<div class="bas">⭐ Hikâyene uygun sahneler</div><div class="izgara">${uy.map(fb).join('')}</div>` : ''}
+      P.innerHTML = `${URET ? oneriHTML() : ''}${uy.length ? `<div class="bas">⭐ Hikâyene uygun sahneler</div><div class="izgara">${uy.map(fb).join('')}</div>` : ''}
         <div class="bas">🖼️ Bütün sahneler (${FOTO.length})</div><input class="ara" id="sahneAra" placeholder="🔍 Ara: orman, kar, okul, deniz…" value="${esc(q || '')}">
         <div class="izgara">${tum.length ? tum.map(fb).join('') : '<p class="not">Bulunamadı.</p>'}</div>
         <div class="bas">✏️ Çizilmiş sahneler</div><div class="izgara">${S.map((s, i) => `<button data-i="${i}">${sahne(s.y, s.h)}<small>${YER_AD[s.y]} · ${HAL_AD[s.h]}</small></button>`).join('')}</div>`;
       P.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { SAYFALAR[p].sahne = S[+b.dataset.i]; ciz(); });
       P.querySelectorAll('button[data-f]').forEach(b => b.onclick = () => { SAYFALAR[p].sahne = { r: b.dataset.f }; ciz(); ciz2($('#sahneAra').value); });
+      const on = P.querySelector('[data-oner]'); if (on) on.onclick = () => { oneriYap(); ciz2($('#sahneAra').value); };
+      P.querySelectorAll('button[data-u]').forEach(b => b.onclick = () => { SAYFALAR[p].sahne = { u: ONERI[p].liste[+b.dataset.u] }; ciz(); ciz2($('#sahneAra').value); });
       const ar = $('#sahneAra'); ar.oninput = () => { const v = ar.value; ciz2(v); const y = $('#sahneAra'); y.focus(); y.setSelectionRange(v.length, v.length); }; };
     ciz2('');
   } else if (ptab === 'hayvan') {
