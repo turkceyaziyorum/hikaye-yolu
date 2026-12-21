@@ -164,7 +164,7 @@ window.HY_ICERIK = {
               merkez: 'Çiftçi ve Oğulları', merkezIkon: '👨‍🌾',
               dallar: ['🦸 Kahramanlar', '✨ Kahramanların özellikleri', '📍 Yer', '⏰ Zaman', '⚡ Sorun', '🌈 Sonuç'],
               kartlar: [
-                { metin: 'yaşlı bir çiftçi', dal: 0 }, { metin: 'dört oğul', dal: 0 },
+                { metin: 'çiftçi', dal: 0 }, { metin: 'dört oğul', dal: 0 },
                 { metin: 'akıllı baba', dal: 1 }, { metin: 'kavgacı kardeşler', dal: 1 },
                 { metin: 'çiftlik', dal: 2 }, { metin: 'bahçe', dal: 2 },
                 { metin: 'bir zamanlar', dal: 3 }, { metin: 'bir gün', dal: 3 },
