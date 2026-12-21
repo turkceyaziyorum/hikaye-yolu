@@ -1284,7 +1284,6 @@ const RENDER = {
     const Y = S.yazilar[4] = S.yazilar[4] || { resim: null, adimlar: {}, adim: 0 };
     const PLAN_BAS = ['Hikâyeni planlayalım! Dört kartın hepsini doldur.', 'Nu planerar vi din berättelse! Fyll i alla fyra korten.'];
     const PLAN_OK = ['Harika! Planın hazır. Şimdi hikâyeni yazmaya başlayabilirsin.', 'Toppen! Din plan är klar. Nu kan du börja skriva din berättelse.'];
-    const BETIM = ['Planındaki kahramanı, yeri ve zamanı anlat. Renkli kelimelere dokun, yazına eklensin. Sonra kendi cümlelerinle betimle!', 'Berätta om huvudpersonen, platsen och tiden i din plan. Tryck på de färgade orden så läggs de till i din text. Beskriv sedan med egna meningar!'];
     const BIRLES = [`Bütün adımları birleştirdim! Hikâyeni oku. İstersen burada düzeltebilirsin. Hikâyen en az ${ek.hedefCumle} cümle olsun.`, `Jag har satt ihop alla steg! Läs din berättelse. Du kan ändra här om du vill. Berättelsen ska ha minst ${ek.hedefCumle} meningar.`];
     const resim = () => ek.resimler.find(r => r.id === Y.resim);
     const ust = () => `<div class="taslak-adimlar">${ek.adimlar.map((a, i) => `<span class="ta ${i === Y.adim ? 'aktif' : i < Y.adim ? 'bitti' : ''}">${a.ikon} ${esc(a.ad)}</span>`).join('')}<span class="ta ${Y.adim >= ek.adimlar.length ? 'aktif' : ''}">📖 Birleştir</span></div>`;
@@ -1298,22 +1297,40 @@ const RENDER = {
         bar({ etiket: 'BU RESMİ SEÇİYORUM', tikla: () => { Y.adim = 0; yaziKaydet(4); adimCiz(); } });
       });
     };
-    const adimCiz = () => {
-      window.scrollTo(0, 0);
+    // Plandaki karakterler (asıl karakter + olayda ve zamanda geçenler). Plan değişince güncellenir; yazılanlar korunur.
+    const karakterler = () => {
+      const B = Y.betim = Y.betim || { karakterler: [], silinen: [], yer: '', zaman: '' }, p = Y.plan || {}, imza = [p.kahraman, p.olay, p.zaman].join('|');
+      if (B.imza !== imza) {
+        const adlar = window.HY_KARAKTER_BUL(p), eski = B.karakterler;
+        B.karakterler = [...adlar.filter(ad => !B.silinen.includes(ad)).map(ad => eski.find(x => x.ad === ad) || { ad, metin: '' }), ...eski.filter(x => !adlar.includes(x.ad) && (x.elle || (x.metin || '').trim()))];
+        if (!B.karakterler.length && adlar.length) B.karakterler = [{ ad: adlar[0], metin: '' }];
+        B.imza = imza;
+      }
+      return B.karakterler;
+    };
+    const adimCiz = yerinde => {
+      if (yerinde !== true) window.scrollTo(0, 0);
+      karakterler();
       if (Y.adim >= ek.adimlar.length) return birlestirCiz();
       const a = ek.adimlar[Y.adim];
       if (a.planOyun) return planCiz(a);
       const PL = Y.plan || {}, PU = (ek.adimlar.find(x => x.planOyun) || {}).unsurlar || [];
-      const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc((PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
-      const betim = a.betimle && PU.length ? `<div class="bt-izgara">${['kahraman', 'yer', 'zaman'].map(k => { const u = PU.find(x => x.k === k), b = a.betimle[k], v = (PL[k] || '').trim(); return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${u.ad}</b></div>
-          ${v ? `<button class="bt-deger" data-w="${esc(v)}">${esc(v)} <small>➕</small></button>` : ''}<p>${esc(b.soru)}</p>${yonergeHTML(b.soru, b.sv, true)}<div class="bt-sozler">${b.sozler.map(w => `<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`; }).join('')}</div>` : '';
+      const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc(u.k === 'kahraman' ? (karakterler().map(x => x.ad).join(', ') || '…') : (PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
+      const BT = a.betimle && PU.length ? Y.betim : null;
+      const deger = (v, h) => v ? `<button class="bt-deger" data-w="${esc(v)}" data-h="${h}">${esc(v)} <small>➕</small></button>` : '';
+      const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Buraya anlat…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
+      const betim = BT ? `<div class="bt-izgara">${['kahraman', 'yer', 'zaman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
+        return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${i + 1}. ${u.ad}</b></div><p>${esc(q.soru)}</p>${yonergeHTML(q.soru, q.sv, true)}${k === 'kahraman'
+          ? BT.karakterler.map((x, j) => `<div class="bt-kar"><div class="bt-ad">${deger(x.ad, 'k' + j)}${BT.karakterler.length > 1 ? `<button class="bt-sil" data-sil="${j}" title="Bu karakteri çıkar" aria-label="${esc(x.ad)} karakterini çıkar">✕</button>` : ''}</div>${kutu('k' + j, x.metin, x.ad)}</div>`).join('') + '<div class="bt-ekle"><input id="btAd" placeholder="Başka karakter…" aria-label="Başka karakterin adı"><button data-ekle>➕ Ekle</button></div>'
+          : deger((PL[k] || '').trim(), k) + kutu(k, BT[k], u.ad)}</div>`; }).join('')}</div>` : '';
       g.innerHTML = `${ust()}${serit}
         <div class="maskot-sira">${maskot('kalem')}<div class="balon"><ul class="soru-liste">${a.sorular.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
 </div></div>
         ${yonergeHTML(a.sorular.join(' '), a.sv)}
-        ${betim ? `<div class="bt-ust">🎨 ${BETIM[0]}</div>${yonergeHTML(...BETIM)}${betim}` : ''}
+        ${betim}
         ${a.baslaticilar.length ? `<div class="cipler">${a.baslaticilar.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
-        ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="Buraya yaz…">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
+        ${betim ? '<div class="bt-birlik"><b>🏠 Hikâyemin girişi</b><button class="ikon-btn" id="btBirles">🧩 Kutulardan yeniden birleştir</button></div>' : ''}
+        ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="${betim ? 'Kutulara yazdıkların burada birleşecek…' : 'Buraya yaz…'}">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>
         ${Y.adim > 0 ? '<button class="ikon-btn" id="geri" style="margin-top:8px">⬅ Önceki adım</button>' : ''}`;
       yonergeBagla(g);
@@ -1325,16 +1342,36 @@ const RENDER = {
         bar({ etiket: Y.adim === ek.adimlar.length - 1 ? 'HİKÂYEMİ BİRLEŞTİR' : 'SONRAKİ ADIM', aktif: yeter, tikla: () => { ses('dogru'); Y.adim++; yaziKaydet(4); adimCiz(); } });
       };
       const ekle = s => { const p = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, p) + s + ta.value.slice(p); ta.focus(); guncel(); };
-      g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => ekle((ta.value && !/\s$/.test(ta.value) ? ' ' : '') + c.dataset.b.replace(/…$/, ' ').replace(' … ', ' ')));
-      g.querySelectorAll('[data-w]').forEach(c => c.onclick = () => { ekle(c.dataset.w + ' '); konus(c.dataset.w); });
+      if (!BT) g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => ekle((ta.value && !/\s$/.test(ta.value) ? ' ' : '') + c.dataset.b.replace(/…$/, ' ').replace(' … ', ' ')));
       ta.oninput = guncel;
+      if (BT) {
+        // Kutular → giriş: önce zaman, sonra yer, sonra karakterler. Öğrencinin yazdığı hiç değiştirilmez, yalnızca yan yana konur.
+        const topla = () => [BT.zaman, BT.yer, ...BT.karakterler.map(x => x.metin)].map(x => (x || '').trim()).filter(Boolean).join(' ');
+        const kendi = () => !!ta.value.trim() && ta.value !== (BT.oto || '');   // öğrenci girişi elle düzeltti mi?
+        const dugme = () => { g.querySelector('#btBirles').style.display = topla() && kendi() ? '' : 'none'; };
+        const birles = () => { ta.value = BT.oto = topla(); guncel(); dugme(); };
+        const yazildi = t => { const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; if (kendi()) { yaziKaydet(4); dugme(); } else birles(); };
+        const boy = t => { t.style.height = 'auto'; t.style.height = Math.max(92, t.scrollHeight + 4) + 'px'; };
+        let son = g.querySelector('[data-bt=zaman]');
+        const kutuyaEkle = (t, m) => { const p = t.selectionStart ?? t.value.length, on = t.value.slice(0, p), x = (on && !/\s$/.test(on) ? ' ' : '') + m; t.value = on + x + t.value.slice(p); t.focus(); t.setSelectionRange(p + x.length, p + x.length); boy(t); yazildi(t); };
+        g.querySelectorAll('[data-bt]').forEach(t => { boy(t); t.onfocus = () => { son = t; }; t.oninput = () => { boy(t); yazildi(t); }; });
+        g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => kutuyaEkle(son, c.dataset.b.replace(/…$/, ' ')));
+        g.querySelectorAll('[data-w]').forEach(c => c.onclick = () => { kutuyaEkle(g.querySelector(`[data-bt="${c.dataset.h}"]`), c.dataset.w + ' '); konus(c.dataset.w); });
+        g.querySelectorAll('[data-sil]').forEach(c => c.onclick = () => { const x = BT.karakterler[+c.dataset.sil]; if ((x.metin || '').trim() && !confirm(`${x.ad} için yazdıkların kutudan silinsin mi?`)) return;
+          const elle = kendi(); BT.karakterler.splice(+c.dataset.sil, 1); BT.silinen.push(x.ad); if (!elle) birles(); yaziKaydet(4); adimCiz(true); });
+        const adG = g.querySelector('#btAd'), ekleK = () => { const ad = adG.value.trim(); if (!ad) return adG.focus(); BT.karakterler.push({ ad, metin: '', elle: true }); BT.silinen = BT.silinen.filter(x => x !== ad); yaziKaydet(4); adimCiz(true); g.querySelector(`[data-bt=k${BT.karakterler.length - 1}]`).focus(); };
+        g.querySelector('[data-ekle]').onclick = ekleK; adG.onkeydown = e => { if (e.key === 'Enter') ekleK(); };
+        ta.oninput = () => { guncel(); dugme(); };
+        g.querySelector('#btBirles').onclick = () => { if (confirm('Aşağıda elle yaptığın değişiklikler silinip kutulardaki yazıların yeniden birleştirilsin mi?')) birles(); };
+        dugme();
+      }
       const gb = g.querySelector('#geri'); if (gb) gb.onclick = () => { Y.adim--; adimCiz(); };
       guncel();
     };
     const planCiz = a => {
       const P = Y.plan = Y.plan || {}; let acik = null, yeni = null;
       const tamam = () => a.unsurlar.filter(u => (P[u.k] || '').trim().length > 1).length;
-      const ozet = () => [P.kahraman && `Hikâyemin kahramanı ${P.kahraman.trim()}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(x => x.trim()).join(', ')} geçiyor.`, P.olay && `Olay: ${P.olay.trim()}.`].filter(Boolean).join(' ');
+      const ozet = () => [P.kahraman && `Karakterler: ${P.kahraman.trim()}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(x => x.trim()).join(', ')} geçiyor.`, P.olay && `Olay: ${P.olay.trim()}.`].filter(Boolean).join(' ');
       const ciz = () => {
         const n = tamam(), hepsi = n === a.unsurlar.length;
         g.innerHTML = `${ust()}<div class="pl-ust"><div class="maskot-sira">${maskot(hepsi ? 'mutlu' : 'kalem', hepsi ? 'zipla' : '')}<div class="balon">${hepsi ? '🎉 ' + PLAN_OK[0] : PLAN_BAS[0]}</div></div>${yonergeHTML(...(hepsi ? PLAN_OK : PLAN_BAS))}

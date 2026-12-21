@@ -344,18 +344,19 @@ window.HY_ICERIK = {
               adimlar: [
                 { ad: 'Plan yap', ikon: '📝', anahtar: 'plan', planOyun: true, sorular: [], baslaticilar: [],
                   unsurlar: [
-                    { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', sv: 'Vem är huvudpersonen i berättelsen?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
+                    { k: 'kahraman', ad: 'Karakterler', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin karakterleri kimler?', sv: 'Vilka är karaktärerna i berättelsen?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
                     { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?', ornek: ['ormanda', 'okulda', 'parkta', 'denizin kenarında', 'evde', 'karlı bir dağda'] },
                     { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'bir gece', 'doğum gününde', 'yağmurlu bir günde', 'bayramda'] },
                     { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?', ornek: ['kayboldu', 'bir hazine buldu', 'yeni bir arkadaş edindi', 'bir yarışmaya katıldı', 'bir sorunla karşılaştı', 'gizli bir kapı buldu'] }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
-                  sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'], sv: 'Vem är din huvudperson? Hur är hen? Var och när utspelar sig berättelsen?',
+                  sorular: ['Karakterlerini, yeri ve zamanı anlat!', 'Her kutuya kendi cümlelerini yaz.', 'Ben yazdıklarını aşağıda birleştirip girişini hazırlarım.'],
+                  sv: 'Berätta om dina karaktärer, platsen och tiden! Skriv egna meningar i varje ruta. Jag sätter ihop dem här nedanför till din inledning.',
                   baslaticilar: ['Bir gün…', 'Bir zamanlar…'],
                   betimle: {
-                    kahraman: { soru: 'Nasıl görünüyor? Nasıl biri?', sv: 'Hur ser huvudpersonen ut? Hur är hen som person?', sozler: ['uzun boylu', 'kısa boylu', 'kıvırcık saçlı', 'kocaman gözlü', 'gülümseyen', 'meraklı', 'cesur', 'neşeli', 'utangaç', 'yardımsever'] },
-                    yer: { soru: 'Orada neler var? Neler görülüyor, duyuluyor?', sv: 'Vad finns där? Vad kan man se och höra?', sozler: ['yemyeşil', 'karla kaplı', 'kocaman', 'sessiz', 'kalabalık', 'rengârenk', 'kuş sesleriyle dolu', 'uzak'] },
-                    zaman: { soru: 'Hava nasıldı? Ortalık nasıldı?', sv: 'Hur var vädret? Hur såg det ut runt omkring?', sozler: ['güneşli', 'soğuk', 'sıcak', 'karanlık', 'rüzgârlı', 'yağmurlu', 'sakin', 'aydınlık'] }
+                    kahraman: { soru: 'Karakteri ya da karakterleri tarif et. Ne tür özellikleri var?', sv: 'Beskriv karaktären eller karaktärerna. Vilka egenskaper har de?' },
+                    yer: { soru: 'Hikâyenin geçtiği yeri tarif et. Nasıl bir yer?', sv: 'Beskriv platsen där berättelsen utspelar sig. Hurdan är platsen?' },
+                    zaman: { soru: 'Hikâyenin geçtiği zamanla ilgili detaylı bilgi ver.', sv: 'Berätta i detalj om tiden då berättelsen utspelar sig.' }
                   } },
                 { ad: 'Gelişme', ikon: '🌋', anahtar: 'dugum',
                   sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'], sv: 'Vad hände med din huvudperson? Vad kände hen?',
