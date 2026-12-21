@@ -283,6 +283,17 @@ window.HY_ICERIK = {
                 { id: 'sincap', ad: 'Ormandaki küçük sincap', emoji: '🐿️' }
               ],
               adimlar: [
+                { ad: 'Plan yap', ikon: '📝', plan: true,
+                  unsurlar: [
+                    { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', sv: 'Vem är huvudpersonen i berättelsen?',
+                      secenekler: { kar: ['Pamuk adında küçük bir kar tanesi', 'meraklı bir kar tanesi'], kus: ['Cik adında küçük bir kuş', 'uçmayı bilmeyen yavru bir kuş'], sincap: ['Fındık adında küçük bir sincap', 'çalışmayı sevmeyen bir sincap'] } },
+                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?',
+                      secenekler: { kar: ['karlı bir dağda', 'yüksek bir dağın tepesinde'], kus: ['yüksek bir ağaçta', 'ağaçtaki küçük bir yuvada'], sincap: ['büyük bir ormanda', 'ormandaki bir ağaçta'] } },
+                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?',
+                      secenekler: { kar: ['uzun yıllar önce', 'soğuk bir kış günü'], kus: ['uzun yıllar önce', 'fırtınalı bir günde'], sincap: ['uzun yıllar önce', 'karlı bir kış günü'] } },
+                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?',
+                      secenekler: { kar: ['Rüzgâr onu uzaklara savuracak.', 'Yolunu kaybedecek.'], kus: ['Büyük bir fırtına çıkacak.', 'Yuvası düşmek üzere olacak.'], sincap: ['Kar yağacak ve yiyecek bulamayacak.', 'Kışın aç kalacak.'] } }
+                  ] },
                 { ad: 'Giriş', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
                   baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
                   secenekler: {

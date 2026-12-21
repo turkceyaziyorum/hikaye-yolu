@@ -1220,15 +1220,47 @@ const RENDER = {
 
   // ── 3. aşama: Kalemi ile birlikte yazma ──
   rehberliYazma(g, ek) {
-    const R = { karakter: null, adim: 0, secim: {}, kendi: {} };
+    const R = { karakter: null, adim: 0, secim: {}, kendi: {}, plan: {} };
+    const planAdim = ek.adimlar.find(a => a.plan);
     const metinAl = () => {
       const ad = i => [...(R.secim[i] || []), (R.kendi[i] || '').trim()].filter(Boolean).join(' ');
       const bIdx = ek.adimlar.findIndex(a => a.baslik);
       const govde = ek.adimlar.map((a, i) => (a.plan || a.baslik || a.gozdenGecir) ? '' : ad(i)).filter(Boolean).join('\n\n');
-      return { baslik: ad(bIdx), govde, plan: ad(ek.adimlar.findIndex(a => a.plan)) };
+      return { baslik: ad(bIdx), govde, plan: planOzet(), planKart: R.plan };
     };
     const ust = () => `<div class="taslak-adimlar">${ek.adimlar.map((a, i) => `<span class="ta ${i === R.adim ? 'aktif' : i < R.adim ? 'bitti' : ''}">${a.ikon} ${esc(a.ad)}</span>`).join('')}</div>`;
+    // Dolan plan kartları sonraki adımlarda da üstte görünür (bireysel yazmadaki gibi).
+    const serit = () => planAdim ? `<div class="pl-serit">${planAdim.unsurlar.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc((R.plan[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
     const onizleme = () => { const m = metinAl(); return m.govde || m.baslik ? `<div class="hikaye-onizleme">${m.baslik ? `<h4>${esc(m.baslik)}</h4>` : ''}${esc(m.govde)}</div>` : ''; };
+    const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return [P.kahraman && `Hikâyemizin kahramanı ${n(P.kahraman)}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(n).join(', ')} geçiyor.`, P.olay && `Olay: ${n(P.olay)}.`].filter(Boolean).join(' '); };
+    // Plan: dört kart. Her kartta kahramana uygun iki öneri var; çocuk birini seçer ya da kendisi yazar.
+    const planSec = () => {
+      const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartın hepsini doldur.', 'Nu planerar vi vår berättelse tillsammans! Fyll i alla fyra korten.'];
+      const OK = ['Harika! Planımız hazır. Şimdi hikâyemizi yazmaya başlayalım.', 'Toppen! Vår plan är klar. Nu börjar vi skriva vår berättelse.'];
+      const U = planAdim.unsurlar, P = R.plan, dolu = u => (P[u.k] || '').trim().length > 1; let acik = null, yeni = null;
+      const ciz = () => {
+        const n = U.filter(dolu).length, hepsi = n === U.length, u = U.find(x => x.k === acik), sec = u && u.secenekler[R.karakter];
+        g.innerHTML = `${ust()}<div class="pl-ust"><div class="maskot-sira">${maskot(hepsi ? 'mutlu' : 'kalem', hepsi ? 'zipla' : '')}<div class="balon">${hepsi ? '🎉 ' + OK[0] : BAS[0]}</div></div>${yonergeHTML(...(hepsi ? OK : BAS))}
+          <div class="pl-yildiz">${U.map((x, i) => `<span class="${i < n ? 'dolu' : ''}">⭐</span>`).join('')}</div></div>
+          <div class="pl-izgara">${U.map(x => `<button class="pl-kart ${dolu(x) ? 'bitti' : ''} ${yeni === x.k ? 'yeni' : ''} ${acik === x.k ? 'acik' : ''}" data-k="${x.k}" style="--r:${x.renk}"><span class="pl-ikon">${x.ikon}</span><b>${x.ad}</b><span class="pl-deger">${dolu(x) ? esc(P[x.k].trim()) : 'Dokun ve seç'}</span>${dolu(x) ? '<span class="pl-tik">✓</span>' : ''}</button>`).join('')}</div>
+          ${u ? `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML([u.soru, ...sec.map(x => x.replace(/\.$/, '') + '.')].join(' '), u.sv, true)}
+            <div class="secenekler">${sec.map((x, i) => `<button class="secenek ${P[u.k] === x ? 'secili' : ''}" data-i="${i}">${esc(x)}</button>`).join('')}</div>
+            <input class="metin-gir" id="plGir" placeholder="İstersen kendin yaz…" value="${esc(sec.includes(P[u.k]) ? '' : P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>` : ''}
+          ${n ? `<div class="pl-ozet">📝 ${esc(planOzet())}</div>` : ''}`;
+        yonergeBagla(g);
+        g.querySelectorAll('.pl-kart').forEach(b => b.onclick = () => { yeni = null; acik = acik === b.dataset.k ? null : b.dataset.k; ses('tik'); sustur(); ciz(); if (acik) { konus(U.find(x => x.k === acik).soru); g.querySelector('.pl-panel').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+        if (u) {
+          const gir = g.querySelector('#plGir');
+          const kapat = v => { if (v.trim().length > 1) { P[u.k] = v; ses('dogru'); yeni = u.k; const sira = U.find(x => !dolu(x)); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+          g.querySelectorAll('.secenek').forEach(b => b.onclick = () => kapat(sec[+b.dataset.i]));
+          gir.oninput = () => { P[u.k] = gir.value; };
+          gir.onkeydown = e => { if (e.key === 'Enter') kapat(gir.value); };
+          g.querySelector('#plTamam').onclick = () => kapat(gir.value.trim() ? gir.value : P[u.k] || '');
+        }
+        bar({ etiket: hepsi ? 'YAZMAYA BAŞLA ✏️' : `${n} / ${U.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); sustur(); R.adim++; adimCiz(); window.scrollTo(0, 0); } });
+      };
+      ciz(); if (!U.every(dolu)) konus(BAS[0]);
+    };
     const karakterSec = () => {
       g.innerHTML = `<h3>Birlikte yazalım!</h3><div class="maskot-sira">${maskot('kalem', 'zipla')}<div class="balon">Merhaba yazar arkadaşım! Bugün birlikte bir hikâye yazacağız. Önce kahramanımızı seç.</div></div>
         <div class="secenekler">${ek.karakterler.map(k => `<button class="resim-kart" data-k="${k.id}"><div class="sahne">${k.emoji}</div><h4>${esc(k.ad)}</h4></button>`).join('')}</div>`;
@@ -1241,9 +1273,10 @@ const RENDER = {
     const adimCiz = () => {
       const a = ek.adimlar[R.adim];
       if (a.gozdenGecir) return gozdenGecir();
-      const sec = a.secenekler[R.karakter] || a.secenekler.hepsi; const tek = a.plan || a.baslik;
+      if (a.plan) return planSec();
+      const sec = a.secenekler[R.karakter] || a.secenekler.hepsi; const tek = a.baslik;
       R.secim[R.adim] = R.secim[R.adim] || [];
-      g.innerHTML = `${ust()}<div class="maskot-sira">${maskot('kalem')}<div class="balon">${esc(a.soru)}</div></div>
+      g.innerHTML = `${ust()}${serit()}<div class="maskot-sira">${maskot('kalem')}<div class="balon">${esc(a.soru)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
         <p class="yonerge">${tek ? 'Birini seç.' : 'Beğendiğin cümlelere dokun. İstersen kendi cümleni de ekle.'}</p>
         <div class="secenekler">${sec.map((s, i) => `<button class="secenek ${R.secim[R.adim].includes(s) ? 'secili' : ''}" data-i="${i}">${esc(s)}</button>`).join('')}</div>
