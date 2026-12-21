@@ -1275,7 +1275,7 @@ const RENDER = {
                     gir.onkeydown = e => { if (e.key === 'Enter' && gir.value.trim()) kapat(gir.value); };
           g.querySelector('#plTamam').onclick = () => gir.value.trim() ? kapat(gir.value) : kapat(P[u.k] || '', u.k === 'kahraman' ? R.karakter : undefined);
         }
-        bar({ etiket: hepsi ? 'YAZMAYA BAŞLA ✏️' : `${n} / ${U.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); sustur(); R.adim++; adimCiz(); window.scrollTo(0, 0); } });
+        bar({ etiket: hepsi ? 'YAZMAYA BAŞLAYALIM ✏️' : `${n} / ${U.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); sustur(); R.adim++; adimCiz(); window.scrollTo(0, 0); } });
       };
       ciz(); if (!U.every(dolu)) konus(BAS[0]);
     };

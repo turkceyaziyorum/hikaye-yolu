@@ -296,7 +296,7 @@ window.HY_ICERIK = {
                       secenekler: { korsan: ['Bir hazine haritası bulacak.', 'Kayıp bir adayı arayacak.', 'Büyük bir fırtınaya yakalanacak.'], kiz: ['Bir köpek sahiplenecek.', 'Hayalindeki bisikleti alacak.', 'Babaannesi ziyarete gelecek.'], cocuk: ['Ayağı kayıp düşecek.', 'Arkadaşı onu itecek.', 'Bir çukura düşecek.'], hepsi: ['Yolunu kaybedecek.', 'Yeni bir arkadaş bulacak.', 'Bir sürprizle karşılaşacak.'] } }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', soru: 'Kahramanımız kim, nerede yaşıyor? İlk cümlemizi seçelim.',
-                  baslatici: ['Bir gün…', 'Bir zamanlar…', 'Bir varmış, bir yokmuş…'],
+                  baslatici: ['Bir gün…', 'Bir zamanlar…', 'Günlerden bir gün…'],
                   secenekler: { korsan: ['Bir zamanlar {yer} Kaptan Kara Sakal adında neşeli bir korsan yaşarmış.', '{Zaman} Kaptan dürbünüyle denizi seyredermiş.', 'Kocaman bir sakalı ve tek gözünde siyah bir bandı varmış.'], kiz: ['Bir zamanlar Ela adında neşeli bir kız varmış.', '{Zaman} Ela {yer} oyun oynuyormuş.', 'Ela’nın örgülü saçları ve sarı bir elbisesi varmış.'], cocuk: ['Bir zamanlar Can adında küçük bir çocuk varmış.', '{Zaman} Can {yer} futbol oynuyormuş.', 'Can’ın en sevdiği oyuncak, siyah beyaz topuymuş.'] } },
                 { ad: 'Gelişme', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.',
                   baslatici: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'],
