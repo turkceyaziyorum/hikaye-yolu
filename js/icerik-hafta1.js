@@ -321,8 +321,13 @@ window.HY_ICERIK = {
                     kiz: ['Sonunda kız cesareti ve aklı sayesinde bu sorunun üstesinden gelmiş.', 'Sonunda her şey yoluna girmiş ve kız evine mutlu bir şekilde dönmüş.', 'Sonunda kız bu olaydan çok önemli bir ders almış ve bunu hiç unutmamış.'],
                     cocuk: ['Sonunda çocuk cesareti ve aklı sayesinde bu sorunun üstesinden gelmiş.', 'Sonunda her şey yoluna girmiş ve çocuk evine mutlu bir şekilde dönmüş.', 'Sonunda çocuk bu olaydan çok önemli bir ders almış ve bunu hiç unutmamış.']
                   } },
-                { ad: 'Başlık', ikon: '🏷️', soru: 'Hikâyemize bir başlık seçelim.',
-                  secenekler: { korsan: { olay: [['{ad’ın} Hazinesi', 'Gizemli Harita'], ['Kayıp Ada', 'Martının Gösterdiği Yol'], ['Büyük Fırtına', '{ad} ve Tayfaları']] }, kiz: { olay: [['{ad’ın} Yeni Arkadaşı', 'Barınaktaki Köpek'], ['Hayalimdeki Bisiklet', '{ad’ın} Kumbarası'], ['Babaannem Geldi', '{ad’ın} Sürprizi']] }, cocuk: { olay: [['{ad’ın} Dizi', 'Kayan Ayak'], ['Özür Dileyen Arkadaş', 'Barışan Dostlar'], ['Çukurdaki {ad}', 'Yardımsever Arkadaşlar']] } }, baslik: true },
+                // Başlık: ya üç öneriden biri seçilir ya da öğrenci kendisi yazar; ikisi birlikte olmaz.
+                { ad: 'Başlık', ikon: '🏷️', soru: 'Hikâyemize bir başlık seçelim.', baslik: true, yaDa: true,
+                  secenekler: {
+                    korsan: ['{ad’ın} Büyük Macerası', 'Denizlerin Cesur Kaptanı', 'Gizemli Yolculuk'],
+                    kiz: ['{ad’ın} Unutulmaz Günü', 'Büyük Sürpriz', 'Mutluluğun Sırrı'],
+                    cocuk: ['{ad’ın} Zor Günü', 'Cesur Çocuk', 'Gerçek Arkadaşlar']
+                  } },
                 { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true,
                   sorular: ['Giriş bölümünde kahraman, yer ve zaman hakkında bilgi verildi mi?', 'Gelişme bölümünde bir sorun ortaya çıktı mı?', 'Sonuç bölümünde sorun çözüldü mü?', 'Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
               ] }

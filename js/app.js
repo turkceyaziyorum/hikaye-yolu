@@ -1297,9 +1297,9 @@ const RENDER = {
       if (kb && !(R.kendi[R.adim] || '').trim()) R.kendi[R.adim] = kb + ' ';
       g.innerHTML = `${ust()}${serit()}<div class="maskot-sira">${maskot('kalem')}<div class="balon">${esc(a.soru)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button></div>
-        <p class="yonerge">${!sec.length ? 'Cümleni kendin yaz.' : a.secimSerbest && zor ? 'İstersen bir cümle seç. Sonra aşağıya kendi cümleni mutlaka yaz.' : kb ? 'Bir cümle seç. Sonra aşağıya kendi cümleni yaz.' : tek ? 'Birini seç.' : 'Beğendiğin cümlelere dokun. İstersen kendi cümleni de ekle.'}</p>
+        <p class="yonerge">${!sec.length ? 'Cümleni kendin yaz.' : a.yaDa && sec.length ? 'Bir başlık seç ya da kendi başlığını yaz.' : a.secimSerbest && zor ? 'İstersen bir cümle seç. Sonra aşağıya kendi cümleni mutlaka yaz.' : kb ? 'Bir cümle seç. Sonra aşağıya kendi cümleni yaz.' : tek ? 'Birini seç.' : 'Beğendiğin cümlelere dokun. İstersen kendi cümleni de ekle.'}</p>
         <div class="secenekler">${sec.map((s, i) => `<button class="secenek ${R.secim[R.adim].includes(s) ? 'secili' : ''}" data-i="${i}">${esc(s)}</button>`).join('')}</div>
-        <p class="yonerge" style="margin-top:16px">${kb ? `✏️ Şimdi sen yaz: “${esc(kb)}…” diye başlayan bir cümle kur.` : zor ? '✏️ Şimdi sen yaz: kendi cümleni kur.' : sec.length ? '✏️ Kendi cümlen (isteğe bağlı):' : '✏️ Kendi cümlen:'}</p>
+        <p class="yonerge" style="margin-top:16px">${kb ? `✏️ Şimdi sen yaz: “${esc(kb)}…” diye başlayan bir cümle kur.` : zor ? '✏️ Şimdi sen yaz: kendi cümleni kur.' : a.yaDa && sec.length ? '✏️ Ya da kendi başlığını yaz:' : sec.length ? '✏️ Kendi cümlen (isteğe bağlı):' : '✏️ Kendi cümlen:'}</p>
         ${a.baslatici ? `<div class="cipler">${a.baslatici.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
         <textarea id="kendi" placeholder="Buraya yazabilirsin…" style="min-height:80px">${esc(R.kendi[R.adim] || '')}</textarea>
         <div id="oniz">${onizleme()}</div>`;
@@ -1313,10 +1313,12 @@ const RENDER = {
       g.querySelectorAll('.secenek').forEach(b => b.onclick = () => {
         const s = sec[+b.dataset.i]; let l = R.secim[R.adim];
         if (tek) l = l.includes(s) ? [] : [s]; else l = l.includes(s) ? l.filter(x => x !== s) : sec.filter(x => x === s || l.includes(x));
+        if (a.yaDa && l.length) { R.kendi[R.adim] = ''; ta.value = ''; }
         R.secim[R.adim] = l; g.querySelectorAll('.secenek').forEach(x => x.classList.toggle('secili', l.includes(sec[+x.dataset.i]))); ses('tik'); guncel();
       });
       const ta = g.querySelector('#kendi');
-      ta.oninput = () => { R.kendi[R.adim] = ta.value; guncel(); };
+      // Başlıkta öneri ile kendi yazdığı birlikte olmaz: yazmaya başlayınca seçim kalkar.
+      ta.oninput = () => { R.kendi[R.adim] = ta.value; if (a.yaDa && ta.value.trim() && R.secim[R.adim].length) { R.secim[R.adim] = []; g.querySelectorAll('.secenek').forEach(x => x.classList.remove('secili')); } guncel(); };
       g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => { ta.value = (ta.value.trim() + ' ' + c.dataset.b.replace('…', ' ')).trim() + ' '; ta.focus(); R.kendi[R.adim] = ta.value; guncel(); });
       guncel();
     };
