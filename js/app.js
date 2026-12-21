@@ -1317,21 +1317,16 @@ const RENDER = {
       const PL = Y.plan || {}, PU = (ek.adimlar.find(x => x.planOyun) || {}).unsurlar || [];
       const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc(u.k === 'kahraman' ? (karakterler().map(x => x.ad).join(', ') || '…') : (PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
       const BT = a.betimle && PU.length ? Y.betim : null;
-      const topla = () => [BT.zaman, BT.yer, ...BT.karakterler.map(x => x.metin)].map(x => (x || '').trim()).filter(Boolean).join(' ');
       if (BT) {
-        // Zaman kutusunun ilk cümlesi plandan hazır gelir ("bir yaz sabahı" → "Bir yaz sabahıydı."). Hazır cümle BT.ilk'te ayrıca saklanır.
-        const ilk = window.HY_ZAMAN_CUMLE(PL.zaman), eski = BT.ilk || '', z = BT.zaman || '';
-        if (ilk && ilk !== eski) {
-          const otoydu = !(Y.adimlar[a.anahtar] || '').trim() || Y.adimlar[a.anahtar] === BT.oto, kucuk = x => x.trim().toLocaleLowerCase('tr');
-          if (eski && z.startsWith(eski)) BT.zaman = ilk + z.slice(eski.length);
-          else if (!eski && !kucuk(z).startsWith(kucuk(PL.zaman))) BT.zaman = ilk + ' ' + z;
-          BT.ilk = ilk;
-          if (otoydu) Y.adimlar[a.anahtar] = BT.oto = topla();
-          yaziKaydet(4);
-        }
+        // Girişin ilk cümlesi plandaki zamandan hazır gelir ("bir yaz sabahı" → "Bir yaz sabahıydı."), devamını öğrenci yazar.
+        // Hazır cümle BT.ilk'te, öğrencinin notları kutularda, kendi yazdığı giriş adimlar.serim'de ayrı ayrı saklanır.
+        const ilk = window.HY_ZAMAN_CUMLE(PL.zaman), eski = BT.ilk || '', yazi = Y.adimlar[a.anahtar] || '';
+        if (!BT.notlar) { if (eski && (BT.zaman || '').startsWith(eski)) BT.zaman = BT.zaman.slice(eski.length).trim(); BT.notlar = 1; }
+        if (ilk && !eski && !yazi.trim()) { Y.adimlar[a.anahtar] = ilk + ' '; BT.ilk = ilk; }
+        else if (ilk && eski && ilk !== eski && yazi.startsWith(eski)) { Y.adimlar[a.anahtar] = ilk + yazi.slice(eski.length); BT.ilk = ilk; }
       }
       const deger = v => v ? `<div class="bt-deger">${esc(v)}</div>` : '';
-      const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Buraya anlat…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
+      const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Kısa notlar yaz…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
       const betim = BT ? `<div class="bt-izgara">${['zaman', 'yer', 'kahraman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
         return `<div class="bt-kart" style="--r:${u.renk}"><div class="bt-bas"><i>${u.ikon}</i><b>${i + 1}. ${u.ad}</b></div><p class="bt-soru">${esc(q.soru)}</p>${yonergeHTML(q.soru, q.sv, true)}${k === 'kahraman'
           ? BT.karakterler.map((x, j) => `<div class="bt-kar"><div class="bt-ad">${deger(x.ad)}${BT.karakterler.length > 1 ? `<button class="bt-sil" data-sil="${j}" title="Bu karakteri çıkar" aria-label="${esc(x.ad)} karakterini çıkar">✕</button>` : ''}</div>${kutu('k' + j, x.metin, x.ad)}</div>`).join('') + '<div class="bt-ekle"><input id="btAd" placeholder="Başka karakter…" aria-label="Başka karakterin adı"><button data-ekle>➕ Ekle</button></div>'
@@ -1342,9 +1337,12 @@ const RENDER = {
         ${yonergeHTML(a.sorular.join(' '), a.sv)}
         ${betim}
         ${a.baslaticilar.length ? `<div class="pl-ipucu"><b>💡 İpucu</b>${a.baslaticilar.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
-        ${betim ? '<div class="bt-birlik"><b>🏠 Hikâyemin girişi</b><button class="ikon-btn" id="btBirles">🧩 Kutulardan yeniden birleştir</button></div>' : ''}
-        ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="${betim ? 'Kutulara yazdıkların burada birleşecek…' : 'Buraya yaz…'}">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
+        ${betim ? `<div class="gy"><h3>🏠 Hikâyemin girişi</h3><p class="gy-soru">${esc(a.yaz.metin)}</p>${yonergeHTML(a.yaz.metin, a.yaz.sv, true)}
+          <div class="gy-not" id="gyNot"></div>
+          <div class="pl-ipucu gy-bag"><b>💡 Cümlelerini bağlamak için ipuçları</b>${a.yaz.baglar.map(([ad, l]) => `<div><i>${esc(ad)}</i>${l.map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>` : ''}
+        ${a.tekSatir ? `<input class="metin-gir" id="ta" placeholder="Başlığın…" value="${esc(Y.adimlar[a.anahtar] || '')}">` : `<textarea id="ta" placeholder="${betim ? 'Girişini buraya yaz…' : 'Buraya yaz…'}">${esc(Y.adimlar[a.anahtar] || '')}</textarea>`}
         <div class="sayac" id="sayac"></div>
+        ${betim ? `<div class="gy-kontrol"><b>✅ ${esc(a.yaz.kontrolBas)}</b>${yonergeHTML([a.yaz.kontrolBas, ...a.yaz.kontrol].join(' '), a.yaz.kontrolSv, true)}${a.yaz.kontrol.map((x, i) => `<label><input type="checkbox" data-kon="${i}" ${(BT.kontrol || [])[i] ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>` : ''}
         ${Y.adim > 0 ? '<button class="ikon-btn" id="geri" style="margin-top:8px">⬅ Önceki adım</button>' : ''}`;
       yonergeBagla(g);
       const ta = g.querySelector('#ta');
@@ -1356,20 +1354,21 @@ const RENDER = {
       };
       ta.oninput = guncel;
       if (BT) {
-        // Kutular → giriş: önce zaman, sonra yer, sonra karakterler. Öğrencinin yazdığı hiç değiştirilmez, yalnızca yan yana konur.
-        const kendi = () => !!ta.value.trim() && ta.value !== (BT.oto || '');   // öğrenci girişi elle düzeltti mi?
-        const dugme = () => { g.querySelector('#btBirles').style.display = topla() && kendi() ? '' : 'none'; };
-        const birles = () => { ta.value = BT.oto = topla(); guncel(); dugme(); };
-        const yazildi = t => { const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; if (kendi()) { yaziKaydet(4); dugme(); } else birles(); };
-        const boy = t => { t.style.height = 'auto'; t.style.height = Math.max(150, t.scrollHeight + 4) + 'px'; };
-        g.querySelectorAll('[data-bt]').forEach(t => { boy(t); t.oninput = () => { boy(t); yazildi(t); }; });
-        g.querySelectorAll('[data-sil]').forEach(c => c.onclick = () => { const x = BT.karakterler[+c.dataset.sil]; if ((x.metin || '').trim() && !confirm(`${x.ad} için yazdıkların kutudan silinsin mi?`)) return;
-          const elle = kendi(); BT.karakterler.splice(+c.dataset.sil, 1); BT.silinen.push(x.ad); if (!elle) birles(); yaziKaydet(4); adimCiz(true); });
+        // Kutular yalnızca nottur; giriş metnini öğrenci kendisi yazar. Notlar yazarken gözünün önünde dursun diye üstte gösterilir.
+        const notlar = () => {
+          const sat = (k, ad, v) => { const u = PU.find(x => x.k === k); return (v || '').trim() ? `<div style="--r:${u.renk}"><i>${u.ikon}</i><p><b>${esc(ad)}:</b> ${esc(v.trim())}</p></div>` : ''; };
+          const h = sat('zaman', 'Zaman', BT.zaman) + sat('yer', 'Yer', BT.yer) + BT.karakterler.map(x => sat('kahraman', x.ad, x.metin)).join('');
+          g.querySelector('#gyNot').innerHTML = `<b>📝 Notlarım</b>${h || '<p>Yukarıdaki kutulara yazdığın notlar burada görünecek.</p>'}`;
+        };
+        const boy = (t, en) => { t.style.height = 'auto'; t.style.height = Math.max(en, t.scrollHeight + 4) + 'px'; };
+        g.querySelectorAll('[data-bt]').forEach(t => { boy(t, 150); t.oninput = () => { boy(t, 150); const h = t.dataset.bt; if (h[0] === 'k') BT.karakterler[+h.slice(1)].metin = t.value; else BT[h] = t.value; yaziKaydet(4); notlar(); }; });
+        g.querySelectorAll('[data-sil]').forEach(c => c.onclick = () => { const x = BT.karakterler[+c.dataset.sil]; if ((x.metin || '').trim() && !confirm(`${x.ad} için yazdığın notlar silinsin mi?`)) return;
+          BT.karakterler.splice(+c.dataset.sil, 1); BT.silinen.push(x.ad); yaziKaydet(4); adimCiz(true); });
+        g.querySelectorAll('[data-kon]').forEach(c => c.onchange = () => { BT.kontrol = BT.kontrol || []; BT.kontrol[+c.dataset.kon] = c.checked; if (c.checked) ses('tik'); yaziKaydet(4); });
         const adG = g.querySelector('#btAd'), ekleK = () => { const ad = adG.value.trim(); if (!ad) return adG.focus(); BT.karakterler.push({ ad, metin: '', elle: true }); BT.silinen = BT.silinen.filter(x => x !== ad); yaziKaydet(4); adimCiz(true); g.querySelector(`[data-bt=k${BT.karakterler.length - 1}]`).focus(); };
         g.querySelector('[data-ekle]').onclick = ekleK; adG.onkeydown = e => { if (e.key === 'Enter') ekleK(); };
-        ta.oninput = () => { guncel(); dugme(); };
-        g.querySelector('#btBirles').onclick = () => { if (confirm('Aşağıda elle yaptığın değişiklikler silinip kutulardaki yazıların yeniden birleştirilsin mi?')) birles(); };
-        dugme();
+        boy(ta, 220); ta.oninput = () => { boy(ta, 220); guncel(); };
+        notlar();
       }
       const gb = g.querySelector('#geri'); if (gb) gb.onclick = () => { Y.adim--; adimCiz(); };
       guncel();
