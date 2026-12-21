@@ -391,10 +391,10 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'kontrolListesi',
               bolumler: [
-                { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Girişte kahramanımı, yeri ve zamanı tanıttım.', 'Gelişmede kahramanımın başına gelen sorunu anlattım.', 'Sonuçta sorunun nasıl çözüldüğünü anlattım.', 'Hikâyem seçtiğim resme uygun.'] },
-                { ad: 'Anlam bütünlüğü', maddeler: ['Olayları sırasıyla anlattım.', 'Sıralama sözcükleri kullandım (önce, sonra, bir gün, sonunda…).', 'Hikâyemi baştan sona bir kez daha okudum.'] },
+                { ad: 'Hikâyenin yapısı', maddeler: ['Hikâyemin bir başlığı var.', 'Giriş bölümünde kahramanımı, yeri ve zamanı tanıttım.', 'Gelişme bölümünde kahramanımın yaşadığı olayları anlattım.', 'Sonuç bölümünde sorunun nasıl çözüldüğünü anlattım.'] },
+                { ad: 'Anlam bütünlüğü', maddeler: ['Olayları sırasıyla anlattım.', 'Sıralama sözcükleri kullandım (önce, sonra, bir gün, sonunda…).'] },
                 { ad: 'Yazım ve noktalama', maddeler: ['Cümlelerime büyük harfle başladım.', 'Kişi ve yer adlarını büyük harfle yazdım.', 'Cümlelerimin sonuna nokta, soru işareti ya da ünlem koydum.', 'Konuşma cümlelerini tırnak içinde yazdım.', 'Türkçe harfleri (ç, ğ, ı, İ, ö, ş, ü) doğru kullandım.'] },
-                { ad: 'Sözcük, görsel ve ses', maddeler: ['Hikâyeme resmimi ekledim.', 'Hikâyemi sesli okuyup dinledim.'] }
+                { ad: 'Sözcük, görsel ve ses', maddeler: ['Hikâyenin konusuna uygun görseller seçtim.', 'Hikâyeye sesli okuma ekledim.'] }
               ],
               tamamla: ['Hikâyemde en çok beğendiğim bölüm … çünkü …', 'Bir dahaki hikâyemde … daha iyi yapmak istiyorum.'] }
           ]
