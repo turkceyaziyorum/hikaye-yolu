@@ -217,9 +217,9 @@ function tasarla() {
   const L = H.katlar(K), q = L.find(x => x.ad === KSEK) || L[0]; KSEK = q.ad;
   const renkler = q.renk ? `<div class="kren">${q.renk[1].map(r => `<button class="${K[q.renk[0]] === r ? 'sec' : ''}" style="background:${r}" data-r="${r}" aria-label="renk"></button>`).join('')}<label title="Başka renk seç"><input type="color" value="${K[q.renk[0]]}"></label></div>` : '';
   P.innerHTML = `<div class="kust"><div class="konz">${H.svg(K)}</div><div class="kkat">${L.map(x => `<button class="${x.ad === KSEK ? 'sec' : ''}" data-q="${x.ad}"><i>${x.ikon}</i>${x.ad}</button>`).join('')}</div></div>
-    <div class="ksec"><div class="bas">${q.ikon} ${q.ad}</div>${q.sec ? `<div class="kizg ${q.kutu.endsWith(' 380') ? 'boy' : ''}">${q.sec.map(([v, a]) => `<button class="${K[q.a] === v ? 'sec' : ''}" data-v="${v}">${H.kucukResim(K, q, v)}<small>${a}</small></button>`).join('')}</div>` : ''}${renkler}</div>
     <div class="kalt"><button data-is="don">↩ Kız / Erkek</button><button data-is="ras">🎲 Şaşırt beni</button></div>
-    <button class="btn" id="kaydetK" style="width:100%">✔ Bitti, sayfaya ekle</button>${eskiler}`;
+    <button class="btn" id="kaydetK" style="width:100%;margin-bottom:10px">✔ Bitti, sayfaya ekle</button>
+    <div class="ksec"><div class="bas">${q.ikon} ${q.ad}</div>${q.sec ? `<div class="kizg ${q.kutu.endsWith(' 380') ? 'boy' : ''}">${q.sec.map(([v, a]) => `<button class="${K[q.a] === v ? 'sec' : ''}" data-v="${v}">${H.kucukResim(K, q, v)}<small>${a}</small></button>`).join('')}</div>` : ''}${renkler}</div>${eskiler}`;
   P.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { KSEK = b.dataset.q; tasarla(); });
   P.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
     K[q.a] = b.dataset.v;

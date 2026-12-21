@@ -77,3 +77,4 @@
 .hk .kren button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #d8cfba; cursor: pointer; padding: 0; } .hk .kren button.sec { border-color: #fff; box-shadow: 0 0 0 3px #1e3a34; }
 .hk .kren label { width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(red, #ff0, #0f0, #0ff, #00f, #f0f, red); cursor: pointer; display: block; overflow: hidden; box-shadow: inset 0 0 0 9px transparent; } .hk .kren input { opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .hk .kalt { display: flex; gap: 8px; margin: 10px 0; } .hk .kalt button { flex: 1; border: 2px solid #e3dccd; border-radius: 12px; background: #fff; padding: 8px 4px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+.hk .duzen > .kart { height: auto; min-height: 0; align-self: start; min-width: 0; }
