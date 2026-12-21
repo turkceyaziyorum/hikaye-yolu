@@ -24,7 +24,7 @@ function kaydetYerel() {
   localStorage.setItem(LS('yazilar'), JSON.stringify(S.yazilar));
 }
 // Sıfırlanan deneme: bu andan önce bitirilmiş 4. aşama yazıları cihazdan ya da eski bir sekmeden geri gelmesin.
-const SIFIR4 = '2026-12-21T12:08:55.000Z';
+const SIFIR4 = '2026-12-21T12:38:15.000Z';
 const eski4 = v => !!(v && v.bitti && v.bitti < SIFIR4);
 function yukleYerel() {
   try {
