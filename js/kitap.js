@@ -133,19 +133,20 @@ function kitapYap() {
   const yeni = [{ ad: '📕 Kapak', kapak: true, baslik: veri.baslik, yazar: veri.yazar }, { ad: '🏠 Giriş', metin: veri.giris },
     ...parca.map((m, i) => ({ ad: `🌋 Gelişme ${parca.length > 1 ? i + 1 : ''}`, metin: m })), { ad: '🌈 Sonuç', metin: veri.sonuc }];
   const tumFoto = fotoSirala([veri.baslik, veri.giris, veri.gelisme, veri.sonuc].join(' '));
-  yeni.forEach((s, i) => { const f = fotoSirala(s.metin || s.baslik || '')[0] || tumFoto[0]; s.sahne = f ? { r: f[0] } : (sahneler[Math.min(i, sahneler.length - 1)] || { y: 'park', h: 'gunduz' }); s.cik = []; });
+  // Sayfalar beyaz başlar; sahneyi öğrenci yandaki listeden seçer. (oto: eskiden kendiliğinden konan sahne)
+  yeni.forEach((s, i) => { const f = fotoSirala(s.metin || s.baslik || '')[0] || tumFoto[0]; s.sahne = { bos: true }; s.oto = f ? { r: f[0] } : (sahneler[Math.min(i, sahneler.length - 1)] || { y: 'park', h: 'gunduz' }); s.cik = []; });
   const k = veri.kayit;
-  if (k && k.sayfalar && k.sayfalar.length === yeni.length) { yeni.forEach((s, i) => { s.sahne = k.sayfalar[i].sahne || s.sahne; s.cik = k.sayfalar[i].cik || []; }); tasarimlar = k.tasarimlar || []; }
-  else { const ilk = [...BUL.kar.keys()][0]; if (ilk) yeni[0].cik.push({ e: ilk, x: 50, y: 66, s: 18 }); }
+  if (k && k.sayfalar && k.sayfalar.length === yeni.length) { yeni.forEach((s, i) => { const e = k.sayfalar[i], oto = !k.beyaz && JSON.stringify(e.sahne) === JSON.stringify(s.oto), tekSimge = !k.beyaz && s.kapak && (e.cik || []).length === 1 && e.cik[0].e === [...BUL.kar.keys()][0] && e.cik[0].x === 50 && e.cik[0].y === 66;
+    s.sahne = oto || !e.sahne ? s.sahne : e.sahne; s.cik = tekSimge ? [] : e.cik || []; }); tasarimlar = k.tasarimlar || []; }
   SAYFALAR = yeni;
   $('#bulunan').innerHTML = `🔎 <b>Hikâyende bulduklarım:</b> ${[...BUL.yer].map(y => `<span>📍 ${YER_AD[y]}</span>`).join('')}${[...BUL.hal].map(h => `<span>🌦️ ${HAL_AD[h]}</span>`).join('')}${[...BUL.kar.entries()].map(([e, k]) => `<span>${e} ${k}</span>`).join('')}${[...BUL.esya.entries()].map(([e, k]) => `<span>${e} ${k}</span>`).join('')}<br><small class="not">Kitabın ${SAYFALAR.length} sayfa oldu: kapak, giriş, ${parca.length} gelişme sayfası ve sonuç. Her sayfaya sahne seç; karakter ve eşya ekle.</small>`;
   p = 0; secili = null; ciz(); panel();
 }
-const kaydet = () => { if (cb.kaydet) cb.kaydet({ sayfalar: SAYFALAR.map(s => ({ sahne: s.sahne, cik: s.cik })), tasarimlar }); };
+const kaydet = () => { if (cb.kaydet) cb.kaydet({ sayfalar: SAYFALAR.map(s => ({ sahne: s.sahne, cik: s.cik })), tasarimlar, beyaz: 1 }); };
 function sayfaHTML(s, duzen) {
   const cik = s.cik.map((c, i) => `<div class="cik ${duzen && secili === i ? 'sec' : ''}" data-i="${i}" style="left:${c.x}%;top:${c.y}%;${c.img ? `width:${c.s}cqw;height:${c.s * (c.h ? 1 : 1.58)}cqw` : `font-size:${c.s}cqw`};transform:translate(-50%,-50%) scaleX(${c.f ? -1 : 1})">${c.img ? `<img src="${c.img}" alt="">` : c.e}${duzen && secili === i ? '<span class="tut"></span>' : ''}</div>`).join('');
   const yazi = s.kapak ? `<div class="kapakYazi"><h1>${esc(s.baslik)}</h1><p>Yazan: ${esc(s.yazar)}</p></div>` : `<div class="metin">${esc(s.metin)}</div>`;
-  return `<div class="arka">${s.sahne.u ? uretSahne(s.sahne.u) : s.sahne.r ? `<img src="${s.sahne.r}" alt="">` : sahne(s.sahne.y, s.sahne.h)}</div>${cik}${yazi}`;
+  return `<div class="arka">${s.sahne.bos ? '' : s.sahne.u ? uretSahne(s.sahne.u) : s.sahne.r ? `<img src="${s.sahne.r}" alt="">` : sahne(s.sahne.y, s.sahne.h)}</div>${cik}${yazi}`;
 }
 function ciz() {
   $('#sekmeler').innerHTML = SAYFALAR.map((s, i) => `<button class="sekme ${i === p ? 'simdi' : ''}" data-i="${i}">${s.ad}</button>`).join('');
