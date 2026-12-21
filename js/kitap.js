@@ -223,7 +223,7 @@ function tasarla() {
   P.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { KSEK = b.dataset.q; tasarla(); });
   P.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
     if (q.a === 'yas') K = H.yasAl(K, b.dataset.v); else K[q.a] = b.dataset.v;
-    if (q.a === 'alt' && K.ust === 'elbise') K.ust = 'tisort';
+    if (q.a === 'alt' && ['elbise', 'bayanelbise'].includes(K.ust)) K.ust = K.ust === 'elbise' ? 'tisort' : 'gomlek';
     tasarla(); });
   const renk = r => { K[q.renk[0]] = r; tasarla(); };
   P.querySelectorAll('[data-r]').forEach(b => b.onclick = () => renk(b.dataset.r));
