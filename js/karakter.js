@@ -36,6 +36,19 @@ const SAC = {
   kel: () => ['', '', ''],
 };
 
+/* şapka takınca: saçın tepesi şapkanın içinde kalır, kuyruklar şapkanın altından çıkar */
+const SAPKA = ['kep', 'bere', 'hasir'];
+const sacAl = k => {
+  const r = k.sacRenk, l = [...SAC[k.sac](r)];
+  if (!SAPKA.includes(k.bas)) return l;
+  if (k.sac === 'kivircikuzun') { l[0] = bukle([[60, 96, 19], [50, 116, 19], [53, 140, 19], [64, 160, 17], [180, 96, 19], [190, 116, 19], [187, 140, 19], [176, 160, 17]], r); l[3] = bukle([[78, 82, 11], [162, 82, 11]], r); }
+  if (k.sac === 'kivircik') l[3] = bukle([[71, 86, 9], [169, 86, 9], [84, 78, 11], [156, 78, 11]], r);
+  if (['atkuyrugu', 'ikikuyruk'].includes(k.sac)) { l[0] = `<g transform="translate(0 32)">${l[0]}</g>`; l[3] = ''; }
+  if (['topuz', 'topuzlar'].includes(k.sac)) l[0] = ''; if (!['kel', 'kivircik', 'kivircikuzun'].includes(k.sac)) l[3] = (l[3] || '') + iki(Y('M67 60 V104 C75 101 80 92 83 78 V60Z', r));
+  return l;
+};
+const kirp = (k, g) => g && SAPKA.includes(k.bas) ? `<clipPath id="hysp"><path d="M-40 66 H280 V400 H-40Z"/></clipPath><g clip-path="url(#hysp)">${g}</g>` : g;
+
 /* ---- parçalar ---- */
 function altParca(k) {
   const a = k.altRenk; let g = iki(uzuv('M104 252 L102 340', 20, k.ten));
@@ -140,22 +153,22 @@ function yuzParca(k) {
 function basParca(k) {
   const r = k.sacRenk, br = k.basRenk;
   if (k.bas === 'basortu') return Y('M58 104 C48 22 192 22 182 104 C184 140 172 156 164 174 C146 198 94 198 76 174 C68 156 56 140 58 104Z M120 58 C90 58 74 80 75 106 C76 134 96 152 120 152 C144 152 164 134 165 106 C166 80 150 58 120 58Z', br, 'fill-rule="evenodd"') + cz('M72 72 C84 50 104 43 122 43 M90 170 C108 182 136 180 152 167', koyu(br), 3);
-  const [, , on, on2] = SAC[k.sac](r);
+  const [, , on, on2] = sacAl(k);
   let h = '';
   if (on) h += Y(on, r) + (['dik', 'daginik'].includes(k.sac) ? '' : cz('M86 47 C96 39 106 37 116 37', koyu(r, 1.35), 4));
-  h += on2 || '';
+  h = kirp(k, h + (on2 || ''));
   return h + ({
-    kep: Y('M66 74 C62 18 178 18 174 74 C150 66 90 66 66 74Z', br) + cz('M120 34 V68 M92 40 C86 50 84 60 84 70 M148 40 C154 50 156 60 156 70', koyu(br)) + D(120, 32, 4, koyu(br), 2) + Y('M62 74 C88 60 152 60 178 74 C188 86 172 88 120 80 C68 88 52 86 62 74Z', koyu(br, .88)),
-    bere: D(120, 18, 12, '#ffffff') + Y('M64 76 C58 14 182 14 176 76Z', br) + Y('M66 60 H174 C184 62 184 78 174 80 H66 C56 78 56 62 66 60Z', koyu(br, .88)) + cz('M80 63 V77 M96 63 V77 M112 63 V77 M128 63 V77 M144 63 V77 M160 63 V77', koyu(br, .7), 2.5),
-    hasir: `<ellipse cx="120" cy="68" rx="84" ry="16" fill="#f2cf7e" stroke="${CIZ}" stroke-width="3"/>` + Y('M80 64 C78 14 162 14 160 64 C140 74 100 74 80 64Z', '#f7dc9a') + Y('M79 52 C100 62 140 62 161 52 L160 64 C140 74 100 74 80 64Z', br),
+    kep: Y('M61 80 C50 2 190 2 179 80 C150 68 90 68 61 80Z', br) + cz('M120 25 V70 M90 33 C82 46 79 60 79 74 M150 33 C158 46 161 60 161 74', koyu(br)) + D(120, 23, 4.5, koyu(br), 2) + Y('M60 79 C86 62 154 62 180 79 C190 93 172 93 120 83 C68 93 50 93 60 79Z', koyu(br, .88)),
+    bere: D(120, 13, 12, '#ffffff') + Y('M62 72 C52 2 188 2 178 72Z', br) + Y('M63 62 H177 C188 64 188 82 177 84 H63 C52 82 52 64 63 62Z', koyu(br, .88)) + cz('M72 65 V81 M88 65 V81 M104 65 V81 M120 65 V81 M136 65 V81 M152 65 V81 M168 65 V81', koyu(br, .7), 2.5),
+    hasir: `<ellipse cx="120" cy="73" rx="84" ry="15" fill="#f2cf7e" stroke="${CIZ}" stroke-width="3"/>` + Y('M68 70 C62 4 178 4 172 70 C146 81 94 81 68 70Z', '#f7dc9a') + Y('M68 55 C94 66 146 66 172 55 L172 70 C146 81 94 81 68 70Z', br),
     tac: Y('M80 58 L74 20 L97 40 L120 10 L143 40 L166 20 L160 58 C140 66 100 66 80 58Z', '#ffcb3d') + D(120, 48, 5.5, '#ef476f', 2) + D(96, 49, 4, '#3a86ff', 2) + D(144, 49, 4, '#2fb36d', 2),
     kurdele: Y('M150 46 C134 28 126 34 130 52 C132 62 142 58 150 50 C160 62 172 62 172 50 C172 32 162 32 150 46Z', br) + D(150, 48, 6, koyu(br, .85)),
     bant: cz('M70 76 C80 46 160 46 170 76', CIZ, 14) + cz('M70 76 C80 46 160 46 170 76', br, 8.5),
   }[k.bas] || '');
 }
 function svg(k, kutu) {
-  const [arka1, arka2] = SAC[k.sac](k.sacRenk); let ark = '';
-  if (k.bas !== 'basortu') ark = arka1 + (arka2 ? Y(arka2, koyu(k.sacRenk, .9)) : '');
+  const [arka1, arka2] = sacAl(k); let ark = '';
+  if (k.bas !== 'basortu') ark = kirp(k, arka1 + (arka2 ? Y(arka2, koyu(k.sacRenk, .9)) : ''));
   let g = '';
   if (k.dis === 'pelerin') g += Y('M92 166 C70 210 58 270 50 322 C90 334 150 334 190 322 C182 270 170 210 148 166Z', koyu(k.disRenk, .9)) + iki(cz('M80 240 C75 270 72 296 71 322', koyu(k.disRenk, .75)));
   if (k.elde === 'cantasi') g += Y('M72 176 H168 C178 180 178 250 170 256 H70 C62 250 62 180 72 176Z', '#c95f2e');
