@@ -344,27 +344,27 @@ window.HY_ICERIK = {
               adimlar: [
                 { ad: 'Plan yap', ikon: '📝', anahtar: 'plan', planOyun: true, sorular: [], baslaticilar: [],
                   unsurlar: [
-                    { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
-                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', ornek: ['ormanda', 'okulda', 'parkta', 'denizin kenarında', 'evde', 'karlı bir dağda'] },
-                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'bir gece', 'doğum gününde', 'yağmurlu bir günde', 'bayramda'] },
-                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', ornek: ['kayboldu', 'bir hazine buldu', 'yeni bir arkadaş edindi', 'bir yarışmaya katıldı', 'bir sorunla karşılaştı', 'gizli bir kapı buldu'] }
+                    { k: 'kahraman', ad: 'Kahraman', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', sv: 'Vem är huvudpersonen i berättelsen?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
+                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?', ornek: ['ormanda', 'okulda', 'parkta', 'denizin kenarında', 'evde', 'karlı bir dağda'] },
+                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'bir gece', 'doğum gününde', 'yağmurlu bir günde', 'bayramda'] },
+                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?', ornek: ['kayboldu', 'bir hazine buldu', 'yeni bir arkadaş edindi', 'bir yarışmaya katıldı', 'bir sorunla karşılaştı', 'gizli bir kapı buldu'] }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
-                  sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'],
+                  sorular: ['Kahramanın kim? Nasıl biri?', 'Hikâye nerede ve ne zaman geçiyor?'], sv: 'Vem är din huvudperson? Hur är hen? Var och när utspelar sig berättelsen?',
                   baslaticilar: ['Bir gün…', 'Bir zamanlar…'],
                   betimle: {
-                    kahraman: { soru: 'Nasıl görünüyor? Nasıl biri?', sozler: ['uzun boylu', 'kısa boylu', 'kıvırcık saçlı', 'kocaman gözlü', 'gülümseyen', 'meraklı', 'cesur', 'neşeli', 'utangaç', 'yardımsever'] },
-                    yer: { soru: 'Orada neler var? Neler görülüyor, duyuluyor?', sozler: ['yemyeşil', 'karla kaplı', 'kocaman', 'sessiz', 'kalabalık', 'rengârenk', 'kuş sesleriyle dolu', 'uzak'] },
-                    zaman: { soru: 'Hava nasıldı? Ortalık nasıldı?', sozler: ['güneşli', 'soğuk', 'sıcak', 'karanlık', 'rüzgârlı', 'yağmurlu', 'sakin', 'aydınlık'] }
+                    kahraman: { soru: 'Nasıl görünüyor? Nasıl biri?', sv: 'Hur ser huvudpersonen ut? Hur är hen som person?', sozler: ['uzun boylu', 'kısa boylu', 'kıvırcık saçlı', 'kocaman gözlü', 'gülümseyen', 'meraklı', 'cesur', 'neşeli', 'utangaç', 'yardımsever'] },
+                    yer: { soru: 'Orada neler var? Neler görülüyor, duyuluyor?', sv: 'Vad finns där? Vad kan man se och höra?', sozler: ['yemyeşil', 'karla kaplı', 'kocaman', 'sessiz', 'kalabalık', 'rengârenk', 'kuş sesleriyle dolu', 'uzak'] },
+                    zaman: { soru: 'Hava nasıldı? Ortalık nasıldı?', sv: 'Hur var vädret? Hur såg det ut runt omkring?', sozler: ['güneşli', 'soğuk', 'sıcak', 'karanlık', 'rüzgârlı', 'yağmurlu', 'sakin', 'aydınlık'] }
                   } },
                 { ad: 'Gelişme', ikon: '🌋', anahtar: 'dugum',
-                  sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'],
+                  sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'], sv: 'Vad hände med din huvudperson? Vad kände hen?',
                   baslaticilar: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'] },
                 { ad: 'Sonuç', ikon: '🌈', anahtar: 'cozum',
-                  sorular: ['Sorun nasıl çözüldü?', 'Kahramanının son durumu ne?'],
+                  sorular: ['Sorun nasıl çözüldü?', 'Kahramanının son durumu ne?'], sv: 'Hur löstes problemet? Hur har huvudpersonen det till slut?',
                   baslaticilar: ['Sonunda…', 'O günden sonra…', 'Artık…'] },
                 { ad: 'Başlık', ikon: '🏷️', anahtar: 'baslik', tekSatir: true,
-                  sorular: ['Hikâyene merak uyandıran bir başlık bul.'], baslaticilar: [] }
+                  sorular: ['Hikâyene merak uyandıran bir başlık bul.'], sv: 'Hitta på en rubrik som gör läsaren nyfiken på din berättelse.', baslaticilar: [] }
               ] },
             { tur: 'kitapYap' }
           ]

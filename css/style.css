@@ -725,3 +725,7 @@ body.genis #app { max-width: 1240px; }
 .bt-sozler { display: flex; flex-wrap: wrap; gap: 5px; }
 .bt-sozler button { border: 2px solid var(--r); background: #fff; color: #1e3a34; border-radius: 99px; padding: 3px 9px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 .bt-sozler button:active, .bt-deger:active { transform: scale(.95); }
+
+/* 4. aşama yönergelerinin küçük ses / İsveççe düğmeleri */
+.yn-k { margin: 4px 0 6px; gap: 6px; } .yn-k .ikon-btn { padding: 4px 10px; min-height: 0; font-size: 15px; }
+.pl-ust .yn { flex-basis: 100%; margin: 0; } .pl-ust .sv { margin: 0; } .yn { margin-bottom: 10px; }
