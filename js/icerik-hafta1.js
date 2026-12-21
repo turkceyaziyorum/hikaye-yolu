@@ -344,10 +344,10 @@ window.HY_ICERIK = {
               adimlar: [
                 { ad: 'Plan yap', ikon: '📝', anahtar: 'plan', planOyun: true, sorular: [], baslaticilar: [],
                   unsurlar: [
-                    { k: 'kahraman', ad: 'Karakterler', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin karakterleri kimler?', sv: 'Vilka är karaktärerna i berättelsen?', ornek: ['küçük bir kız', 'meraklı bir çocuk', 'yaşlı bir dede', 'yavru bir kedi', 'cesur bir köpek', 'konuşan bir robot'] },
-                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?', ornek: ['ormanda', 'okulda', 'parkta', 'denizin kenarında', 'evde', 'karlı bir dağda'] },
-                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'bir gece', 'doğum gününde', 'yağmurlu bir günde', 'bayramda'] },
-                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?', ornek: ['kayboldu', 'bir hazine buldu', 'yeni bir arkadaş edindi', 'bir yarışmaya katıldı', 'bir sorunla karşılaştı', 'gizli bir kapı buldu'] }
+                    { k: 'kahraman', ad: 'Karakterler', planAd: 'Hikâyenin kahramanı', ikon: '🦸', renk: '#ff7a59', soru: 'Hikâyenin kahramanı kim?', sv: 'Vem är huvudpersonen i berättelsen?', ornek: ['meraklı bir çocuk', 'cesur bir köpek', 'konuşan bir robot'] },
+                    { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?', ornek: ['ormanda', 'denizin kenarında', 'karlı bir dağda'] },
+                    { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?', ornek: ['bir kış sabahı', 'yaz tatilinde', 'yağmurlu bir günde'] },
+                    { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?', ornek: [] }
                   ] },
                 { ad: 'Giriş', ikon: '🏠', anahtar: 'serim',
                   sorular: ['Karakterlerini, yeri ve zamanı anlat!', 'Her kutuya kendi cümlelerini yaz.', 'Ben yazdıklarını aşağıda birleştirip girişini hazırlarım.'],

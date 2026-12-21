@@ -1371,14 +1371,14 @@ const RENDER = {
     const planCiz = a => {
       const P = Y.plan = Y.plan || {}; let acik = null, yeni = null;
       const tamam = () => a.unsurlar.filter(u => (P[u.k] || '').trim().length > 1).length;
-      const ozet = () => [P.kahraman && `Karakterler: ${P.kahraman.trim()}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(x => x.trim()).join(', ')} geçiyor.`, P.olay && `Olay: ${P.olay.trim()}.`].filter(Boolean).join(' ');
+      const ozet = () => [P.kahraman && `Hikâyemin kahramanı ${P.kahraman.trim()}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(x => x.trim()).join(', ')} geçiyor.`, P.olay && `Olay: ${P.olay.trim()}.`].filter(Boolean).join(' ');
       const ciz = () => {
         const n = tamam(), hepsi = n === a.unsurlar.length;
         g.innerHTML = `${ust()}<div class="pl-ust"><div class="maskot-sira">${maskot(hepsi ? 'mutlu' : 'kalem', hepsi ? 'zipla' : '')}<div class="balon">${hepsi ? '🎉 ' + PLAN_OK[0] : PLAN_BAS[0]}</div></div>${yonergeHTML(...(hepsi ? PLAN_OK : PLAN_BAS))}
           <div class="pl-yildiz">${a.unsurlar.map((u, i) => `<span class="${i < n ? 'dolu' : ''}">⭐</span>`).join('')}</div></div>
-          <div class="pl-izgara">${a.unsurlar.map(u => { const v = (P[u.k] || '').trim(); return `<button class="pl-kart ${v.length > 1 ? 'bitti' : ''} ${yeni === u.k ? 'yeni' : ''} ${acik === u.k ? 'acik' : ''}" data-k="${u.k}" style="--r:${u.renk}"><span class="pl-ikon">${u.ikon}</span><b>${u.ad}</b><span class="pl-deger">${v.length > 1 ? esc(v) : 'Dokun ve seç'}</span>${v.length > 1 ? '<span class="pl-tik">✓</span>' : ''}</button>`; }).join('')}</div>
-          ${acik ? (() => { const u = a.unsurlar.find(x => x.k === acik); return `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML(u.soru, u.sv, true)}<div class="cipler">${u.ornek.map(o => `<button class="cip pl-cip" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-            <input class="metin-gir" id="plGir" placeholder="Ya da kendin yaz…" value="${esc(P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>`; })() : ''}
+          <div class="pl-izgara">${a.unsurlar.map(u => { const v = (P[u.k] || '').trim(); return `<button class="pl-kart ${v.length > 1 ? 'bitti' : ''} ${yeni === u.k ? 'yeni' : ''} ${acik === u.k ? 'acik' : ''}" data-k="${u.k}" style="--r:${u.renk}"><span class="pl-ikon">${u.ikon}</span><b>${u.planAd || u.ad}</b><span class="pl-deger">${v.length > 1 ? esc(v) : 'Dokun ve yaz'}</span>${v.length > 1 ? '<span class="pl-tik">✓</span>' : ''}</button>`; }).join('')}</div>
+          ${acik ? (() => { const u = a.unsurlar.find(x => x.k === acik); return `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML(u.soru, u.sv, true)}${u.ornek.length ? `<div class="pl-ipucu"><b>💡 İpucu</b>${u.ornek.map(o => `<span>${esc(o)}</span>`).join('')}</div>` : ''}
+            <input class="metin-gir" id="plGir" placeholder="Kendin yaz…" value="${esc(P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>`; })() : ''}
           ${n ? `<div class="pl-ozet">📝 ${esc(ozet())}</div>` : ''}`;
         yonergeBagla(g);
         g.querySelectorAll('.pl-kart').forEach(b => b.onclick = () => { yeni = null; acik = acik === b.dataset.k ? null : b.dataset.k; ses('tik'); ciz(); if (acik) { konus(a.unsurlar.find(x => x.k === acik).soru); const i = g.querySelector('#plGir'); i && i.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
@@ -1389,7 +1389,6 @@ const RENDER = {
           const kapat = () => { kaydetP(); if (gir.value.trim().length > 1) { ses('dogru'); yeni = acik; const sira = a.unsurlar.find(x => !(P[x.k] || '').trim()); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
           gir.onkeydown = e => { if (e.key === 'Enter') kapat(); };
           g.querySelector('#plTamam').onclick = kapat;
-          g.querySelectorAll('.pl-cip').forEach(c => c.onclick = () => { gir.value = c.dataset.o; konus(c.dataset.o); kapat(); });
         }
         bar({ etiket: hepsi ? 'YAZMAYA BAŞLA ✏️' : `${n} / ${a.unsurlar.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); Y.adimlar.plan = ozet(); Y.adim++; yaziKaydet(4); adimCiz(); } });
       };

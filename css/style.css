@@ -705,7 +705,7 @@ body.genis #app { max-width: 1240px; }
 @keyframes plCevir { from { transform: rotateY(90deg); } }
 .pl-panel { background: #fff; border: 4px solid var(--r); border-radius: 20px; padding: 14px; margin-bottom: 12px; animation: plAc .3s; }
 .pl-panel h4 { margin: 0 0 8px; font-size: 19px; }
-.pl-panel .pl-cip { border-color: var(--r); }
+.pl-ipucu { background: #fff7e0; border-radius: 14px; padding: 9px 12px; font-size: 15px; line-height: 1.6; color: #6b5a34; user-select: none; -webkit-user-select: none; } .pl-ipucu b { margin-right: 8px; } .pl-ipucu span + span::before { content: '•'; margin: 0 8px; color: #e0b45a; }
 .pl-panel .metin-gir { margin-top: 8px; }
 .pl-panel .pl-tamam { margin-top: 8px; background: var(--r); color: #fff; border: 0; }
 @keyframes plAc { from { opacity: 0; transform: translateY(-8px); } }
