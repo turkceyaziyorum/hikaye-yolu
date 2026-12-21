@@ -1317,6 +1317,19 @@ const RENDER = {
       const PL = Y.plan || {}, PU = (ek.adimlar.find(x => x.planOyun) || {}).unsurlar || [];
       const serit = PU.some(u => PL[u.k]) ? `<div class="pl-serit">${PU.map(u => `<span style="--r:${u.renk}" title="${u.ad}"><i>${u.ikon}</i>${esc(u.k === 'kahraman' ? (karakterler().map(x => x.ad).join(', ') || '…') : (PL[u.k] || '…').trim())}</span>`).join('')}</div>` : '';
       const BT = a.betimle && PU.length ? Y.betim : null;
+      const topla = () => [BT.zaman, BT.yer, ...BT.karakterler.map(x => x.metin)].map(x => (x || '').trim()).filter(Boolean).join(' ');
+      if (BT) {
+        // Zaman kutusunun ilk cümlesi plandan hazır gelir ("bir yaz sabahı" → "Bir yaz sabahıydı."). Hazır cümle BT.ilk'te ayrıca saklanır.
+        const ilk = window.HY_ZAMAN_CUMLE(PL.zaman), eski = BT.ilk || '', z = BT.zaman || '';
+        if (ilk && ilk !== eski) {
+          const otoydu = !(Y.adimlar[a.anahtar] || '').trim() || Y.adimlar[a.anahtar] === BT.oto, kucuk = x => x.trim().toLocaleLowerCase('tr');
+          if (eski && z.startsWith(eski)) BT.zaman = ilk + z.slice(eski.length);
+          else if (!eski && !kucuk(z).startsWith(kucuk(PL.zaman))) BT.zaman = ilk + ' ' + z;
+          BT.ilk = ilk;
+          if (otoydu) Y.adimlar[a.anahtar] = BT.oto = topla();
+          yaziKaydet(4);
+        }
+      }
       const deger = v => v ? `<div class="bt-deger">${esc(v)}</div>` : '';
       const kutu = (h, v, ad) => `<textarea class="bt-yaz" data-bt="${h}" placeholder="Buraya anlat…" aria-label="${esc(ad)}">${esc(v || '')}</textarea>`;
       const betim = BT ? `<div class="bt-izgara">${['zaman', 'yer', 'kahraman'].map((k, i) => { const u = PU.find(x => x.k === k), q = a.betimle[k];
@@ -1338,13 +1351,12 @@ const RENDER = {
       const guncel = () => {
         Y.adimlar[a.anahtar] = ta.value; yaziKaydet(4);
         if (!a.tekSatir) g.querySelector('#sayac').textContent = `${cumleSay(ta.value)} cümle`;
-        const yeter = ta.value.trim().length >= (a.tekSatir ? 2 : 8);
+        const yeter = ta.value.replace(BT && BT.ilk || '', '').trim().length >= (a.tekSatir ? 2 : 8);   // hazır gelen cümle sayılmaz
         bar({ etiket: Y.adim === ek.adimlar.length - 1 ? 'HİKÂYEMİ BİRLEŞTİR' : 'SONRAKİ ADIM', aktif: yeter, tikla: () => { ses('dogru'); Y.adim++; yaziKaydet(4); adimCiz(); } });
       };
       ta.oninput = guncel;
       if (BT) {
         // Kutular → giriş: önce zaman, sonra yer, sonra karakterler. Öğrencinin yazdığı hiç değiştirilmez, yalnızca yan yana konur.
-        const topla = () => [BT.zaman, BT.yer, ...BT.karakterler.map(x => x.metin)].map(x => (x || '').trim()).filter(Boolean).join(' ');
         const kendi = () => !!ta.value.trim() && ta.value !== (BT.oto || '');   // öğrenci girişi elle düzeltti mi?
         const dugme = () => { g.querySelector('#btBirles').style.display = topla() && kendi() ? '' : 'none'; };
         const birles = () => { ta.value = BT.oto = topla(); guncel(); dugme(); };
