@@ -359,10 +359,10 @@ window.HY_ICERIK = {
                     zaman: { soru: 'Hikâyenin geçtiği zamanla ilgili detaylı bilgi ver.', sv: 'Berätta i detalj om tiden då berättelsen utspelar sig.' }
                   } },
                 { ad: 'Gelişme', ikon: '🌋', anahtar: 'dugum',
-                  sorular: ['Kahramanının başına ne geldi?', 'Ne hissetti?'], sv: 'Vad hände med din huvudperson? Vad kände hen?',
+                  sorular: ['Kahramanının başına ne geldi?', 'Kahraman nasıl hissetti?'], sv: 'Vad hände med din huvudperson? Hur kände sig huvudpersonen?',
                   baslaticilar: ['Ama bir gün…', 'Birden…', 'Çok korktu, çünkü…'] },
                 { ad: 'Sonuç', ikon: '🌈', anahtar: 'cozum',
-                  sorular: ['Sorun nasıl çözüldü?', 'Kahramanının son durumu ne?'], sv: 'Hur löstes problemet? Hur har huvudpersonen det till slut?',
+                  sorular: ['Sorun nasıl çözüldü?', 'Kahraman nasıl hissetti?', 'Kahramanının son durumu ne?', 'Hikâyenin verdiği mesaj nedir?'], sv: 'Hur löstes problemet? Hur kände sig huvudpersonen? Hur har huvudpersonen det till slut? Vilket budskap har berättelsen?',
                   baslaticilar: ['Sonunda…', 'O günden sonra…', 'Artık…'] },
                 { ad: 'Başlık', ikon: '🏷️', anahtar: 'baslik', tekSatir: true,
                   sorular: ['Hikâyene merak uyandıran bir başlık bul.'], sv: 'Hitta på en rubrik som gör läsaren nyfiken på din berättelse.', baslaticilar: [] }
