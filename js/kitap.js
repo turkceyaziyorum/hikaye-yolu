@@ -104,40 +104,7 @@ function onSahne(b) {
 }
 
 // ── Karakter tasarımcısı
-const SECENEK = {
-  boy: [['cocuk', 'Küçük'], ['genc', 'Büyük'], ['yasli', 'Yaşlı']],
-  ten: ['#ffe0c7', '#f3c29b', '#d9a066', '#a86b3c', '#6b4226'],
-  sac: [['kisa', 'Kısa'], ['uzun', 'Uzun'], ['orgu', 'Örgülü'], ['kivircik', 'Kıvırcık'], ['kel', 'Kel']],
-  sacRenk: [['#f2c94c', 'Sarı'], ['#d35400', 'Kızıl'], ['#2b1d14', 'Siyah'], ['#7a4b2a', 'Kahverengi'], ['#d9d9d9', 'Beyaz']],
-  yuz: [['gozluk', '👓 Gözlük'], ['biyik', 'Bıyık'], ['sakal', 'Sakal'], ['cil', 'Çil']],
-  ifade: [['mutlu', '😀'], ['uzgun', '😢'], ['korkmus', '😨'], ['saskin', '😮'], ['kizgin', '😠']],
-  kiyafet: ['#e5534b', '#3a86ff', '#2fb36d', '#ffc93c', '#7b5cd6', '#ee6c2d', '#1e3a34'],
-  aksesuar: [['sapka', '🎩 Şapka'], ['bere', 'Bere'], ['atki', 'Atkı'], ['canta', 'Çanta']]
-};
-let K = { boy: 'cocuk', ten: '#f3c29b', sac: 'kisa', sacRenk: '#d35400', yuz: new Set(['cil']), ifade: 'mutlu', kiyafet: '#3a86ff', aksesuar: new Set(['atki']) };
-function karakterSVG(k) {
-  const s = k.boy === 'cocuk' ? .82 : 1, sr = k.boy === 'yasli' ? '#d9d9d9' : k.sacRenk, ty = k.boy === 'cocuk' ? 14 : 0;
-  const govde = `<path d="M30 ${120} Q30 90 60 88 Q90 90 90 120 V150 H30Z" fill="${k.kiyafet}"/><rect x="36" y="150" width="18" height="26" rx="6" fill="#3a3f55"/><rect x="66" y="150" width="18" height="26" rx="6" fill="#3a3f55"/><rect x="33" y="172" width="23" height="9" rx="4" fill="#1e1e1e"/><rect x="64" y="172" width="23" height="9" rx="4" fill="#1e1e1e"/><circle cx="26" cy="122" r="7" fill="${k.ten}"/><circle cx="94" cy="122" r="7" fill="${k.ten}"/>`;
-  let sacArka = '', sacOn = '';
-  if (k.sac === 'uzun') sacArka = `<path d="M30 52 Q28 100 40 104 H80 Q92 100 90 52Z" fill="${sr}"/>`;
-  if (k.sac === 'orgu') sacArka = `<path d="M33 60 Q24 95 30 108" stroke="${sr}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M87 60 Q96 95 90 108" stroke="${sr}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="110" r="5" fill="#e5534b"/><circle cx="90" cy="110" r="5" fill="#e5534b"/>`;
-  if (k.sac !== 'kel') sacOn = k.sac === 'kivircik' ? [36, 46, 56, 66, 76, 84].map((x, i) => `<circle cx="${x}" cy="${36 + (i % 2) * 4}" r="10" fill="${sr}"/>`).join('') : `<path d="M32 58 Q30 26 60 24 Q90 26 88 58 Q78 40 60 42 Q42 40 32 58Z" fill="${sr}"/>`;
-  else if (k.boy === 'yasli') sacOn = `<path d="M32 60 Q34 50 38 54 M88 60 Q86 50 82 54" stroke="#d9d9d9" stroke-width="6" fill="none"/>`;
-  const goz = { mutlu: '<circle cx="50" cy="58" r="3.5" fill="#1e1e1e"/><circle cx="70" cy="58" r="3.5" fill="#1e1e1e"/>', uzgun: '<circle cx="50" cy="59" r="3.5" fill="#1e1e1e"/><circle cx="70" cy="59" r="3.5" fill="#1e1e1e"/><path d="M44 51 L54 54 M76 51 L66 54" stroke="#1e1e1e" stroke-width="2"/><path d="M48 64 q-2 6 0 8" stroke="#6bc8ff" stroke-width="3" fill="none"/>', korkmus: '<circle cx="50" cy="58" r="5" fill="#fff" stroke="#1e1e1e" stroke-width="2"/><circle cx="70" cy="58" r="5" fill="#fff" stroke="#1e1e1e" stroke-width="2"/><circle cx="50" cy="58" r="2" fill="#1e1e1e"/><circle cx="70" cy="58" r="2" fill="#1e1e1e"/>', saskin: '<circle cx="50" cy="58" r="4.5" fill="#1e1e1e"/><circle cx="70" cy="58" r="4.5" fill="#1e1e1e"/>', kizgin: '<circle cx="50" cy="59" r="3.5" fill="#1e1e1e"/><circle cx="70" cy="59" r="3.5" fill="#1e1e1e"/><path d="M43 51 L55 55 M77 51 L65 55" stroke="#1e1e1e" stroke-width="3"/>' }[k.ifade];
-  const agiz = { mutlu: '<path d="M52 70 Q60 78 68 70" stroke="#8a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>', uzgun: '<path d="M52 75 Q60 68 68 75" stroke="#8a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>', korkmus: '<ellipse cx="60" cy="73" rx="5" ry="4" fill="#8a2a2a"/>', saskin: '<circle cx="60" cy="73" r="5" fill="#8a2a2a"/>', kizgin: '<path d="M52 74 H68" stroke="#8a2a2a" stroke-width="3" stroke-linecap="round"/>' }[k.ifade];
-  let yuz = '';
-  if (k.boy === 'yasli') yuz += '<path d="M44 50 q6-3 12 0 M64 50 q6-3 12 0" stroke="#b07a55" stroke-width="1.5" fill="none"/>';
-  if (k.yuz.has('cil')) yuz += [[46, 66], [50, 68], [72, 66], [69, 68]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#b0663a"/>`).join('');
-  if (k.yuz.has('sakal')) yuz += `<path d="M38 66 Q40 92 60 94 Q80 92 82 66 Q74 82 60 82 Q46 82 38 66Z" fill="${sr}"/>`;
-  if (k.yuz.has('biyik')) yuz += `<path d="M48 69 Q54 64 60 68 Q66 64 72 69 Q66 72 60 70 Q54 72 48 69Z" fill="${sr}"/>`;
-  if (k.yuz.has('gozluk')) yuz += '<circle cx="50" cy="58" r="8" fill="none" stroke="#1e3a34" stroke-width="2.5"/><circle cx="70" cy="58" r="8" fill="none" stroke="#1e3a34" stroke-width="2.5"/><path d="M58 58 H62" stroke="#1e3a34" stroke-width="2.5"/>';
-  let aks = '';
-  if (k.aksesuar.has('atki')) aks += '<path d="M40 88 Q60 98 80 88 V96 Q60 106 40 96Z" fill="#e5534b"/><rect x="66" y="94" width="9" height="22" rx="3" fill="#e5534b"/>';
-  if (k.aksesuar.has('canta')) aks += '<rect x="84" y="104" width="16" height="22" rx="5" fill="#a0643a"/>';
-  if (k.aksesuar.has('sapka')) aks += '<rect x="30" y="30" width="60" height="7" rx="3" fill="#1e1e1e"/><rect x="40" y="6" width="40" height="27" rx="4" fill="#1e1e1e"/><rect x="40" y="26" width="40" height="5" fill="#e5534b"/>';
-  if (k.aksesuar.has('bere')) aks += '<path d="M32 46 Q32 20 60 18 Q88 20 88 46Z" fill="#7b5cd6"/><circle cx="60" cy="16" r="6" fill="#fff"/>';
-  return `<svg viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${60 - 60 * s} ${ty + 190 - 190 * s}) scale(${s})">${sacArka}${govde}<circle cx="60" cy="60" r="28" fill="${k.ten}"/>${sacOn}${goz}${agiz}${yuz}${aks}</g></svg>`;
-}
+let K = null, KSEK = 'Ten';
 const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 
 // ── Kitap
@@ -239,12 +206,33 @@ function panel() {
   } else tasarla();
 }
 function tasarla() {
-  const satir = (ad, anahtar, coklu, renk) => `<div class="sec-satir"><b>${ad}</b>${SECENEK[anahtar].map(o => { const v = Array.isArray(o) ? o[0] : o, et = Array.isArray(o) ? o[1] : '', aktif = coklu ? K[anahtar].has(v) : K[anahtar] === v; return renk ? `<button class="renk ${aktif ? 'sec' : ''}" style="background:${v}" data-a="${anahtar}" data-v="${v}" title="${et}"></button>` : `<button class="${aktif ? 'sec' : ''}" data-a="${anahtar}" data-v="${v}">${et}</button>`; }).join('')}</div>`;
-  $('#panel').innerHTML = `<div class="bas">Kendi kahramanını tasarla</div><div class="tas"><div class="onz">${karakterSVG(K)}</div><div>
-    ${satir('Boy', 'boy')}${satir('Ten rengi', 'ten', false, true)}${satir('Saç', 'sac')}${satir('Saç rengi', 'sacRenk', false, true)}${satir('Yüz', 'yuz', true)}${satir('İfade', 'ifade')}${satir('Kıyafet rengi', 'kiyafet', false, true)}${satir('Aksesuar', 'aksesuar', true)}
-    </div></div><p style="margin:10px 0 0"><button class="btn" id="kaydetK" style="width:100%">➕ Kahramanımı sayfaya ekle</button></p>`;
-  $('#panel').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a, v = b.dataset.v; if (K[a] instanceof Set) { K[a].has(v) ? K[a].delete(v) : K[a].add(v); } else K[a] = v; tasarla(); });
-  $('#kaydetK').onclick = () => { const u = svgUrl(karakterSVG(K)); tasarimlar.push(u); ekleCik({ img: u, s: 20, x: 70, y: 55 }); };
+  const H = window.HY_KARAKTER, P = $('#panel');
+  const eskiler = tasarimlar.length ? `<div class="bas">🎨 Senin tasarladıkların</div><div class="izgara k">${tasarimlar.map((t, i) => `<button data-t="${i}"><img src="${t}" alt=""></button>`).join('')}</div>` : '';
+  const eskiBagla = () => P.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ekleCik({ img: tasarimlar[+b.dataset.t], s: 20 }));
+  if (!K) {
+    P.innerHTML = `<div class="bas">🎨 Kahramanın kim olsun?</div><div class="kz">${[['kiz', 'Kız'], ['erkek', 'Erkek']].map(([c, a]) => `<button data-c="${c}">${H.svg(H.yeni(c))}<b>${a}</b></button>`).join('')}</div>${eskiler}`;
+    P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { K = H.yeni(b.dataset.c); KSEK = 'Ten'; tasarla(); });
+    return eskiBagla();
+  }
+  const L = H.katlar(K), q = L.find(x => x.ad === KSEK) || L[0]; KSEK = q.ad;
+  const renkler = q.renk ? `<div class="kren">${q.renk[1].map(r => `<button class="${K[q.renk[0]] === r ? 'sec' : ''}" style="background:${r}" data-r="${r}" aria-label="renk"></button>`).join('')}<label title="Başka renk seç"><input type="color" value="${K[q.renk[0]]}"></label></div>` : '';
+  P.innerHTML = `<div class="kust"><div class="konz">${H.svg(K)}</div><div class="kkat">${L.map(x => `<button class="${x.ad === KSEK ? 'sec' : ''}" data-q="${x.ad}"><i>${x.ikon}</i>${x.ad}</button>`).join('')}</div></div>
+    <div class="ksec"><div class="bas">${q.ikon} ${q.ad}</div>${q.sec ? `<div class="kizg ${q.kutu.endsWith(' 380') ? 'boy' : ''}">${q.sec.map(([v, a]) => `<button class="${K[q.a] === v ? 'sec' : ''}" data-v="${v}">${H.kucukResim(K, q, v)}<small>${a}</small></button>`).join('')}</div>` : ''}${renkler}</div>
+    <div class="kalt"><button data-is="don">↩ Kız / Erkek</button><button data-is="ras">🎲 Şaşırt beni</button></div>
+    <button class="btn" id="kaydetK" style="width:100%">✔ Bitti, sayfaya ekle</button>${eskiler}`;
+  P.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { KSEK = b.dataset.q; tasarla(); });
+  P.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+    K[q.a] = b.dataset.v;
+    if (q.a === 'yas') { if (K.yas === 'yasli') { K.eskiSac = K.eskiSac || K.sacRenk; K.sacRenk = '#d9d9de'; } else if (K.eskiSac) { K.sacRenk = K.eskiSac; delete K.eskiSac; } }
+    if (q.a === 'alt' && K.ust === 'elbise') K.ust = 'tisort';
+    tasarla(); });
+  const renk = r => { K[q.renk[0]] = r; if (q.renk[0] === 'sacRenk') delete K.eskiSac; tasarla(); };
+  P.querySelectorAll('[data-r]').forEach(b => b.onclick = () => renk(b.dataset.r));
+  const ci = P.querySelector('input[type=color]'); if (ci) ci.onchange = () => renk(ci.value);
+  P.querySelector('[data-is=don]').onclick = () => { K = null; tasarla(); };
+  P.querySelector('[data-is=ras]').onclick = () => { K = H.rastgele(K); tasarla(); };
+  $('#kaydetK').onclick = () => { const u = svgUrl(H.svg(K)); tasarimlar.push(u); ekleCik({ img: u, s: 20, x: 70, y: 55 }); K = null; tasarla(); };
+  eskiBagla();
 }
 const sec = f => { if (secili === null) return; f(SAYFALAR[p].cik[secili]); ciz(); };
 $('#buyut').onclick = () => sec(c => c.s = Math.min(60, c.s * 1.2)); $('#kucult').onclick = () => sec(c => c.s = Math.max(4, c.s / 1.2));

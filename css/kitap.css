@@ -57,3 +57,23 @@
 .hk .kapakYazi p { font-size: max(11px, 2.6cqw); }
 .hk .kapakYazi h1 { font-size: max(20px, 5.6cqw); }
 .hk .okuma { z-index: 200; }
+
+/* kahraman tasarlama */
+.hk .kz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.hk .kz button { border: 4px solid transparent; border-radius: 20px; padding: 12px 6px; cursor: pointer; font: inherit; font-size: 20px; background: linear-gradient(#ffe3ee, #fff); transition: transform .15s; }
+.hk .kz button + button { background: linear-gradient(#dff0ff, #fff); }
+.hk .kz button:hover { border-color: #3a86ff; transform: translateY(-3px); } .hk .kz svg { display: block; width: 100%; height: 230px; } .hk .kz b { font-weight: 900; }
+.hk .kust { display: grid; grid-template-columns: 136px 1fr; gap: 10px; align-items: start; margin-bottom: 8px; }
+.hk .konz { background: linear-gradient(#dff0ff, #fff); border-radius: 16px; padding: 6px 0; } .hk .konz svg { display: block; width: 100%; height: 232px; }
+.hk .kkat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.hk .kkat button { border: 0; border-radius: 10px; background: #f1ece0; font: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.1; padding: 5px 1px 4px; cursor: pointer; min-height: 40px; }
+.hk .kkat i { display: block; font-style: normal; font-size: 16px; } .hk .kkat button.sec { background: #7b5cd6; color: #fff; }
+.hk .ksec { background: #faf7f0; border-radius: 16px; padding: 6px 10px 10px; }
+.hk .kizg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hk .kizg button { border: 3px solid #ebe4d3; border-radius: 14px; background: #fff; padding: 3px 1px; cursor: pointer; font: inherit; overflow: hidden; }
+.hk .kizg svg { display: block; width: 100%; height: 68px; } .hk .kizg.boy svg { height: 104px; }
+.hk .kizg small { display: block; font-size: 11px; font-weight: 800; line-height: 1.15; padding: 2px 0; } .hk .kizg button.sec { border-color: #7b5cd6; background: #f3eeff; }
+.hk .kren { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.hk .kren button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #d8cfba; cursor: pointer; padding: 0; } .hk .kren button.sec { border-color: #fff; box-shadow: 0 0 0 3px #1e3a34; }
+.hk .kren label { width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(red, #ff0, #0f0, #0ff, #00f, #f0f, red); cursor: pointer; display: block; overflow: hidden; box-shadow: inset 0 0 0 9px transparent; } .hk .kren input { opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.hk .kalt { display: flex; gap: 8px; margin: 10px 0; } .hk .kalt button { flex: 1; border: 2px solid #e3dccd; border-radius: 12px; background: #fff; padding: 8px 4px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
