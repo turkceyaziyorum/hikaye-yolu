@@ -310,9 +310,9 @@ window.HY_ICERIK = {
                 { ad: 'Gelişme', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.', tek: true,
                   kendiBas: { korsan: 'Sonra', kiz: 'Sonra', cocuk: 'Sonra' },
                   secenekler: {
-                    korsan: ['Ama bir sabah denizde yüzen bir şişenin içinde gizemli bir mektup bulmuş.', 'Ama bir gece gemisinin pusulası birdenbire kaybolmuş.', 'Ama bir gün büyük bir fırtına çıkmış ve gemisi bilinmeyen bir adaya sürüklenmiş.'],
-                    kiz: ['Ama bir sabah bahçede üşüyen küçük bir köpek bulmuş.', 'Ama bir gün en sevdiği bisikleti birdenbire kaybolmuş.', 'Ama bir akşam babaannesinin onu ziyarete geleceğini öğrenmiş ve ona bir sürpriz hazırlamak istemiş.'],
-                    cocuk: ['Ama bir sabah maç oynarken ayağı kaymış ve yere düşmüş.', 'Ama bir öğle arasında bir arkadaşı onu itmiş ve {ad} yere düşmüş.', 'Ama bir akşam topun peşinden koşarken bir çukura düşmüş.']
+                    korsan: ['Bir sabah denizde yüzen bir şişenin içinde gizemli bir mektup bulmuş.', 'Bir gece gemisinin pusulası birdenbire kaybolmuş.', 'Bir gün büyük bir fırtına çıkmış ve gemisi bilinmeyen bir adaya sürüklenmiş.'],
+                    kiz: ['Bir sabah bahçede üşüyen küçük bir köpek bulmuş.', 'Bir gün en sevdiği bisikleti birdenbire kaybolmuş.', 'Bir akşam babaannesinin onu ziyarete geleceğini öğrenmiş ve ona bir sürpriz hazırlamak istemiş.'],
+                    cocuk: ['Bir sabah maç oynarken ayağı kaymış ve yere düşmüş.', 'Bir öğle arasında bir arkadaşı onu itmiş ve {ad} yere düşmüş.', 'Bir akşam topun peşinden koşarken bir çukura düşmüş.']
                   } },
                 // Sonuç: cümle seçmek isteğe bağlı (en çok bir tane); öğrenci kendi cümlesini mutlaka yazar.
                 { ad: 'Sonuç', ikon: '🌈', soru: 'Sorun nasıl çözüldü? Kahramanımız ne öğrendi?', tek: true, kendiZorunlu: true, secimSerbest: true,
