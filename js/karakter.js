@@ -145,6 +145,7 @@ function eldeParca(k) {
   const t = k.ten, el = D(173, 252, 10, t);
   return {
     cantasi: () => iki(cz('M97 166 C92 186 92 206 94 224', CIZ, 11) + cz('M97 166 C92 186 92 206 94 224', '#e2703a', 6)),
+    baston: () => bastonParca(k),
     atki: () => Y('M130 172 L148 172 L152 222 L136 224Z', '#e5534b') + cz('M135 194 L149 192 M137 208 L150 206', '#ffffff', 4) + Y('M96 154 C104 168 136 168 144 154 C152 162 150 178 140 180 C126 186 112 186 100 180 C90 178 88 162 96 154Z', '#e5534b'),
     kitap: () => Y('M152 232 L190 226 L194 264 L156 270Z', '#3a86ff') + cz('M162 242 L183 239 M163 250 L178 248', '#ffffff', 3) + D(172, 259, 8, t),
     balon: () => cz(k.beden === 'tombul' ? 'M174 250 C180 220 184 190 186 152' : 'M174 250 C188 220 196 190 206 152', CIZ, 2) + `<ellipse cx="${k.beden === 'tombul' ? 188 : 208}" cy="124" rx="24" ry="29" fill="#ef476f" stroke="${CIZ}" stroke-width="3"/>` + cz(k.beden === 'tombul' ? 'M177 110 C181 103 186 101 191 101' : 'M197 110 C201 103 206 101 211 101', '#ffc2d1', 4) + el,
@@ -274,7 +275,6 @@ function svg(k, kutu) {
   if (E) g = bicim(g, E.govde);
   const tut = x => E ? `<g transform="translate(${(53 * (E.govde(252) - 1)).toFixed(1)} 0)">${x}</g>` : x;
   if (!giyilen) g += tut(elde);
-  if (k.baston === 'var' && k.yas === 'yasli') g += giyilen || !elde ? tut(bastonParca(k)) : ayna(tut(bastonParca(k))); // el doluysa öbür elde
   let on = yuzParca(k) + basParca(k);
   if (E) { on = bicim(on, E.bas); ark = bicim(ark, E.bas); }
   const ham = kutu && kutu !== TUM, [by1, ba, en1, dx, dy, don] = ham ? [1, 1, 1, 0, 0, 0] : BOYUT[k.yas];
@@ -306,22 +306,21 @@ const katlar = k => { const kz = k.cins === 'kiz', cc = !['yetiskin', 'yasli'].i
   kat('Çorap', '🧦', 'corap', AYAK, [yok, ['kisa', 'Kısa'], ['uzun', 'Uzun'], ['renkli', 'Renkli']]),
   kat('Ayakkabı', '👟', 'ayak', AYAK, [['spor', 'Spor'], ['bot', 'Bot'], ...(kz ? [['babet', 'Babet']] : []), ...(by ? [['klasik', 'Klasik']] : []), ['sandalet', 'Sandalet']], ['ayakRenk', RENK]),
   kat('Şapka', '🧢', 'bas', BAS, [yok, ['kep', 'Kep'], ['bere', 'Bere'], ['hasir', 'Hasır şapka'], ['tac', 'Taç'], ...(kz ? [['kurdele', 'Kurdele'], ['bant', 'Saç bandı'], ['basortu', 'Başörtüsü']] : [])], ['basRenk', RENK]),
-  kat('Eşya', '🎒', 'elde', TUM, [yok, ['cantasi', 'Sırt çantası'], ['atki', 'Atkı'], ['kitap', 'Kitap'], ['balon', 'Balon'], ['cicek', 'Çiçek'], ['top', 'Top'], ['asa', 'Sihirli değnek']]),
-  ...(k.yas === 'yasli' ? [kat('Baston', '🦯', 'baston', TUM, [['var', 'Var'], yok])] : []),
+  kat('Eşya', '🎒', 'elde', TUM, [yok, ['cantasi', 'Sırt çantası'], ['atki', 'Atkı'], ['kitap', 'Kitap'], ['balon', 'Balon'], ['cicek', 'Çiçek'], ['top', 'Top'], ['asa', 'Sihirli değnek'], ['baston', 'Baston']]),
 ]; };
 /* her yaşın kendi görünüşü: yaş değişince yalnızca öğrencinin elle değiştirmediği parçalar değişir */
 const YAS = {
   kiz: {
-    cocuk: { sac: 'ikikuyruk', sacRenk: '#8d5a34', ust: 'cizgili', ustRenk: '#ff8fc7', alt: 'etek', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ef476f', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha', baston: 'yok' },
-    genc: { sac: 'atkuyrugu', sacRenk: '#8d5a34', ust: 'kapuson', ustRenk: '#8e5bd6', alt: 'tayt', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis', baston: 'yok' },
-    yetiskin: { sac: 'dalgali', sacRenk: '#5a3825', ust: 'gomlek', ustRenk: '#ffffff', alt: 'etek', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'babet', ayakRenk: '#3a3f55', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'gulumse', baston: 'yok' },
-    yasli: { sac: 'topuz', sacRenk: '#d9d9de', ust: 'elbise', ustRenk: '#a05c8c', alt: 'etek', altRenk: '#8d5a34', dis: 'hirka', disRenk: '#2f8f7a', corap: 'kisa', ayak: 'babet', ayakRenk: '#8d5a34', gozluk: 'yuvarlak', elde: 'yok', baston: 'var', sakal: 'yok', agiz: 'gulumse' },
+    cocuk: { sac: 'ikikuyruk', sacRenk: '#8d5a34', ust: 'cizgili', ustRenk: '#ff8fc7', alt: 'etek', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ef476f', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha' },
+    genc: { sac: 'atkuyrugu', sacRenk: '#8d5a34', ust: 'kapuson', ustRenk: '#8e5bd6', alt: 'tayt', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis' },
+    yetiskin: { sac: 'dalgali', sacRenk: '#5a3825', ust: 'gomlek', ustRenk: '#ffffff', alt: 'etek', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'babet', ayakRenk: '#3a3f55', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'gulumse' },
+    yasli: { sac: 'topuz', sacRenk: '#d9d9de', ust: 'elbise', ustRenk: '#a05c8c', alt: 'etek', altRenk: '#8d5a34', dis: 'hirka', disRenk: '#2f8f7a', corap: 'kisa', ayak: 'babet', ayakRenk: '#8d5a34', gozluk: 'yuvarlak', elde: 'baston', sakal: 'yok', agiz: 'gulumse' },
   },
   erkek: {
-    cocuk: { sac: 'kisa', sacRenk: '#5a3825', ust: 'yildizli', ustRenk: '#2fb36d', alt: 'sort', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ff8c42', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha', baston: 'yok' },
-    genc: { sac: 'daginik', sacRenk: '#5a3825', ust: 'kapuson', ustRenk: '#ff8c42', alt: 'pantolon', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis', baston: 'yok' },
-    yetiskin: { sac: 'yandan', sacRenk: '#2b1d1a', ust: 'gomlek', ustRenk: '#ffffff', alt: 'pantolon', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'bot', ayakRenk: '#8d5a34', gozluk: 'yok', elde: 'yok', sakal: 'biyik', agiz: 'gulumse', baston: 'yok' },
-    yasli: { sac: 'kisacik', sacRenk: '#d9d9de', ust: 'gomlek', ustRenk: '#f3e3c3', alt: 'pantolon', altRenk: '#7a6248', dis: 'hirka', disRenk: '#8d5a34', corap: 'yok', ayak: 'bot', ayakRenk: '#5a3825', gozluk: 'yuvarlak', elde: 'yok', baston: 'var', sakal: 'yok', agiz: 'gulumse' },
+    cocuk: { sac: 'kisa', sacRenk: '#5a3825', ust: 'yildizli', ustRenk: '#2fb36d', alt: 'sort', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ff8c42', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha' },
+    genc: { sac: 'daginik', sacRenk: '#5a3825', ust: 'kapuson', ustRenk: '#ff8c42', alt: 'pantolon', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis' },
+    yetiskin: { sac: 'yandan', sacRenk: '#2b1d1a', ust: 'gomlek', ustRenk: '#ffffff', alt: 'pantolon', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'bot', ayakRenk: '#8d5a34', gozluk: 'yok', elde: 'yok', sakal: 'biyik', agiz: 'gulumse' },
+    yasli: { sac: 'kisacik', sacRenk: '#d9d9de', ust: 'gomlek', ustRenk: '#f3e3c3', alt: 'pantolon', altRenk: '#7a6248', dis: 'hirka', disRenk: '#8d5a34', corap: 'yok', ayak: 'bot', ayakRenk: '#5a3825', gozluk: 'yuvarlak', elde: 'baston', sakal: 'yok', agiz: 'gulumse' },
   },
 };
 const yasAl = (k, yas) => {
