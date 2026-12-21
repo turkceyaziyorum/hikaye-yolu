@@ -738,3 +738,4 @@ body.genis #app { max-width: 1240px; }
 .kh-sec .secenek { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; text-align: center; font-size: 15px; line-height: 1.3; }
 .kh-sec img { width: 100%; max-width: 150px; aspect-ratio: 1; object-fit: contain; border-radius: 12px; }
 @media (max-width: 520px) { .kh-sec { gap: 6px; } .kh-sec .secenek { font-size: 13px; padding: 6px; } }
+.kh-ad { margin: 12px 0 0; font-size: 18px; font-weight: 900; color: #1e3a34; }

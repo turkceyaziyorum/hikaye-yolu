@@ -1234,46 +1234,53 @@ const RENDER = {
     const onizleme = () => { const m = metinAl(); return m.govde || m.baslik ? `<div class="hikaye-onizleme">${m.baslik ? `<h4>${esc(m.baslik)}</h4>` : ''}${esc(m.govde)}</div>` : ''; };
     // Hazır cümleler plana göre: {yer}/{Zaman} kartta seçilen öneriyle dolar (öğrenci kendisi yazdıysa o cümle gösterilmez),
     // olaya bağlı cümleler seçilen olaya göre gelir. Kendi kahramanını yazan öğrenci cümlelerini kendisi yazar.
+    // Ada ek: "Ela" → Ela’nın / Ela’ya, "Can" → Can’ın / Can’a (ünlü uyumu ve kaynaştırma).
+    const adEk = (ad, tur) => { const l = ad.toLocaleLowerCase('tr'), u = (l.match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ['e'])[0], ses = /[aeıioöuü]$/.test(l);
+      return ad + '’' + (tur === 'in' ? (ses ? 'n' : '') + ({ a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[u]) + 'n' : (ses ? 'y' : '') + ('aıou'.includes(u) ? 'a' : 'e')); };
     const hazir = a => {
-      const v = a.secenekler[R.karakter]; if (!v) return [];
-      const U = planAdim ? planAdim.unsurlar : [], liste = k => (U.find(u => u.k === k) || { secenekler: {} }).secenekler[R.karakter] || [];
-      if (v.olay) { const i = liste('olay').indexOf(R.plan.olay); return i < 0 ? [] : v.olay[i]; }
-      const yer = liste('yer').includes(R.plan.yer) ? R.plan.yer : null, zm = liste('zaman').includes(R.plan.zaman) ? R.plan.zaman : null;
+      const v = a.secenekler[R.karakter]; if (!v || !R.ad) return [];
+      const U = planAdim ? planAdim.unsurlar : [], un = k => U.find(u => u.k === k) || { secenekler: {} }, sira = k => (un(k).secenekler[R.karakter] || []).indexOf(R.plan[k]);
+      const doldur = x => x.replace('{kahraman}', `${R.ad} adında ${un('kahraman').tur[R.karakter][0]}`).replace('{ad’ın}', adEk(R.ad, 'in')).replace('{ad’a}', adEk(R.ad, 'a')).split('{ad}').join(R.ad);
+      if (v.olay) { const i = sira('olay'); return i < 0 ? [] : v.olay[i].map(doldur); }
+      const yi = sira('yer'), zi = sira('zaman'), yer = yi < 0 ? null : un('yer').cumle[R.karakter][yi], zm = zi < 0 ? null : un('zaman').cumle[R.karakter][zi];
       return v.filter(x => (!x.includes('{yer}') || yer) && (!x.includes('{Zaman}') || zm))
-        .map(x => x.replace('{yer}', yer).replace('{Zaman}', zm && zm.charAt(0).toLocaleUpperCase('tr') + zm.slice(1)));
+        .map(x => doldur(x.replace('{yer}', yer).replace('{Zaman}', zm && zm.charAt(0).toLocaleUpperCase('tr') + zm.slice(1))));
     };
-    const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return [P.kahraman && `Hikâyemizin kahramanı ${n(P.kahraman)}.`, (P.zaman || P.yer) && `Hikâye ${[P.zaman, P.yer].filter(Boolean).map(n).join(', ')} geçiyor.`, P.olay && `Olay: ${n(P.olay)}.`].filter(Boolean).join(' '); };
-    // Plan: dört kart. Her kartta kahramana uygun üç öneri var; çocuk birini seçer ya da kendisi yazar.
+    const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return planAdim.unsurlar.filter(u => (P[u.k] || '').trim()).map(u => `${u.ad}: ${n(P[u.k])}.`).join(' '); };
+    // Plan: dört kart. Kahraman kartında üç resimden biri seçilir ve ona ad verilir; diğer kartlarda kahramana uygun üç öneri var, çocuk birini seçer ya da kendisi yazar.
     const planSec = () => {
       const BAS = ['Hikâyemizi birlikte planlayalım! Dört kartı da dolduralım.', 'Nu planerar vi vår berättelse tillsammans! Vi fyller i alla fyra korten.'];
       const OK = ['Harika! Planımız hazır. Şimdi hikâyemizi yazmaya başlayalım.', 'Toppen! Vår plan är klar. Nu börjar vi skriva vår berättelse.'];
       const U = planAdim.unsurlar, P = R.plan, dolu = u => (P[u.k] || '').trim().length > 1; let acik = null, yeni = null;
-      const KH = U.find(x => x.k === 'kahraman'), oneri = u => u.k === 'kahraman' ? ek.karakterler.map(k => KH.secenekler[k.id][0]) : u.secenekler[R.karakter] || u.secenekler.hepsi;
+      const KH = U.find(x => x.k === 'kahraman'), oneri = u => u.k === 'kahraman' ? [] : u.secenekler[R.karakter] || [];
+      let khSec = R.karakter;
       const ciz = () => {
         const n = U.filter(dolu).length, hepsi = n === U.length, u = U.find(x => x.k === acik), sec = u && oneri(u);
         g.innerHTML = `${ust()}<div class="pl-ust"><div class="maskot-sira">${maskot(hepsi ? 'mutlu' : 'kalem', hepsi ? 'zipla' : '')}<div class="balon">${hepsi ? '🎉 ' + OK[0] : BAS[0]}</div></div>${yonergeHTML(...(hepsi ? OK : BAS))}
           <div class="pl-yildiz">${U.map((x, i) => `<span class="${i < n ? 'dolu' : ''}">⭐</span>`).join('')}</div></div>
           <div class="pl-izgara">${U.map(x => `<button class="pl-kart ${dolu(x) ? 'bitti' : ''} ${yeni === x.k ? 'yeni' : ''} ${acik === x.k ? 'acik' : ''}" data-k="${x.k}" style="--r:${x.renk}"><span class="pl-ikon">${x.ikon}</span><b>${x.ad}</b><span class="pl-deger">${dolu(x) ? esc(P[x.k].trim()) : 'Dokun ve seç'}</span>${dolu(x) ? '<span class="pl-tik">✓</span>' : ''}</button>`).join('')}</div>
-          ${u ? `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML([u.soru, ...sec.map(x => x.replace(/\.$/, '') + '.')].join(' '), u.sv, true)}
-            ${u.k === 'kahraman' ? `<div class="kh-sec">${ek.karakterler.map((k, i) => `<button class="secenek ${R.karakter === k.id ? 'secili' : ''}" data-i="${i}"><img src="${k.resim}" alt=""><span>${esc(sec[i])}</span></button>`).join('')}</div>`
+          ${u ? `<div class="pl-panel" style="--r:${u.renk}"><h4>${u.ikon} ${esc(u.soru)}</h4>${yonergeHTML(u.k === 'kahraman' ? `${u.soru} ${u.adSoru}` : [u.soru, ...sec.map(x => x.replace(/\.$/, '') + '.')].join(' '), u.k === 'kahraman' ? `${u.sv} ${u.adSv}` : u.sv, true)}
+            ${u.k === 'kahraman' ? `<div class="kh-sec">${ek.karakterler.map((k, i) => `<button class="secenek ${khSec === k.id ? 'secili' : ''}" data-i="${i}" aria-label="${esc(k.ad)}"><img src="${k.resim}" alt=""></button>`).join('')}</div><p class="kh-ad">✏️ ${esc(u.adSoru)}</p>`
               : `<div class="secenekler">${sec.map((x, i) => `<button class="secenek ${P[u.k] === x ? 'secili' : ''}" data-i="${i}">${esc(x)}</button>`).join('')}</div>`}
-            <input class="metin-gir" id="plGir" placeholder="İstersen kendin yaz…" value="${esc(sec.includes(P[u.k]) ? '' : P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>` : ''}
+            <input class="metin-gir" id="plGir" placeholder="${u.k === 'kahraman' ? 'Kahramanının adını yaz…' : 'İstersen kendin yaz…'}" value="${esc(u.k === 'kahraman' ? R.ad || '' : sec.includes(P[u.k]) ? '' : P[u.k] || '')}"><button class="ikon-btn pl-tamam" id="plTamam">✔ Tamam</button></div>` : ''}
           ${n ? `<div class="pl-ozet">📝 ${esc(planOzet())}</div>` : ''}`;
         yonergeBagla(g);
         g.querySelectorAll('.pl-kart').forEach(b => b.onclick = () => { yeni = null; acik = acik === b.dataset.k ? null : b.dataset.k; ses('tik'); sustur(); ciz(); if (acik) { konus(U.find(x => x.k === acik).soru); g.querySelector('.pl-panel').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
         if (u) {
           const gir = g.querySelector('#plGir');
-          const kapat = (v, kim) => { if (v.trim().length > 1) {
+          const kapat = v => { if (v.trim().length > 1) {
             if (u.k === 'kahraman') {
-              // Kahraman değişince önceki kahramana ait hazır öneriler kartlardan silinir.
-              const yeniK = kim === undefined ? null : kim;
-              if (yeniK !== R.karakter) { U.forEach(x => { if (x !== KH && Object.values(x.secenekler).some(l => l.includes(P[x.k]))) delete P[x.k]; }); R.secim = {}; R.kendi = {}; }
-              R.karakter = yeniK;
+              // Kahraman değişince önceki kahramana ait öneriler kartlardan silinir.
+              if (khSec !== R.karakter) { U.forEach(x => { if (x !== KH && Object.values(x.secenekler).some(l => l.includes(P[x.k]))) delete P[x.k]; }); R.secim = {}; R.kendi = {}; }
+              R.karakter = khSec; R.ad = v.trim(); v = `${R.ad}, ${KH.tur[khSec][0]}`;
             }
             P[u.k] = v; ses('dogru'); yeni = u.k; const sira = U.find(x => !dolu(x)); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-          g.querySelectorAll('.pl-panel .secenek').forEach(b => b.onclick = () => kapat(sec[+b.dataset.i], u.k === 'kahraman' ? ek.karakterler[+b.dataset.i].id : undefined));
-                    gir.onkeydown = e => { if (e.key === 'Enter' && gir.value.trim()) kapat(gir.value); };
-          g.querySelector('#plTamam').onclick = () => gir.value.trim() ? kapat(gir.value) : kapat(P[u.k] || '', u.k === 'kahraman' ? R.karakter : undefined);
+          // Kahraman: resme dokununca seçilir, ad yazılıp Tamam'a basılınca kart dolar.
+          const khTamam = () => { if (!khSec) { ses('yanlis'); bilgiKutusu('Önce bir kahraman seç.', 1800); return; } if (gir.value.trim().length < 2) { ses('yanlis'); bilgiKutusu('Kahramanına bir ad ver.', 1800); gir.focus(); return; } kapat(gir.value); };
+          g.querySelectorAll('.pl-panel .secenek').forEach(b => b.onclick = () => { if (u.k !== 'kahraman') return kapat(sec[+b.dataset.i]);
+            khSec = ek.karakterler[+b.dataset.i].id; ses('tik'); g.querySelectorAll('.kh-sec .secenek').forEach(x => x.classList.toggle('secili', x === b)); gir.focus(); });
+          gir.onkeydown = e => { if (e.key === 'Enter') u.k === 'kahraman' ? khTamam() : gir.value.trim() && kapat(gir.value); };
+          g.querySelector('#plTamam').onclick = () => u.k === 'kahraman' ? khTamam() : kapat(gir.value.trim() ? gir.value : P[u.k] || '');
         }
         bar({ etiket: hepsi ? 'YAZMAYA BAŞLAYALIM ✏️' : `${n} / ${U.length} KART`, aktif: hepsi, tikla: () => { ses('dogru'); sustur(); R.adim++; adimCiz(); window.scrollTo(0, 0); } });
       };
