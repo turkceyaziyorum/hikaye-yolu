@@ -103,6 +103,7 @@ function eldeParca(k) {
   const t = k.ten, el = D(173, 252, 10, t);
   return {
     cantasi: () => iki(cz('M97 166 C92 186 92 206 94 224', CIZ, 11) + cz('M97 166 C92 186 92 206 94 224', '#e2703a', 6)),
+    baston: () => cz('M188 362 V236 C188 218 166 218 166 234', CIZ, 11) + cz('M188 362 V236 C188 218 166 218 166 234', '#9a6236', 6) + D(180, 250, 10, t),
     atki: () => Y('M130 172 L148 172 L152 222 L136 224Z', '#e5534b') + cz('M135 194 L149 192 M137 208 L150 206', '#ffffff', 4) + Y('M96 154 C104 168 136 168 144 154 C152 162 150 178 140 180 C126 186 112 186 100 180 C90 178 88 162 96 154Z', '#e5534b'),
     kitap: () => Y('M152 232 L190 226 L194 264 L156 270Z', '#3a86ff') + cz('M162 242 L183 239 M163 250 L178 248', '#ffffff', 3) + D(172, 259, 8, t),
     balon: () => cz('M174 250 C188 220 196 190 206 152', CIZ, 2) + `<ellipse cx="208" cy="124" rx="24" ry="29" fill="#ef476f" stroke="${CIZ}" stroke-width="3"/>` + cz('M197 110 C201 103 206 101 211 101', '#ffc2d1', 4) + el,
@@ -114,16 +115,20 @@ function eldeParca(k) {
 function yuzParca(k) {
   const kiz = k.cins === 'kiz', ortu = k.bas === 'basortu', t = k.ten, tk = koyu(t, .86), r = k.sacRenk, gz = k.goz, gr = k.gozRenk;
   let b = ortu ? '' : iki(D(68, 104, 11, t) + cz('M64 101 C68 99 70 104 67 108', tk));
-  b += Y('M69 94 C69 46 171 46 171 94 C171 130 150 154 120 154 C90 154 69 130 69 94Z', t);
-  if (k.yanak !== 'sade') b += iki('<ellipse cx="87" cy="124" rx="10" ry="6.5" fill="#ff7b7b" opacity=".38"/>');
+  const buyuk = k.yas === 'yetiskin' || k.yas === 'yasli';
+  b += Y(k.yas === 'cocuk' ? 'M69 96 C69 46 171 46 171 96 C174 134 152 153 120 153 C88 153 66 134 69 96Z' : !kiz && buyuk ? 'M69 94 C69 46 171 46 171 94 C171 124 165 141 144 153 C131 159 109 159 96 153 C75 141 69 124 69 94Z' : 'M70 94 C70 46 170 46 170 94 C170 128 147 157 120 157 C93 157 70 128 70 94Z', t);
+  if (kiz && buyuk && !ortu) b += iki(D(66, 121, 4.5, k.yas === 'yasli' ? '#ffffff' : '#ffcb3d', 2));
+  if (k.yanak !== 'sade') b += iki(`<ellipse cx="87" cy="124" rx="10" ry="6.5" fill="#ff7b7b" opacity="${k.yas === 'cocuk' ? .5 : buyuk ? .18 : .3}"/>`);
   if (k.yanak === 'cil') b += iki([[80, 119], [88, 117], [94, 122], [84, 125]].map(([x, y]) => D(x, y, 1.7, koyu(t, .62), 0)).join(''));
   const kirpik = kiz ? cz('M89 95 L82 90 M92 91 L87 85') : '', bu = gz === 'saskin';
+  const go = { cocuk: 1.08, genc: .98, yetiskin: .8, yasli: .72 }[k.yas], yuzB = b; b = '';
   if (gz === 'gulen') b += iki(cz('M89 106 Q99 93 109 106', CIZ, 4) + (kiz ? cz('M89 104 L83 101') : ''));
   else if (gz === 'uykulu') b += iki(cz('M89 103 Q99 111 109 103', CIZ, 4));
   else {
     b += iki(`<ellipse cx="99" cy="104" rx="${bu ? 13 : 11}" ry="${bu ? 15 : 13}" fill="#ffffff" stroke="${CIZ}" stroke-width="2.5"/>` + D(100, 105, bu ? 6 : 8, gr, 0) + D(100, 105, bu ? 3 : 4.5, '#1d1614', 0) + kirpik) + D(97, 101, 2.8, '#ffffff', 0) + D(137, 101, 2.8, '#ffffff', 0);
     if (gz === 'yarim') b += iki(Y('M87 100 C88 87 110 87 111 100Z', t, 'stroke-width="2.5"'));
   }
+  b = yuzB + `<g transform="translate(0 ${(104 - 104 * go).toFixed(1)}) scale(1 ${go})">${b}</g>`;
   const kr = k.sac === 'kel' || ortu ? '#5a4033' : koyu(r, .7);
   b += iki(cz({ normal: 'M88 84 Q98 77 109 82', kalkik: 'M88 78 Q98 69 109 76', kizgin: 'M87 78 L110 88', uzgun: 'M87 88 Q98 78 109 77', kalin: 'M87 83 Q98 76 110 82' }[k.kas], kr, k.kas === 'kalin' ? 7 : 4.5));
   b += cz('M116 118 Q120 122 124 118', koyu(t, .6), 3);
@@ -137,8 +142,9 @@ function yuzParca(k) {
     dil: Y('M121 136 H133 V142 C133 151 121 151 121 142Z', '#ff8a8a', 'stroke-width="2"') + cz('M106 131 Q120 141 134 131', ag, 3.5),
     duz: cz('M108 134 H132', ag, 3.5),
   }[k.agiz];
-  if (k.yas === 'yasli') b += iki(cz('M79 113 L74 117 M80 118 L76 123 M99 125 Q95 131 98 136', tk, 2.5)) + cz('M106 69 Q120 65 134 69', tk, 2.5);
-  if (!kiz && k.yas !== 'cocuk') {
+  if (k.yas === 'yasli') { const kv = koyu(t, .72); b += iki(cz('M80 108 L73 105 M80 112 L73 113 M80 116 L74 121 M90 117 Q99 122 108 117 M101 124 Q94 131 97 140', kv, 2.4)) + cz('M100 74 Q120 69 140 74 M106 67 Q120 63 134 67', kv, 2.4); }
+  if (k.yas === 'yetiskin') b += iki(cz('M102 126 Q98 130 99 134', koyu(t, .78), 2));
+  if (!kiz && buyuk) {
     const agizBos = 'M104 131 Q120 126 136 131 Q132 146 120 146 Q108 146 104 131Z', ust = 'C160 126 146 122 134 122 C126 119 114 119 106 122 C94 122 80 126 70 108Z ';
     if (k.sakal === 'sakal') b += Y('M70 108 C74 146 94 166 120 166 C146 166 166 146 170 108 ' + ust + agizBos, r, 'fill-rule="evenodd"');
     if (k.sakal === 'uzunsakal') b += Y('M70 108 C72 150 96 204 120 206 C144 204 168 150 170 108 ' + ust + agizBos, r, 'fill-rule="evenodd"');
@@ -155,7 +161,7 @@ function basParca(k) {
   if (k.bas === 'basortu') return Y('M58 104 C48 22 192 22 182 104 C184 140 172 156 164 174 C146 198 94 198 76 174 C68 156 56 140 58 104Z M120 58 C90 58 74 80 75 106 C76 134 96 152 120 152 C144 152 164 134 165 106 C166 80 150 58 120 58Z', br, 'fill-rule="evenodd"') + cz('M72 72 C84 50 104 43 122 43 M90 170 C108 182 136 180 152 167', koyu(br), 3);
   const [, , on, on2] = sacAl(k);
   let h = '';
-  if (on) h += Y(on, r) + (['dik', 'daginik'].includes(k.sac) ? '' : cz('M86 47 C96 39 106 37 116 37', koyu(r, 1.35), 4));
+  if (on) h += Y(on, r) + (['dik', 'daginik', 'kisacik'].includes(k.sac) ? '' : cz('M86 47 C96 39 106 37 116 37', koyu(r, 1.35), 4));
   h = kirp(k, h + (on2 || ''));
   return h + ({
     kep: Y('M61 80 C50 2 190 2 179 80 C150 68 90 68 61 80Z', br) + cz('M120 25 V70 M90 33 C82 46 79 60 79 74 M150 33 C158 46 161 60 161 74', koyu(br)) + D(120, 23, 4.5, koyu(br), 2) + Y('M60 79 C86 62 154 62 180 79 C190 93 172 93 120 83 C68 93 50 93 60 79Z', koyu(br, .88)),
@@ -166,6 +172,8 @@ function basParca(k) {
     bant: cz('M70 76 C80 46 160 46 170 76', CIZ, 14) + cz('M70 76 C80 46 160 46 170 76', br, 8.5),
   }[k.bas] || '');
 }
+/* yaşa göre: boy, baş büyüklüğü, genişlik, başın öne eğilmesi (x, y, derece) */
+const BOYUT = { cocuk: [.8, 1, 1, 0, 0, 0], genc: [1.04, .86, .9, 0, 0, 0], yetiskin: [1.18, .8, 1.08, 0, 0, 0], yasli: [.98, .84, 1.06, 9, 9, 6] };
 function svg(k, kutu) {
   const [arka1, arka2] = sacAl(k); let ark = '';
   if (k.bas !== 'basortu') ark = kirp(k, arka1 + (arka2 ? Y(arka2, koyu(k.sacRenk, .9)) : ''));
@@ -173,8 +181,9 @@ function svg(k, kutu) {
   if (k.dis === 'pelerin') g += Y('M92 166 C70 210 58 270 50 322 C90 334 150 334 190 322 C182 270 170 210 148 166Z', koyu(k.disRenk, .9)) + iki(cz('M80 240 C75 270 72 296 71 322', koyu(k.disRenk, .75)));
   if (k.elde === 'cantasi') g += Y('M72 176 H168 C178 180 178 250 170 256 H70 C62 250 62 180 72 176Z', '#c95f2e');
   g += altParca(k) + ayakkabi(k) + ustParca(k) + disParca(k) + eldeParca(k);
-  const c = k.yas === 'cocuk', en = { zayif: .88, orta: 1, tombul: 1.2 }[k.beden], sy = c ? 1 : 1.14, sb = c ? 1 : .86, by = 368 - 210 * sy;
-  const gt = `translate(${(120 - 120 * en).toFixed(1)} ${(368 - 368 * sy).toFixed(1)}) scale(${en} ${sy})`, bt = `translate(${(120 - 120 * sb).toFixed(1)} ${(by - 158 * sb).toFixed(1)}) scale(${sb})`;
+  const ham = kutu && kutu !== TUM, [by1, ba, en1, dx, dy, don] = ham ? [1, 1, 1, 0, 0, 0] : BOYUT[k.yas];
+  const en = { zayif: .88, orta: 1, tombul: 1.2 }[k.beden] * en1, omuz = 368 - 210 * by1 + dy;
+  const gt = `translate(${(120 - 120 * en).toFixed(1)} ${(368 - 368 * by1).toFixed(1)}) scale(${en.toFixed(3)} ${by1})`, bt = `translate(${(120 - 120 * ba + dx).toFixed(1)} ${(omuz - 158 * ba).toFixed(1)}) scale(${ba}) rotate(${don} 120 158)`;
   return `<svg viewBox="${kutu || '0 -8 240 380'}" xmlns="http://www.w3.org/2000/svg"><g transform="${bt}">${ark}</g><g transform="${gt}">${g}</g><g transform="${bt}">${yuzParca(k)}${basParca(k)}</g></svg>`;
 }
 
@@ -184,9 +193,9 @@ const SACR = ['#2b1d1a', '#5a3825', '#8d5a34', '#c98a4b', '#f0c867', '#d9622b', 
 const TEN = ['#ffe0cc', '#f9cfb0', '#f0b98f', '#dda06f', '#c08052', '#9a6240', '#74462d', '#503021'];
 const BAS = '34 -6 172 172', BOY = '34 150 172 172', AYAK = '54 268 132 100', TUM = '0 -8 240 380';
 const kat = (ad, ikon, a, kutu, sec, renk) => ({ ad, ikon, a, kutu, sec, renk });
-const katlar = k => { const kz = k.cins === 'kiz', cc = k.yas === 'cocuk', yok = ['yok', 'Yok']; return [
+const katlar = k => { const kz = k.cins === 'kiz', cc = !['yetiskin', 'yasli'].includes(k.yas), yok = ['yok', 'Yok']; return [
   kat('Ten', '🖐️', null, null, null, ['ten', TEN]),
-  kat('Yaş', '🎂', 'yas', TUM, [['cocuk', 'Çocuk'], ['yetiskin', 'Yetişkin'], ['yasli', 'Yaşlı']]),
+  kat('Yaş', '🎂', 'yas', TUM, [['cocuk', 'Çocuk'], ['genc', 'Genç'], ['yetiskin', 'Yetişkin'], ['yasli', 'Yaşlı']]),
   kat('Vücut', '🧍', 'beden', TUM, [['zayif', 'Zayıf'], ['orta', 'Orta'], ['tombul', 'Tombul']]),
   kat('Saç', '💇', 'sac', kz ? '14 -6 212 224' : BAS, kz ? [['duz', 'Uzun düz'], ['dalgali', 'Dalgalı'], ['atkuyrugu', 'At kuyruğu'], ['orgu', 'Örgülü'], ['ikikuyruk', 'İki kuyruk'], ['topuzlar', 'İki topuz'], ['topuz', 'Topuz'], ['kut', 'Küt'], ['kivircikuzun', 'Kıvırcık']] : [['kisa', 'Kısa'], ['yandan', 'Yana taralı'], ['dik', 'Dik'], ['daginik', 'Dağınık'], ['kivircik', 'Kıvırcık'], ['uzunerkek', 'Uzun'], ['kisacik', 'Çok kısa'], ['kel', 'Saçsız']], ['sacRenk', SACR]),
   kat('Göz', '👁️', 'goz', BAS, [['acik', 'Açık'], ['gulen', 'Gülen'], ['saskin', 'Şaşkın'], ['yarim', 'Sakin'], ['uykulu', 'Uykulu']], ['gozRenk', ['#6b4226', '#2b1d1a', '#3a86d8', '#3f9b5f', '#a3813c', '#7d8794']]),
@@ -201,14 +210,33 @@ const katlar = k => { const kz = k.cins === 'kiz', cc = k.yas === 'cocuk', yok =
   kat('Çorap', '🧦', 'corap', AYAK, [yok, ['kisa', 'Kısa'], ['uzun', 'Uzun'], ['renkli', 'Renkli']]),
   kat('Ayakkabı', '👟', 'ayak', AYAK, [['spor', 'Spor'], ['bot', 'Bot'], ...(kz ? [['babet', 'Babet']] : []), ['sandalet', 'Sandalet']], ['ayakRenk', RENK]),
   kat('Şapka', '🧢', 'bas', BAS, [yok, ['kep', 'Kep'], ['bere', 'Bere'], ['hasir', 'Hasır şapka'], ['tac', 'Taç'], ...(kz ? [['kurdele', 'Kurdele'], ['bant', 'Saç bandı'], ['basortu', 'Başörtüsü']] : [])], ['basRenk', RENK]),
-  kat('Eşya', '🎒', 'elde', TUM, [yok, ['cantasi', 'Sırt çantası'], ['atki', 'Atkı'], ['kitap', 'Kitap'], ['balon', 'Balon'], ['cicek', 'Çiçek'], ['top', 'Top'], ['asa', 'Sihirli değnek']]),
+  kat('Eşya', '🎒', 'elde', TUM, [yok, ['cantasi', 'Sırt çantası'], ['atki', 'Atkı'], ['kitap', 'Kitap'], ['balon', 'Balon'], ['cicek', 'Çiçek'], ['top', 'Top'], ['asa', 'Sihirli değnek'], ['baston', 'Baston']]),
 ]; };
-const yeni = cins => ({ cins, yas: 'cocuk', beden: 'orta', ten: TEN[1], goz: 'acik', gozRenk: '#6b4226', kas: 'normal', agiz: 'kahkaha', yanak: 'pembe', sakal: 'yok', gozluk: 'yok', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', bas: 'yok', basRenk: '#ef476f', elde: 'yok', alt: 'pantolon', altRenk: '#3a5fcd',
-  ...(cins === 'kiz' ? { sac: 'duz', sacRenk: '#8d5a34', ust: 'cizgili', ustRenk: '#ff8fc7', ayakRenk: '#ef476f' } : { sac: 'kisa', sacRenk: '#5a3825', ust: 'yildizli', ustRenk: '#2fb36d', ayakRenk: '#ff8c42' }) });
+/* her yaşın kendi görünüşü: yaş değişince yalnızca öğrencinin elle değiştirmediği parçalar değişir */
+const YAS = {
+  kiz: {
+    cocuk: { sac: 'ikikuyruk', sacRenk: '#8d5a34', ust: 'cizgili', ustRenk: '#ff8fc7', alt: 'etek', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ef476f', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha' },
+    genc: { sac: 'atkuyrugu', sacRenk: '#8d5a34', ust: 'kapuson', ustRenk: '#8e5bd6', alt: 'tayt', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis' },
+    yetiskin: { sac: 'dalgali', sacRenk: '#5a3825', ust: 'gomlek', ustRenk: '#ffffff', alt: 'etek', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'babet', ayakRenk: '#3a3f55', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'gulumse' },
+    yasli: { sac: 'topuz', sacRenk: '#d9d9de', ust: 'elbise', ustRenk: '#a05c8c', alt: 'etek', altRenk: '#8d5a34', dis: 'hirka', disRenk: '#2f8f7a', corap: 'kisa', ayak: 'babet', ayakRenk: '#8d5a34', gozluk: 'yuvarlak', elde: 'baston', sakal: 'yok', agiz: 'gulumse' },
+  },
+  erkek: {
+    cocuk: { sac: 'kisa', sacRenk: '#5a3825', ust: 'yildizli', ustRenk: '#2fb36d', alt: 'sort', altRenk: '#3a5fcd', dis: 'yok', disRenk: '#ffd166', corap: 'uzun', ayak: 'spor', ayakRenk: '#ff8c42', gozluk: 'yok', elde: 'yok', sakal: 'yok', agiz: 'kahkaha' },
+    genc: { sac: 'daginik', sacRenk: '#5a3825', ust: 'kapuson', ustRenk: '#ff8c42', alt: 'pantolon', altRenk: '#3a3f55', dis: 'yok', disRenk: '#ffd166', corap: 'kisa', ayak: 'spor', ayakRenk: '#3aa6ff', gozluk: 'yok', elde: 'cantasi', sakal: 'yok', agiz: 'dis' },
+    yetiskin: { sac: 'yandan', sacRenk: '#2b1d1a', ust: 'gomlek', ustRenk: '#ffffff', alt: 'pantolon', altRenk: '#3a3f55', dis: 'ceket', disRenk: '#3a5fcd', corap: 'yok', ayak: 'bot', ayakRenk: '#8d5a34', gozluk: 'yok', elde: 'yok', sakal: 'biyik', agiz: 'gulumse' },
+    yasli: { sac: 'kisacik', sacRenk: '#d9d9de', ust: 'gomlek', ustRenk: '#f3e3c3', alt: 'pantolon', altRenk: '#7a6248', dis: 'hirka', disRenk: '#8d5a34', corap: 'yok', ayak: 'bot', ayakRenk: '#5a3825', gozluk: 'yuvarlak', elde: 'baston', sakal: 'sakal', agiz: 'gulumse' },
+  },
+};
+const yasAl = (k, yas) => {
+  const n = { ...k, yas }, e = YAS[k.cins][k.yas], y = YAS[k.cins][yas];
+  Object.keys(y).forEach(a => { if (k[a] === e[a]) n[a] = y[a]; });
+  return n;
+};
+const yeni = cins => ({ cins, yas: 'cocuk', beden: 'orta', ten: TEN[1], goz: 'acik', gozRenk: '#6b4226', kas: 'normal', yanak: 'pembe', bas: 'yok', basRenk: '#ef476f', ...YAS[cins].cocuk });
 /* bir seçeneğin küçük resmi: o seçenek görünsün diye üstünü örten şeyler kaldırılır */
 function kucukResim(k, q, v) {
+  if (q.a === 'yas') return svg(yasAl(k, v), q.kutu);
   const n = { ...k, [q.a]: v };
-  if (q.a !== 'yas' && q.a !== 'sakal') n.yas = 'cocuk';
   if (q.a === 'sac') n.bas = 'yok';
   if (['goz', 'kas', 'agiz'].includes(q.a)) n.gozluk = 'yok';
   if (q.a === 'goz' || q.a === 'kas') n.sac = k.cins === 'kiz' ? 'topuz' : 'kisa';
@@ -221,14 +249,14 @@ function kucukResim(k, q, v) {
 }
 const sec = l => l[Math.floor(Math.random() * l.length)];
 function rastgele(k) {
-  const n = { ...yeni(k.cins), yas: k.yas };
+  const n = yasAl(yeni(k.cins), k.yas);
   katlar(n).forEach(q => {
     if (q.a && q.a !== 'yas') n[q.a] = ['dis', 'bas', 'elde', 'gozluk'].includes(q.a) && Math.random() < .55 ? 'yok' : sec(q.sec)[0];
     if (q.renk) n[q.renk[0]] = sec(q.renk[1]);
   });
   if (n.goz === 'uykulu') n.goz = 'acik';
-  if (n.yas === 'yasli') n.sacRenk = '#d9d9de';
+  if (n.yas === 'yasli') { n.sacRenk = '#d9d9de'; if (n.elde === 'yok') n.elde = 'baston'; }
   return n;
 }
-window.HY_KARAKTER = { svg, katlar, yeni, rastgele, kucukResim };
+window.HY_KARAKTER = { svg, katlar, yeni, rastgele, kucukResim, yasAl };
 })();

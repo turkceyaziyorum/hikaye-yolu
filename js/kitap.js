@@ -222,11 +222,10 @@ function tasarla() {
     <div class="ksec"><div class="bas">${q.ikon} ${q.ad}</div>${q.sec ? `<div class="kizg ${q.kutu.endsWith(' 380') ? 'boy' : ''}">${q.sec.map(([v, a]) => `<button class="${K[q.a] === v ? 'sec' : ''}" data-v="${v}">${H.kucukResim(K, q, v)}<small>${a}</small></button>`).join('')}</div>` : ''}${renkler}</div>${eskiler}`;
   P.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { KSEK = b.dataset.q; tasarla(); });
   P.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
-    K[q.a] = b.dataset.v;
-    if (q.a === 'yas') { if (K.yas === 'yasli') { K.eskiSac = K.eskiSac || K.sacRenk; K.sacRenk = '#d9d9de'; } else if (K.eskiSac) { K.sacRenk = K.eskiSac; delete K.eskiSac; } }
+    if (q.a === 'yas') K = H.yasAl(K, b.dataset.v); else K[q.a] = b.dataset.v;
     if (q.a === 'alt' && K.ust === 'elbise') K.ust = 'tisort';
     tasarla(); });
-  const renk = r => { K[q.renk[0]] = r; if (q.renk[0] === 'sacRenk') delete K.eskiSac; tasarla(); };
+  const renk = r => { K[q.renk[0]] = r; tasarla(); };
   P.querySelectorAll('[data-r]').forEach(b => b.onclick = () => renk(b.dataset.r));
   const ci = P.querySelector('input[type=color]'); if (ci) ci.onchange = () => renk(ci.value);
   P.querySelector('[data-is=don]').onclick = () => { K = null; tasarla(); };
