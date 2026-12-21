@@ -23,12 +23,16 @@ function kaydetYerel() {
   localStorage.setItem(LS('ilerleme'), JSON.stringify(S.ilerleme));
   localStorage.setItem(LS('yazilar'), JSON.stringify(S.yazilar));
 }
+// Sıfırlanan deneme: bu andan önce bitirilmiş 4. aşama yazıları cihazdan ya da eski bir sekmeden geri gelmesin.
+const SIFIR4 = '2026-12-21T12:08:55.000Z';
+const eski4 = v => !!(v && v.bitti && v.bitti < SIFIR4);
 function yukleYerel() {
   try {
     S.ilerleme = JSON.parse(localStorage.getItem(LS('ilerleme')) || '{}');
     S.yazilar = JSON.parse(localStorage.getItem(LS('yazilar')) || '{}');
     I.metinler = JSON.parse(localStorage.getItem(LS('metinler')) || '{}');
   } catch (e) { S.ilerleme = {}; S.yazilar = {}; I.metinler = {}; }
+  if (eski4(S.yazilar[4])) { delete S.yazilar[4]; delete S.ilerleme['4.1']; kaydetYerel(); }
 }
 // Hikâye metinleri uygulama dosyalarında değil, Supabase'te durur; yalnızca geçerli kodla gelir.
 async function metinleriYukle() {
@@ -69,7 +73,7 @@ async function guvenliRpc(fn, body) {
   }
 }
 async function kuyrukGonder() {
-  const q = JSON.parse(localStorage.getItem(KUYRUK) || '[]'); if (!q.length) return;
+  const q = JSON.parse(localStorage.getItem(KUYRUK) || '[]').filter(x => !eski4(x.body && x.body.p_veri)); if (!q.length) return;
   const kalan = [];
   for (const x of q) { try { await rpc(x.fn, x.body); } catch (e) { kalan.push(x); } }
   localStorage.setItem(KUYRUK, JSON.stringify(kalan));
@@ -86,6 +90,7 @@ async function senkron() {
     const yz = await rpc('yazi_getir', { p_kod: S.kod, p_hafta: H });
     S.ogretmen = [];
     (yz || []).forEach(x => {
+      if (x.asama === 4 && eski4(x.veri)) return;
       if (!S.yazilar[x.asama]) S.yazilar[x.asama] = x.veri;
       if (x.ogretmen_geri_bildirim) S.ogretmen.push(x);
     });
