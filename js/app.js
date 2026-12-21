@@ -1292,7 +1292,7 @@ const RENDER = {
     const PLAN_OK = ['Harika! Planın hazır. Şimdi hikâyeni yazmaya başlayabilirsin.', 'Toppen! Din plan är klar. Nu kan du börja skriva din berättelse.'];
     const BIRLES = [`Bütün adımları birleştirdim! Hikâyeni oku. İstersen burada düzeltebilirsin. Hikâyen en az ${ek.hedefCumle} cümle olsun.`, `Jag har satt ihop alla steg! Läs din berättelse. Du kan ändra här om du vill. Berättelsen ska ha minst ${ek.hedefCumle} meningar.`];
     const resim = () => ek.resimler.find(r => r.id === Y.resim);
-    const ust = () => `<div class="taslak-adimlar">${ek.adimlar.map((a, i) => `<span class="ta ${i === Y.adim ? 'aktif' : i < Y.adim ? 'bitti' : ''}">${a.ikon} ${esc(a.ad)}</span>`).join('')}<span class="ta ${Y.adim >= ek.adimlar.length ? 'aktif' : ''}">📖 Birleştir</span></div>`;
+    const ust = () => `<div class="taslak-adimlar">${ek.adimlar.map((a, i) => `<span class="ta ${i === Y.adim ? 'aktif' : i < Y.adim ? 'bitti' : ''}">${a.ikon} ${esc(a.ad)}</span>`).join('')}<span class="ta ${Y.adim >= ek.adimlar.length ? 'aktif' : ''}">👀 Gözden geçir</span></div>`;
     const birlestir = () => ['serim', 'dugum', 'cozum'].map(k => (Y.adimlar[k] || '').trim()).filter(Boolean).join('\n\n');
     const resimSec = () => {
       g.innerHTML = `<h3>Resmini seç</h3><div class="maskot-sira">${maskot('mutlu', 'zipla')}<div class="balon">Üç resme dikkatle bak. Hangisi sana bir hikâye anlatıyor? Birini seç!</div></div>
