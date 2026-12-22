@@ -1328,13 +1328,19 @@ const RENDER = {
       g.querySelectorAll('[data-b]').forEach(c => c.onclick = () => { ta.value = (ta.value.trim() + ' ' + c.dataset.b.replace('…', ' ')).trim() + ' '; ta.focus(); R.kendi[R.adim] = ta.value; guncel(); });
       guncel();
     };
+    // Gözden geçir: hikâye düzenlenebilir alanlarda gelir; öğrenci başlığı ve metni burada düzeltebilir.
     const gozdenGecir = () => {
-      const m = metinAl();
+      const m = metinAl(), d = R.duz = R.duz || { baslik: m.baslik, govde: m.govde };
       g.innerHTML = `${ust()}<div class="maskot-sira">${maskot('dedektif')}<div class="balon">Hikâyemizi baştan sona okuyalım ve kontrol edelim.</div></div>
-        <div class="yardim-sira"><button class="ikon-btn" id="dinleH">🔊 Hikâyeyi dinle</button></div>${onizleme()}`;
-      $('#dinleH').onclick = () => { D.yardim.dinle++; sustur(); konus(`${m.baslik}. ${m.govde}`); };
+        <div class="yardim-sira"><button class="ikon-btn" id="dinleH">🔊 Hikâyeyi dinle</button></div>
+        <p class="yonerge">✏️ Yanlış gördüğün yeri burada düzeltebilirsin.</p>
+        <div class="hikaye-onizleme"><input id="ggBaslik" value="${esc(d.baslik)}" style="width:100%;text-align:center;font-weight:800;font-size:1.15em;border:none;background:transparent;font-family:inherit;color:inherit">
+        <textarea id="ggGovde" style="width:100%;min-height:320px;border:none;background:transparent;font:inherit;color:inherit;line-height:inherit;resize:vertical">${esc(d.govde)}</textarea></div>`;
+      const gb = g.querySelector('#ggBaslik'), gv = g.querySelector('#ggGovde');
+      gb.oninput = () => { d.baslik = gb.value; }; gv.oninput = () => { d.govde = gv.value; };
+      $('#dinleH').onclick = () => { D.yardim.dinle++; sustur(); konus(`${d.baslik}. ${d.govde}`); };
       bar({ etiket: 'HİKÂYEMİZ HAZIR', tikla: () => {
-        S.yazilar[3] = { karakter: R.karakter, secimler: R.secim, kendi: R.kendi, ...metinAl() };
+        S.yazilar[3] = { karakter: R.karakter, secimler: R.secim, kendi: R.kendi, ...metinAl(), baslik: d.baslik.trim(), govde: d.govde.trim() };
         D.yanit[ek._i] = { karakter: R.karakter }; yaziKaydet(3, true); ileri();
       } });
     };
