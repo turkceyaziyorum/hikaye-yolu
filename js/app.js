@@ -1218,7 +1218,7 @@ const RENDER = {
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
 
-  // ── 3. aşama: Kalemi ile birlikte yazma ──
+  // ── 3. aşama: Dijibot ile birlikte yazma ──
   rehberliYazma(g, ek) {
     const R = { karakter: null, adim: 0, secim: {}, kendi: {}, plan: {} };
     const planAdim = ek.adimlar.find(a => a.plan);
