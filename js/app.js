@@ -698,7 +698,9 @@ const RENDER = {
 
   // E-kitap: her paragraf bir sayfa. Sesli okuma cümleleri işaretler, sayfayı çocuk çevirir.
   // Sesli okuma bir kez bitmeden devam düğmesi açılmaz.
+  // SAYFA_SERBEST: geçici olarak true; sesli okuma bitmeden sayfa geçişine izin verir. Kilidi geri açmak için false yap.
   ekitap(g, ek) {
+    const SAYFA_SERBEST = true;
     const m = I.metinler[ek.metin], t0 = Date.now();
     const sayfalar = m.paragraflar.map(p => p.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g) || [p]);
     const okunan = new Set();
@@ -713,7 +715,8 @@ const RENDER = {
         ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
       el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
       g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
-      g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1 || !okunan.has(s);
+      g.querySelector('#geri').disabled = s === 0; g.querySelector('#ileriS').disabled = s === sayfalar.length - 1 || (!SAYFA_SERBEST && !okunan.has(s));
+      if (SAYFA_SERBEST && s === sayfalar.length - 1) kilidiAc();
       g.querySelector('#ileriS').classList.toggle('dikkat', okunan.has(s) && s < sayfalar.length - 1);
       el.querySelectorAll('.soz').forEach(z => z.onclick = () => {
         D.yardim.sozluk++; const v = m.sozluk[z.dataset.k]; durdur();
