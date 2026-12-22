@@ -1329,19 +1329,14 @@ const RENDER = {
       guncel();
     };
     const gozdenGecir = () => {
-      const a = ek.adimlar[R.adim], m = metinAl(), onay = new Set();
+      const m = metinAl();
       g.innerHTML = `${ust()}<div class="maskot-sira">${maskot('dedektif')}<div class="balon">Hikâyemizi baştan sona okuyalım ve kontrol edelim.</div></div>
-        <div class="yardim-sira"><button class="ikon-btn" id="dinleH">🔊 Hikâyeyi dinle</button></div>${onizleme()}
-        <div style="margin-top:16px">${a.sorular.map((s, i) => `<div class="kl-madde"><div class="m">${esc(s)}</div><div class="eh"><button class="evet" data-i="${i}">👍 Evet</button></div></div>`).join('')}</div>`;
+        <div class="yardim-sira"><button class="ikon-btn" id="dinleH">🔊 Hikâyeyi dinle</button></div>${onizleme()}`;
       $('#dinleH').onclick = () => { D.yardim.dinle++; sustur(); konus(`${m.baslik}. ${m.govde}`); };
-      bar({ etiket: 'HİKÂYEMİZ HAZIR', aktif: false });
-      g.querySelectorAll('.evet').forEach(b => b.onclick = () => {
-        onay.add(b.dataset.i); b.classList.add('secili'); ses('tik');
-        if (onay.size === a.sorular.length) bar({ etiket: 'HİKÂYEMİZ HAZIR', tikla: () => {
-          S.yazilar[3] = { karakter: R.karakter, secimler: R.secim, kendi: R.kendi, ...metinAl() };
-          D.yanit[ek._i] = { karakter: R.karakter }; yaziKaydet(3, true); ileri();
-        } });
-      });
+      bar({ etiket: 'HİKÂYEMİZ HAZIR', tikla: () => {
+        S.yazilar[3] = { karakter: R.karakter, secimler: R.secim, kendi: R.kendi, ...metinAl() };
+        D.yanit[ek._i] = { karakter: R.karakter }; yaziKaydet(3, true); ileri();
+      } });
     };
     adimCiz();
   },

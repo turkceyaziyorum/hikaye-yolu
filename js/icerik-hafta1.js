@@ -332,8 +332,7 @@ window.HY_ICERIK = {
                     kiz: ['{ad’ın} Unutulmaz Günü', 'Büyük Sürpriz', 'Mutluluğun Sırrı'],
                     cocuk: ['{ad’ın} Zor Günü', 'Cesur Çocuk', 'Gerçek Arkadaşlar']
                   } },
-                { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true,
-                  sorular: ['Giriş bölümünde kahraman, yer ve zaman hakkında bilgi verildi mi?', 'Gelişme bölümünde bir sorun ortaya çıktı mı?', 'Sonuç bölümünde sorun çözüldü mü?', 'Olaylar sırayla anlatılıyor mu?', 'Cümleler büyük harfle başlıyor mu?', 'Cümlelerin sonunda nokta, soru ya da ünlem işareti var mı?'] }
+                { ad: 'Gözden geçir', ikon: '👀', gozdenGecir: true }
               ] }
           ]
         }
