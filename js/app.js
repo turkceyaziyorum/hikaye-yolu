@@ -1278,7 +1278,7 @@ const RENDER = {
             if (u.k === 'kahraman') {
               // Kahraman değişince önceki kahramana ait öneriler kartlardan silinir.
               if (khSec !== R.karakter) { U.forEach(x => { if (x !== KH && Object.values(x.secenekler).some(l => l.includes(P[x.k]))) delete P[x.k]; }); R.secim = {}; R.kendi = {}; }
-              R.karakter = khSec; R.ad = v.trim(); v = `${R.ad}, ${KH.tur[khSec][0]}`;
+              R.karakter = khSec; R.ad = v.trim().split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr') + w.slice(1)).join(' '); v = `${R.ad}, ${KH.tur[khSec][0]}`; // özel ad: her sözcük büyük harfle
             }
             P[u.k] = v; ses('dogru'); yeni = u.k; const sira = U.find(x => !dolu(x)); acik = sira ? sira.k : null; } ciz(); const pn = g.querySelector('.pl-panel'); if (pn) pn.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
           // Kahraman: resme dokununca seçilir, ad yazılıp Tamam'a basılınca kart dolar.
