@@ -1245,9 +1245,9 @@ const RENDER = {
       if (v.olayli) {
         // Gelişme: olaya göre üç cümle; yer ve zaman kartta seçildiyse cümlenin başına yerleşir, öğrenci kendisi yazdıysa o kısım çıkar.
         const i = sira('olay'), yi = sira('yer'), zi = sira('zaman'), l = i < 0 ? a.secenekler.genel : v.olayli[i];
-        const oz = v.ozel && v.ozel[`${yi}-${zi}-${i}`]; if (oz) return oz.map(doldur);
+        const oz = v.ozel && v.ozel[`${yi}-${zi}-${i}`];
         const yer = yi < 0 ? '' : un('yer').cumle[R.karakter][yi], zm = zi < 0 ? '' : un('zaman').cumle[R.karakter][zi];
-        return l.map(x => { const t = doldur(x.replace('{Zaman}', zm).replace('{yer}', yer)).replace(/\s+/g, ' ').trim(); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); });
+        return (oz || l).map(x => { const t = doldur(x.replace('{Zaman}', zm).replace('{yer}', yer)).replace(/\s+/g, ' ').trim(); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); });
       }
       const yi = sira('yer'), zi = sira('zaman'), yer = yi < 0 ? null : un('yer').cumle[R.karakter][yi], zm = zi < 0 ? null : un('zaman').cumle[R.karakter][zi];
       return v.filter(x => (!x.includes('{yer}') || yer) && (!x.includes('{Zaman}') || zm))
