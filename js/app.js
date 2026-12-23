@@ -13,8 +13,8 @@ if (new URLSearchParams(location.search).has('sifirla')) {
   Object.keys(localStorage).filter(k => k.startsWith('hy_')).forEach(k => localStorage.removeItem(k));
   history.replaceState(null, '', location.pathname);
 }
-// Deneme verileri 21 Aralık 2026'da silindi: her cihazda eski kopyalar bir kez temizlenir, sonraki kayıtlara dokunulmaz.
-const TEMIZLIK = '2026-12-21';
+// Deneme verileri 23 Aralık 2026'da yeniden silindi: her cihazda eski kopyalar bir kez temizlenir, sonraki kayıtlara dokunulmaz.
+const TEMIZLIK = '2026-12-23';
 if (localStorage.getItem('hy_temizlik') !== TEMIZLIK) {
   Object.keys(localStorage).filter(k => k.startsWith('hy_')).forEach(k => localStorage.removeItem(k));
   localStorage.setItem('hy_temizlik', TEMIZLIK);
