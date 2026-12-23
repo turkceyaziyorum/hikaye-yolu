@@ -1226,7 +1226,8 @@ const RENDER = {
     const R = { karakter: null, adim: 0, secim: {}, kendi: {}, plan: {} };
     const planAdim = ek.adimlar.find(a => a.plan);
     const metinAl = () => {
-      const ad = i => [...(R.secim[i] || []), (R.kendi[i] || '').trim()].filter(Boolean).join(' ');
+      // Öğrenci isterse kendi cümlesini seçtiği cümlenin önüne alır (R.once).
+      const ad = i => { const p = [...(R.secim[i] || []), (R.kendi[i] || '').trim()]; if (R.once && R.once[i]) p.reverse(); return p.filter(Boolean).join(' '); };
       const bIdx = ek.adimlar.findIndex(a => a.baslik);
       const govde = ek.adimlar.map((a, i) => (a.plan || a.baslik || a.gozdenGecir) ? '' : ad(i)).filter(Boolean).join('\n\n');
       return { baslik: ad(bIdx), govde, plan: planOzet(), planKart: R.plan };
@@ -1254,7 +1255,7 @@ const RENDER = {
       }
       const yi = sira('yer'), zi = sira('zaman'), yer = yi < 0 ? null : un('yer').cumle[R.karakter][yi], zm = zi < 0 ? null : un('zaman').cumle[R.karakter][zi];
       return v.filter(x => (!x.includes('{yer}') || yer) && (!x.includes('{Zaman}') || zm))
-        .map(x => doldur(x.replace('{yer}', yer).replace('{Zaman}', zm && zm.charAt(0).toLocaleUpperCase('tr') + zm.slice(1))));
+        .map(x => doldur(x.replace('{yer}', yer).replace('{Zaman}', zm && zm.charAt(0).toLocaleUpperCase('tr') + zm.slice(1))).replace(/\s+/g, ' ').trim());
     };
     const planOzet = () => { const P = R.plan, n = t => t.trim().replace(/[.\s]+$/, ''); return planAdim.unsurlar.filter(u => (P[u.k] || '').trim()).map(u => `${u.ad}: ${n(P[u.k])}.`).join(' '); };
     // Plan: dört kart. Kahraman kartında üç resimden biri seçilir ve ona ad verilir; diğer kartlarda kahramana uygun üç öneri var, çocuk birini seçer ya da kendisi yazar.
@@ -1312,10 +1313,15 @@ const RENDER = {
         <p class="yonerge" style="margin-top:16px">${kb ? `✏️ Şimdi sen yaz: “${esc(kb)}…” diye başlayan bir cümle kur.` : zor ? '✏️ Şimdi sen yaz: kendi cümleni kur.' : a.yaDa && sec.length ? '✏️ Ya da kendi başlığını yaz:' : sec.length ? '✏️ Kendi cümlen (isteğe bağlı):' : '✏️ Kendi cümlen:'}</p>
         ${a.baslatici ? `<div class="cipler">${a.baslatici.map(b => `<button class="cip" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>` : ''}
         <textarea id="kendi" placeholder="Buraya yazabilirsin…" style="min-height:80px">${esc(R.kendi[R.adim] || '')}</textarea>
-        <div id="oniz">${onizleme()}</div>`;
+        <div id="sira"></div><div id="oniz">${onizleme()}</div>`;
       yardimBagla(g, a.soru + ' ' + sec.join(' '));
       const guncel = () => {
         g.querySelector('#oniz').innerHTML = onizleme();
+        // İki cümle de varsa hangisinin önce geleceğini öğrenci seçer.
+        R.once = R.once || {};
+        const sk = g.querySelector('#sira'), ikisi = !a.yaDa && R.secim[R.adim].length && (R.kendi[R.adim] || '').trim();
+        sk.innerHTML = ikisi ? `<div class="yardim-sira"><button class="ikon-btn ${!R.once[R.adim] ? 'aktif' : ''}" data-sira="0">⬆️ Seçtiğim cümle önce</button><button class="ikon-btn ${R.once[R.adim] ? 'aktif' : ''}" data-sira="1">⬆️ Benim cümlem önce</button></div>` : '';
+        sk.querySelectorAll('[data-sira]').forEach(b => b.onclick = () => { R.once[R.adim] = b.dataset.sira === '1'; ses('tik'); guncel(); });
         const kendi = (R.kendi[R.adim] || '').trim(), kendiYeter = (kb && kendi.toLocaleLowerCase('tr').startsWith(kb.toLocaleLowerCase('tr')) ? kendi.slice(kb.length) : kendi).trim().length > 2;
         const dolu = zor ? (a.secimSerbest || R.secim[R.adim].length) && kendiYeter : R.secim[R.adim].length || kendiYeter;
         bar({ etiket: R.adim === ek.adimlar.length - 2 ? 'GÖZDEN GEÇİR' : 'SONRAKİ ADIM', aktif: !!dolu, tikla: () => { ses('dogru'); R.adim++; adimCiz(); window.scrollTo(0, 0); } });

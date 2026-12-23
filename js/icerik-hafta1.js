@@ -291,10 +291,10 @@ window.HY_ICERIK = {
                       adSoru: 'Bu kahramanın adı ne olsun?', adSv: 'Vad ska huvudpersonen heta?', tur: { korsan: ['neşeli bir korsan'], kiz: ['neşeli bir kız'], cocuk: ['küçük bir çocuk'] } },
                     { k: 'yer', ad: 'Yer', ikon: '📍', renk: '#3aa6ff', soru: 'Hikâye nerede geçiyor?', sv: 'Var utspelar sig berättelsen?',
                       secenekler: { korsan: ['Kayalık koy', 'Gemi', 'Mağara'], kiz: ['Hayvan barınağı', 'Evlerinin bahçesi', 'Çocuk parkı'], cocuk: ['Futbol sahası', 'Okul bahçesi', 'Mahalle'], hepsi: [] },
-                      cumle: { korsan: ['kayalık bir koyda', 'büyük bir gemide', 'karanlık bir mağarada'], kiz: ['hayvan barınağında', 'evlerinin bahçesinde', 'çocuk parkında'], cocuk: ['futbol sahasında', 'okul bahçesinde', 'mahallede'] } },
+                      cumle: { korsan: ['kayalık bir koyda', '', 'karanlık bir mağarada'], kiz: ['hayvan barınağında', 'evlerinin bahçesinde', 'çocuk parkında'], cocuk: ['futbol sahasında', 'okul bahçesinde', 'mahallede'] } },
                     { k: 'zaman', ad: 'Zaman', ikon: '⏰', renk: '#9b6bff', soru: 'Hikâye ne zaman geçiyor?', sv: 'När utspelar sig berättelsen?',
-                      secenekler: { korsan: ['Sabahın erken saatleri', 'Güneş batarken', 'Bir sonbahar günü'], kiz: ['Güneşli bir pazar günü', 'Bir kış günü', 'Doğum günü'], cocuk: ['Akşamüstü', 'Bir cumartesi sabahı', 'Öğle arasında'], hepsi: [] },
-                      cumle: { korsan: ['sabahın erken saatlerinde', 'güneş batarken', 'bir sonbahar gününde'], kiz: ['güneşli bir pazar gününde', 'bir kış gününde', 'doğum gününde'], cocuk: ['akşamüstü', 'bir cumartesi sabahı', 'öğle arasında'] } },
+                      secenekler: { korsan: ['Bir sabah', 'Güneş batarken', 'Bir sonbahar günü'], kiz: ['Güneşli bir pazar günü', 'Bir kış günü', 'Doğum günü'], cocuk: ['Akşamüstü', 'Bir cumartesi sabahı', 'Öğle arasında'], hepsi: [] },
+                      cumle: { korsan: ['bir sabah', 'güneş batarken', 'bir sonbahar gününde'], kiz: ['güneşli bir pazar gününde', 'bir kış gününde', 'doğum gününde'], cocuk: ['akşamüstü', 'bir cumartesi sabahı', 'öğle arasında'] } },
                     { k: 'olay', ad: 'Olay', ikon: '⚡', renk: '#2fb36d', soru: 'Hikâyede ne olacak?', sv: 'Vad ska hända i berättelsen?',
                       secenekler: { korsan: ['Hazine', 'Kayıp ada', 'Fırtına'], kiz: ['Köpek sahiplenmek', 'Hayalimdeki bisiklet', 'Babaannesi geldi'], cocuk: ['Ayağı kaydı', 'Arkadaşı itti', 'Çukura düştü'], hepsi: [] } }
                   ] },
