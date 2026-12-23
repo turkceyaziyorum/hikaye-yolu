@@ -308,7 +308,7 @@ window.HY_ICERIK = {
                   } },
                 // Gelişme: üç cümleden biri seçilir, ardından öğrenci "Sonra…" diye başlayan kendi cümlesini mutlaka yazar.
                 { ad: 'Gelişme', ikon: '🌋', soru: 'Kahramanımızın başına ne geldi? Okuru meraklandıralım.', tek: true,
-                  kendiBas: { korsan: 'Sonra', kiz: 'Sonra', cocuk: 'Sonra' },
+                  kendiZorunlu: true, kendiSoru: 'Sonra neler olmuş? Yaz.',
                   // Plan kartındaki olaya göre üç cümle; {Zaman} ve {yer} seçilen zaman ve yerle dolar (kendisi yazdıysa o kısım çıkar).
                   secenekler: {
                     korsan: { olayli: [['{Zaman} {yer} eski bir hazine haritası bulmuş.', '{Zaman} {yer} üzerinde altın bir kilit olan gizemli bir sandık görmüş.', '{Zaman} {yer} yaşlı bir papağan ona saklı bir hazineden söz etmiş.'], ['{Zaman} {yer} kayıp bir adanın yerini gösteren eski bir harita bulmuş.', '{Zaman} {yer} denizcilerin yıllardır aradığı kayıp adayı bulmaya karar vermiş.', '{Zaman} {yer} bir şişenin içinden kayıp bir adadan söz eden bir mektup çıkmış.'], ['{Zaman} {yer} gökyüzü birden kararmış ve büyük bir fırtına başlamış.', '{Zaman} {yer} rüzgâr sertleşmiş ve dev dalgalar yükselmeye başlamış.', '{Zaman} {yer} {kaptan} beklemediği bir fırtınaya yakalanmış.']],
