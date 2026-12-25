@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=143').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=144').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {

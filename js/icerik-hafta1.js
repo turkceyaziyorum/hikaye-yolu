@@ -349,7 +349,7 @@ window.HY_ICERIK = {
       aciklama: 'Kendi hikâyeni yaz.',
       etkinlikler: [
         {
-          id: '4.1', ad: 'Hikâyeni Yaz', ikon: '✏️',
+          id: '4.1', ad: 'Benim Hikâyem', ikon: '✏️',
           ekranlar: [
             { tur: 'bireyselYazma', hedefCumle: 8,
               resimler: [
