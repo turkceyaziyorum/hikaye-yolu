@@ -92,7 +92,7 @@ function bolum(parcalar, tur) {
     }
     ogrenciGecti = true;
     return tur === 'giris'
-      ? { s: `Sıra sende! ${ad()} nasıl biri? Cümleyi tamamla.`, ipucu: 'Kahramanın nasıl hissettiğini ya da neleri yapmayı sevdiğini yaz.', sv: `Din tur! Hur är ${ad()}? Avsluta meningen. Skriv hur huvudpersonen känner sig eller vad hen tycker om att göra.`, bas: doldur(p.s) }
+      ? { s: `Sıra sende! ${ad()} nasıl biri? Cümleyi tamamla.`, ipucu: 'Kahramanın nasıl hissettiğini ya da neleri yapmayı sevdiğini yaz.', ses: 'Sıra sende! Kahramanımız nasıl biri? Cümleyi tamamla. Kahramanın nasıl hissettiğini ya da neleri yapmayı sevdiğini yaz.', sv: `Din tur! Hur är ${ad()}? Avsluta meningen. Skriv hur huvudpersonen känner sig eller vad hen tycker om att göra.`, bas: doldur(p.s) }
       : { s: 'Sıra sende! Sonra ne olmuş? En büyük gelişmeyi sen yaz.', ipucu: `Unutma, olayımız: “${O().ad}”. Birkaç cümle yazabilirsin.`, sv: 'Din tur! Vad hände sedan? Skriv den största händelsen själv. Kom ihåg vad som händer i berättelsen. Du kan skriva flera meningar.', bas: doldur(p.s), uzun: true };
   });
 }
@@ -208,7 +208,7 @@ async function yazbotSirasi(x) {
   S.adimIc++; await bekle(400); S.mesgul = false; ilerle();
 }
 function ogrenciSirasi(x) {
-  $('#dusunce').textContent = x.s; konus(x.ipucu ? x.s + ' ' + x.ipucu : x.s);
+  $('#dusunce').textContent = x.s; konus(x.ses || (x.ipucu ? x.s + ' ' + x.ipucu : x.s)); // x.ses: hazır kaydı olan okunuş (ad yerine "kahramanımız")
   $('#sira').innerHTML = `<div class="sira"><h3>✏️ ${esc(x.s)}</h3><p class="ipucu">💡 ${esc(x.ipucu)}</p>${svYon(x.sv)}<textarea id="ta" placeholder="Buraya yaz…" style="${x.uzun ? 'min-height:120px' : ''}">${esc(x.bas || '')}</textarea></div>`;
   const ta = $('#ta'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   let eklendi = false; // çift tıklamada cümle iki kez eklenmesin
