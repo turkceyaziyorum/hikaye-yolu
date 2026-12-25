@@ -21,7 +21,7 @@ window.HY_ICERIK = {
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
-          id: '1.1', ad: 'Bir Su Damlasının Yolculuğu', ikon: '💧',
+          id: '1.1', ad: 'Küçük Su Damlasının Yolculuğu', ikon: '💧',
           ekranlar: [
             { tur: 'nereden', baslik: 'Hayal et!',
               soru: 'Bir su damlasının yolculuğa çıktığını hayal edin. Sizce bu su damlası nereden nereye yolculuk ederdi?',
