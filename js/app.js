@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=144').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=145').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -722,7 +722,7 @@ const RENDER = {
       <div class="ek-alt"><button class="ek-ok" id="geri" aria-label="Önceki sayfa">◀</button><span id="sno"></span><button class="ek-ok" id="ileriS" aria-label="Sonraki sayfa">▶</button></div></div>`;
     const ciz = (yon) => {
       const el = g.querySelector('#sayfa');
-      el.innerHTML = `<div class="ek-resim">${ek.metin === 'ciftci' ? ciftciResmi(s) : sayfaResmi(s)}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
+      el.innerHTML = `<div class="ek-resim">${ek.metin === 'ciftci' ? ciftciResmi(s) : `<img src="img/damla/s${s + 1}.webp" alt="">`}</div>${s === 0 ? `<h4>${m.gorsel} ${esc(m.baslik)}</h4>` : ''}<p>${sayfalar[s].map((c, i) => `<span class="cumle" data-c="${i}">${sozIsaretle(c, m.sozluk)}</span>`).join('')}</p>
         ${s === sayfalar.length - 1 ? '<div class="ek-son">🌸 Son 🌸</div>' : ''}`;
       el.classList.remove('cevir-ileri', 'cevir-geri'); void el.offsetWidth; if (yon) el.classList.add(yon);
       g.querySelector('#sno').textContent = `${s + 1} / ${sayfalar.length}`;
