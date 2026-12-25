@@ -61,6 +61,9 @@ function sesAnahtar(m) {
   return h.toString(16).padStart(8, '0');
 }
 let calan = null;
+// ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
+let DOSYA_SES = new Set();
+fetch('ses/liste.json?v=141').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -173,7 +176,14 @@ function konus(metin, bitti, hiz) {
   // Yeni bir ses başlarken öncekini sustur: iki ses asla üst üste çalmaz.
   if (calan) { const o = calan; calan = null; o._iptal = true; o.pause(); }
   if ('speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.cancel();
-  const kayit = KAYIT[sesAnahtar(metin)];
+  const anahtar = sesAnahtar(metin);
+  // Uygulamayla gelen hazır ses dosyaları (ses/ klasörü; birlikte yazmanın sabit cümleleri).
+  if (!KAYIT[anahtar] && DOSYA_SES.has(anahtar)) {
+    const a = new Audio('ses/' + anahtar + '.mp3'); calan = a; let tamam = false;
+    const son = () => { if (tamam || a._iptal) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
+    a.onended = son; a.onerror = son; a._son = son; a.play().catch(son); return;
+  }
+  const kayit = KAYIT[anahtar];
   if (TEST && !kayit && metin) (window.__EKSIK = window.__EKSIK || new Set()).add(metin);
   if (kayit) {
     const a = new Audio('data:audio/mpeg;base64,' + kayit); calan = a; let tamam = false;
@@ -184,7 +194,8 @@ function konus(metin, bitti, hiz) {
     a.play().catch(son); return;
   }
   if (!('speechSynthesis' in window)) { bilgiKutusu('Bu cihazda sesli okuma yok.'); bitti && bitti(); return; }
-  const u = new SpeechSynthesisUtterance(metin.replace(/[“”"]/g, ''));
+  // Şapkalı harfler (hikâye, rüzgâr) bazı seslerde yanlış okunur; tarayıcı sesine düz harfle verilir.
+  const u = new SpeechSynthesisUtterance(metin.replace(/[“”"]/g, '').replace(/â/g, 'a').replace(/Â/g, 'A').replace(/î/g, 'i').replace(/û/g, 'u'));
   if (!trSes) sesleriYukle();
   if (!trSes && speechSynthesis.getVoices().length) {
     // Türkçe ses yoksa yabancı aksanla okutmak yerine uyar.
@@ -1224,9 +1235,9 @@ const RENDER = {
   // ── 3. aşama: Yazbot ile birlikte yazma ──
   // Yazbot ile birlikte yazma (js/birlikte-yazma.js). Hikâye hazır olunca 3. aşama yazısı kaydedilir.
   birlikteYazma(g, ek) {
-    birlikteYazmaBaslat(g, { bar,
+    birlikteYazmaBaslat(g, { bar, konus, sustur,
       kaydet: k => { S.yazilar[3] = { karakter: k.plan.karakter, plan: k.plan, parcalar: k.parcalar, baslik: k.baslik, govde: k.govde }; D.yanit[ek._i] = { karakter: k.plan.karakter }; yaziKaydet(3, true); },
-      devam: () => { try { speechSynthesis.cancel(); } catch (e) {} ileri(); }
+      devam: () => { sustur(); ileri(); }
     });
   },
 

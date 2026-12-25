@@ -133,7 +133,8 @@ function sayfaCiz() {
   $('#sayfa').innerHTML = `<h4>📖 HİKÂYEMİZ</h4>${S.baslik ? `<p style="text-align:center;font-weight:900">${esc(S.baslik)}</p>` : ''}${bolum || '<p class="bos">Hikâyemiz burada büyüyecek…</p>'}`;
 }
 // Konuşma bitince çözülen söz döner; böylece Yazbot sözünü bitirmeden sonraki adıma geçilmez.
-function konus(t) { return new Promise(res => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; u.rate = .95; u.onend = u.onerror = res; speechSynthesis.speak(u); setTimeout(res, 400 + t.length * 110); } catch (e) { res(); } }); }
+// Uygulamanın sesi kullanılır: hazır kayıt (neşeli erkek çocuk sesi) varsa o çalar, yoksa cihazın en iyi Türkçe sesi okur.
+function konus(t) { return new Promise(res => { let bitti_ = false; const son = () => { if (!bitti_) { bitti_ = true; res(); } }; try { bitti.konus(t, son); } catch (e) { son(); } setTimeout(son, 1500 + t.length * 120); }); }
 async function yaz(el, t, hiz) { el.classList.add('imlec'); for (let i = 1; i <= t.length; i++) { el.textContent = t.slice(0, i); await bekle(hiz); } el.classList.remove('imlec'); }
 function btn(t, aktif, f) { bitti.bar({ etiket: t, aktif: !!aktif, tikla: f }); }
 
@@ -239,7 +240,7 @@ function baslikAdimi() {
 
 sayfaCiz();
 // Geri dönünce kalınan yere dönmek için: o anki adımı yeniden çizer.
-function devamEt() { speechSynthesis.cancel(); if (S.adim === 4) gozdenGecir(); else if (S.adim === 3) baslikAdimi(); else ilerle(); }
+function devamEt() { bitti.sustur(); if (S.adim === 4) gozdenGecir(); else if (S.adim === 3) baslikAdimi(); else ilerle(); }
 // Plan değişirse Yazbot'un cümleleri de değişir; bu yüzden hikâye baştan yazılır (önce sorulur).
 function planaDon() {
   const t = 'Planı değiştirirsen hikâyeyi baştan yazarız. Emin misin?'; $('#dusunce').textContent = t; konus(t);
@@ -286,7 +287,7 @@ function gozdenGecir() {
     <div class="yardim-sira" style="margin-top:8px"><button id="ggDinle" style="border:0;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;background:#eef5ff;color:#2b5c9e;cursor:pointer">🔊 Hikâyeyi dinle</button></div></div>`;
   $('#ggDinle').onclick = () => konus(($('#ggB').value + '. ' + $('#ggG').value).replace(/\s+/g, ' '));
   btn('HİKÂYEMİZ HAZIR 📚', true, () => {
-    S.son = { baslik: $('#ggB').value.trim(), govde: $('#ggG').value.trim() }; speechSynthesis.cancel(); sayfaCiz();
+    S.son = { baslik: $('#ggB').value.trim(), govde: $('#ggG').value.trim() }; bitti.sustur(); sayfaCiz();
     $('#sira').innerHTML = '<p class="bitis">🎉 Birlikte bir hikâye yazdık!</p>'; $('#dusunce').textContent = 'Sen de artık tek başına yazmaya hazırsın!'; bitti.kaydet({ ...S.son, plan: { karakter: KARAKTER[P.karakter].id, ad: P.ad, yer: Y().ad, olay: O().ad, zaman: Y().zamanlar[P.zaman] }, parcalar: S.metin }); btn('DEVAM ➜', true, bitti.devam);
     $('#sayfa').scrollIntoView({ behavior: 'smooth' });
   });
