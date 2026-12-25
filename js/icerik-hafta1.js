@@ -276,7 +276,7 @@ window.HY_ICERIK = {
         {
           id: '3.1', ad: 'Yazbot ile Hikâye Atölyesi', ikon: '✍️',
           ekranlar: [
-            { tur: 'rehberliYazma',
+            { tur: 'birlikteYazma', // Yazbot ile birlikte yazma; aşağıdaki eski veriler artık kullanılmıyor.
               karakterler: [
                 { id: 'korsan', ad: 'Neşeli korsan', resim: 'img/kahraman/korsan.webp' },
                 { id: 'kiz', ad: 'Neşeli kız', resim: 'img/kahraman/kiz.webp' },

@@ -1222,6 +1222,15 @@ const RENDER = {
   },
 
   // ── 3. aşama: Yazbot ile birlikte yazma ──
+  // Yazbot ile birlikte yazma (js/birlikte-yazma.js). Hikâye hazır olunca 3. aşama yazısı kaydedilir.
+  birlikteYazma(g, ek) {
+    birlikteYazmaBaslat(g, { bar,
+      kaydet: k => { S.yazilar[3] = { karakter: k.plan.karakter, plan: k.plan, parcalar: k.parcalar, baslik: k.baslik, govde: k.govde }; D.yanit[ek._i] = { karakter: k.plan.karakter }; yaziKaydet(3, true); },
+      devam: () => { try { speechSynthesis.cancel(); } catch (e) {} ileri(); }
+    });
+  },
+
+  // Eski birlikte yazma (artık kullanılmıyor; içerikte tur: 'birlikteYazma').
   rehberliYazma(g, ek) {
     const R = { karakter: null, adim: 0, secim: {}, kendi: {}, plan: {} };
     const planAdim = ek.adimlar.find(a => a.plan);
