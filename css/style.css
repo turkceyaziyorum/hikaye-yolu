@@ -771,3 +771,9 @@ body.genis #app { max-width: 1240px; }
 
 .rk-sz-dugme.yanip { animation: rkYanip 1s ease-in-out infinite; border-color: #f59e0b; color: #b45309; box-shadow: 0 3px 0 #fcd34d; }
 @keyframes rkYanip { 0%, 100% { transform: scale(1); background: #fff; } 50% { transform: scale(1.08); background: #fef3c7; box-shadow: 0 0 0 6px rgba(245,158,11,.25); } }
+
+/* Resimli kitap ekranı geniş: kitap sayfası büyük görünsün */
+body.kitapli #app { max-width: 980px; }
+body.kitapli .alt-bar .ic { max-width: 600px; }
+.rk-kutu { margin-bottom: 2px; }
+.rk-sozluk { margin-top: 0; }

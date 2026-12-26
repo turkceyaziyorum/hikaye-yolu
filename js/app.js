@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=158').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=159').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -256,7 +256,7 @@ function maskot(mod = 'mutlu', ek = '') {
 
 // ───────────── Açılış: 6 haftalık yazar yolculuğu ─────────────
 function acilis() {
-  sustur(); D = null; document.body.classList.add('genis'); window.scrollTo(0, 0);
+  sustur(); D = null; document.body.classList.add('genis'); document.body.classList.remove('kitapli'); window.scrollTo(0, 0);
   // Öğrenci en az bir etkinliği bitirdiyse "devam et", hiç başlamadıysa "başla" görür.
   const basladiMi = !!localStorage.getItem('hy_kod') && Object.keys(S.ilerleme || {}).length > 0;
   const xs = [70, 230, 390, 550, 710, 870], ys = [250, 170, 250, 170, 250, 170];
@@ -427,7 +427,7 @@ function giris(acilisGecildi = false) {
 
 // ───────────── Harita ─────────────
 function harita() {
-  sustur(); D = null; document.body.classList.remove('genis');
+  sustur(); D = null; document.body.classList.remove('genis', 'kitapli');
   const xp = Object.values(S.ilerleme).reduce((t, x) => t + (x.xp || 0), 0);
   const yildiz = Object.values(S.ilerleme).reduce((t, x) => t + (x.yildiz || 0), 0);
   const aktif = I.asamalar.find(a => !asamaTamam(a)) || I.asamalar[I.asamalar.length - 1];
@@ -520,6 +520,7 @@ function ekranGoster() {
   $('#kapat').onclick = () => { if (confirm('Etkinlikten çıkmak istiyor musun? Bu etkinliğe sonra baştan başlarsın.')) harita(); };
   seriGuncelle();
   document.body.classList.toggle('genis', ek.tur === 'kitapYap');
+  document.body.classList.toggle('kitapli', !!ek.kitap); // resimli kitap daha geniş gösterilir
   RENDER[ek.tur]($('#govde'), ek);
   window.scrollTo(0, 0);
 }
@@ -580,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=158`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=159`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -659,7 +660,8 @@ function resimliKitap(g, ek, m) {
       else if (e.data.hyKitap === 'sayfa') sayfaBitti(e.data.sayfa, e.data.son);
     };
     window.addEventListener('message', dinle);
-    f.srcdoc = html;
+    // Kitabın alt boşluğunu kıs; sözlük kitaba yaklaşsın (kitabın içeriğine dokunmaz).
+    f.srcdoc = html.replace('</head>', '<style>.gomulu body { padding-bottom: 0 !important; }</style></head>');
     g.querySelector('.rk-kutu').appendChild(f);
   }).catch(hata => {
     console.error('Resimli kitap açılamadı:', hata);
