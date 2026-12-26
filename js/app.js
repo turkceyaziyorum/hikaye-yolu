@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=163').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=164').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=163`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=164`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -884,7 +884,10 @@ const RENDER = {
 
   // Renkli bilgi kartı: açılınca sesli okunur; okuma bitince devam açılır.
   sesliKart(g, ek) {
-    g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sesli-kart ${ek.stil || ''}">
+    if (ek.resim) g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sk-resimli"><img src="${ek.resim}" alt="${esc([ek.giris, ...ek.maddeler.map(x => x.ad + ': ' + x.metin), ek.son].join(' '))}">
+      ${ek.alanlar.map((r, i) => `<div class="sk-alan" data-p="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>
+      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button>${ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : ''}</div>${ek.sv ? `<div class="sv" data-svk lang="sv">🇸🇪 ${esc(ek.sv)}</div>` : ''}`;
+    else g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sesli-kart ${ek.stil || ''}">
       ${ek.ust ? `<div class="sk-ust">${ek.ust}</div>` : ''}${ek.giris ? `<p class="sk-giris" data-p="0">${esc(ek.giris)}</p>` : ''}
       <div class="sk-izgara">${ek.maddeler.map((x, i) => `<div class="sk-madde r${i}" data-p="${i + 1}"><span class="sk-ikon">${x.ikon}</span><b>${esc(x.ad)}</b><span>${esc(x.metin)}</span></div>`).join('')}</div>
       ${ek.son ? `<p class="sk-giris son${ek.solaDayali ? ' sola' : ''}" data-p="${ek.maddeler.length + 1}">${esc(ek.son).replace(/\n/g, '<br>')}</p>` : ''}</div>
@@ -902,7 +905,7 @@ const RENDER = {
     };
     g.querySelector('#oynat').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
     bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false });
-    setTimeout(() => { if (g.isConnected && g.querySelector('.sesli-kart')) oku(jeton, 0); }, 500);
+    setTimeout(() => { if (g.isConnected && g.querySelector('.sesli-kart, .sk-resimli')) oku(jeton, 0); }, 500);
   },
 
   // Not kartı: paragraflar; **kalın**, _eğik_ biçimlendirme. 🔊 Dinle ile sesli okunur.
