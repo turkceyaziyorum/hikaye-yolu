@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=165').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=166').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=165`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=166`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1231,7 +1231,12 @@ const RENDER = {
     let k = 0, ilk = true;
     const ciz = () => {
       const akt = sira[k];
-      g.innerHTML = basHTML(ek) + (akt ? `<div class="gr-sira">${k + 1} / ${sira.length}</div><div class="gr-aktif" id="akt">${esc(akt.metin)}</div>` : '') +
+      if (ek.kutuResimler) g.innerHTML = basHTML(ek) + `<div class="grs"><div class="grs-ust"><span class="grs-madalya">🏅</span><div><b>${akt ? `Soru ${k + 1} / ${sira.length}` : 'Tamamlandı!'}</b>
+        <div class="grs-yildiz">${sira.map((x, i) => `<i class="${i < k ? 'dolu' : ''}">★</i>`).join('')}</div></div></div>
+        <div class="grs-pano">${akt ? `<div class="gr-aktif grs-kart" id="akt">${esc(akt.metin)}<span class="grs-el">👆</span></div><div class="grs-ipucu">Doğru bölüme sürükle!</div>` : '<div class="grs-bitti">🎉 Bütün bilgiler yerinde!</div>'}</div>
+        <div class="grs-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu r${j}" data-j="${j}" ${akt ? '' : 'disabled'} aria-label="${esc(kt)}"><img src="${ek.kutuResimler[j]}" alt="${esc(kt)}" draggable="false">
+        <div class="grs-yer">${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</div></button>`).join('')}</div></div>`;
+      else g.innerHTML = basHTML(ek) + (akt ? `<div class="gr-sira">${k + 1} / ${sira.length}</div><div class="gr-aktif" id="akt">${esc(akt.metin)}</div>` : '') +
         `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu${ek.renkli ? ' renkli r' + j : ''}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>
         ${ek.kutuAciklama ? `<div class="alt">${esc(ek.kutuAciklama[j])}</div>` : ''}${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</button>`).join('')}</div>`;
       yardimBagla(g, akt ? akt.metin : ek.kutular.join(', '));
@@ -1248,6 +1253,18 @@ const RENDER = {
           bilgiKutusu('Tekrar dene! Başka bir kutu seç.', 2000);
         }
       });
+      // Sürükle-bırak: kartı tutup bir bölümün üstüne bırak (dokunup seçmek de çalışır).
+      const kart = ek.kutuResimler && g.querySelector('#akt');
+      if (kart) kart.onpointerdown = e => {
+        e.preventDefault(); kart.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let ust = null;
+        kart.classList.add('tutuluyor');
+        kart.onpointermove = m => { kart.style.transform = `translate(${m.clientX - x0}px, ${m.clientY - y0}px) rotate(-2deg)`;
+          kart.style.visibility = 'hidden'; const el = document.elementFromPoint(m.clientX, m.clientY); kart.style.visibility = '';
+          const b = el && el.closest('.grs-kutu'); if (b !== ust) { if (ust) ust.classList.remove('ustte'); ust = b; if (b) b.classList.add('ustte'); } };
+        kart.onpointerup = kart.onpointercancel = () => { kart.onpointermove = kart.onpointerup = kart.onpointercancel = null;
+          kart.classList.remove('tutuluyor'); kart.style.transform = '';
+          if (ust) { ust.classList.remove('ustte'); ust.click(); } else konus(akt.metin); };
+      };
     };
     bar({ etiket: 'DEVAM', aktif: false }); ciz();
   },
