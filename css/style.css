@@ -745,3 +745,10 @@ body.genis #app { max-width: 1240px; }
 .rk-kutu { margin: 6px 0 12px; }
 .rk-cerceve { width: 100%; height: 640px; border: 0; display: block; background: transparent; }
 .rk-yukleniyor { padding: 40px 16px; text-align: center; font-weight: 700; color: #0369a1; background: #e0f2fe; border-radius: 16px; }
+
+/* Kitap açılırken yazı göstermeden sade bir alan; kitap hazır olunca yumuşakça belirir. */
+.rk-bos { height: 520px; border-radius: 24px; background: linear-gradient(180deg, #f0f9ff, #e0f2fe); }
+.rk-cerceve:not(.hazir) { position: absolute; width: 100%; opacity: 0; pointer-events: none; }
+.rk-kutu { position: relative; }
+.rk-cerceve.hazir { animation: rkBelir .35s ease-out; }
+@keyframes rkBelir { from { opacity: 0; } to { opacity: 1; } }

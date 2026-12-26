@@ -47,6 +47,8 @@ async function metinleriYukle() {
     if (m && Object.keys(m).length) { I.metinler = m; localStorage.setItem(LS('metinler'), JSON.stringify(m)); }
   } catch (e) { /* önbellekteki metinlerle devam */ }
   sesleriGetir();
+  // Resimli kitapları girişten hemen sonra arka planda hazırla; 1.2'de beklemeden açılsın.
+  Object.entries(I.metinler || {}).forEach(([ad, v]) => { if (v && v.kitapAnahtar) kitapCoz(ad, v.kitapAnahtar).catch(() => {}); });
   return I.metinler;
 }
 // Hazır ses kayıtları (tr-TR Ahmet, ince ton). Telif nedeniyle Supabase'te durur; yalnızca bellekte tutulur.
@@ -63,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=153').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=154').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -570,10 +572,15 @@ function metinPenceresi(anahtar) {
   document.body.appendChild(d);
 }
 // Şifreli resimli e-kitap (kitap/<ad>/): dosyalar açık depoda şifreli durur; anahtar yalnız öğrenci koduyla Supabase'ten gelir.
-async function kitapCoz(ad, anahtar) {
+const KITAP_HAZIR = {};
+function kitapCoz(ad, anahtar) {
+  if (!KITAP_HAZIR[ad]) KITAP_HAZIR[ad] = kitapCozAsil(ad, anahtar).catch(e => { delete KITAP_HAZIR[ad]; throw e; });
+  return KITAP_HAZIR[ad];
+}
+async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=153`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=154`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -582,7 +589,7 @@ async function kitapCoz(ad, anahtar) {
 function resimliKitap(g, ek, m) {
   const t0 = Date.now(); let bitti = false;
   const yon = ek.kitapYonerge || ek.yonerge;
-  g.innerHTML = basHTML({ baslik: ek.baslik || 'Hikâyeyi dinliyorum', yonerge: yon, sv: ek.kitapSv }) + `<div class="rk-kutu"><div class="rk-yukleniyor">📖 Kitap hazırlanıyor…</div></div>`;
+  g.innerHTML = basHTML({ baslik: ek.baslik || 'Hikâyeyi dinliyorum', yonerge: yon, sv: ek.kitapSv }) + `<div class="rk-kutu"><div class="rk-bos"></div></div>`;
   yardimBagla(g, yon);
   // Yönerge dinlenirken kitabın kendi okuması dursun.
   const dn = g.querySelector('[data-dinle]'), dnEski = dn.onclick;
@@ -601,13 +608,13 @@ function resimliKitap(g, ek, m) {
     const dinle = e => {
       if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
-      if (e.data.hyKitap === 'boy') f.style.height = e.data.h + 'px';
+      if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
       else if (e.data.son && e.data.hyKitap === 'sayfa') ac();
     };
     window.addEventListener('message', dinle);
     f.srcdoc = html;
-    const kutu = g.querySelector('.rk-kutu'); kutu.innerHTML = ''; kutu.appendChild(f);
+    g.querySelector('.rk-kutu').appendChild(f);
   }).catch(hata => {
     console.error('Resimli kitap açılamadı:', hata);
     if (!g.isConnected) return;
