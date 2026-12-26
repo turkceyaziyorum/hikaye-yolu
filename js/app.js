@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=146').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=147').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -560,7 +560,7 @@ async function kitapCoz(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
   const coz = async (dosya, tur) => {
-    const b = new Uint8Array(await (await fetch(`kitap/${ad}/${dosya}?v=146`)).arrayBuffer());
+    const b = new Uint8Array(await (await fetch(`kitap/${ad}/${dosya}?v=147`)).arrayBuffer());
     const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
     return tur ? URL.createObjectURL(new Blob([acik], { type: tur })) : new TextDecoder().decode(acik);
   };
@@ -579,7 +579,7 @@ function resimliKitap(g, ek, m) {
     bar({ durum: 'dogru', mesaj: 'Harika! Hikâyeyi dinledin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
   };
   bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
-  kitapCoz(ek.kitap, m.kitapAnahtar).then(html => {
+  const yukle = (deneme = 0) => kitapCoz(ek.kitap, m.kitapAnahtar).then(html => {
     if (!g.isConnected) return;
     const f = document.createElement('iframe');
     f.className = 'rk-cerceve'; f.title = m.baslik || 'Hikâye'; f.setAttribute('allow', 'autoplay');
@@ -592,10 +592,14 @@ function resimliKitap(g, ek, m) {
     window.addEventListener('message', dinle);
     f.srcdoc = html;
     const kutu = g.querySelector('.rk-kutu'); kutu.innerHTML = ''; kutu.appendChild(f);
-  }).catch(() => {
+  }).catch(hata => {
+    console.error('Resimli kitap açılamadı:', hata);
     if (!g.isConnected) return;
-    g.querySelector('.rk-kutu').innerHTML = '<div class="rk-yukleniyor">Kitap açılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';
+    // Bir kez daha dene; yine olmazsa yazılı e-kitabı aç, öğrenci beklemede kalmasın.
+    if (deneme === 0) { setTimeout(() => { if (g.isConnected) yukle(1); }, 1500); return; }
+    RENDER.ekitap(g, { ...ek, kitap: null });
   });
+  yukle();
 }
 // SAYFA_SERBEST: geçici olarak true; sesli okuma bitmeden ilerlemeye izin verir. Kilidi geri açmak için false yap.
 const SAYFA_SERBEST = true;
