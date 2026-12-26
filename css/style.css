@@ -752,3 +752,19 @@ body.genis #app { max-width: 1240px; }
 .rk-kutu { position: relative; }
 .rk-cerceve.hazir { animation: rkBelir .35s ease-out; }
 @keyframes rkBelir { from { opacity: 0; } to { opacity: 1; } }
+
+/* E-kitap sözlüğü */
+.rk-sozluk { margin: 0 0 14px; text-align: center; }
+.rk-sz-dugme { font: inherit; font-weight: 800; font-size: 1rem; padding: 10px 22px; border-radius: 14px; border: 2px solid #bae6fd; background: #fff; color: #0369a1; cursor: pointer; box-shadow: 0 3px 0 #bae6fd; }
+.rk-sz-dugme:disabled { opacity: .55; cursor: not-allowed; }
+.rk-sz-dugme small { font-weight: 600; font-size: .78rem; }
+.rk-sz-panel { margin-top: 10px; text-align: left; background: #fff; border: 2px solid #e0f2fe; border-radius: 18px; padding: 14px 16px; }
+.rk-sz-not { margin: 0 0 10px; color: #64748b; font-weight: 600; font-size: .9rem; }
+.rk-sz-cipler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rk-sz-cip { font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2px solid #e2e8f0; background: #f8fafc; color: #334155; cursor: pointer; }
+.rk-sz-cip.secili { border-color: #0ea5e9; background: #e0f2fe; color: #0369a1; }
+.rk-sz-kart:empty { display: none; }
+.rk-sz-kart { background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 14px; padding: 12px 14px; }
+.rk-sz-kart p { margin: 4px 0; color: #1e293b; }
+.rk-sz-baslik { font-size: 1.3rem; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 8px; }
+.rk-sz-ses { font-size: 1rem; border: 0; background: #fff; border-radius: 10px; padding: 4px 8px; cursor: pointer; box-shadow: 0 2px 0 #bae6fd; }
