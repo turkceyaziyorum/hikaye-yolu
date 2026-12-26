@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=147').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=148').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -559,16 +559,11 @@ function metinPenceresi(anahtar) {
 async function kitapCoz(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const coz = async (dosya, tur) => {
-    const b = new Uint8Array(await (await fetch(`kitap/${ad}/${dosya}?v=147`)).arrayBuffer());
-    const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
-    return tur ? URL.createObjectURL(new Blob([acik], { type: tur })) : new TextDecoder().decode(acik);
-  };
-  let html = await coz('kitap.bin');
-  const yer = [...new Set(html.match(/@@[gs]\d+@@/g) || [])];
-  const url = await Promise.all(yer.map(y => coz(y.slice(2, -2) + '.bin', y[2] === 'g' ? 'image/webp' : 'audio/mpeg')));
-  yer.forEach((y, i) => { html = html.split(y).join(url[i]); });
-  return html;
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=148`);
+  if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
+  const b = new Uint8Array(await r.arrayBuffer());
+  const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
+  return new TextDecoder().decode(acik);
 }
 function resimliKitap(g, ek, m) {
   const t0 = Date.now(); let bitti = false;
@@ -579,7 +574,9 @@ function resimliKitap(g, ek, m) {
     bar({ durum: 'dogru', mesaj: 'Harika! Hikâyeyi dinledin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
   };
   bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
-  const yukle = (deneme = 0) => kitapCoz(ek.kitap, m.kitapAnahtar).then(html => {
+  // Anahtar cihazdaki eski kayıtta yoksa Supabase'ten yeniden iste (yalnız geçerli kodla gelir).
+  const anahtarAl = async () => m.kitapAnahtar || ((await metinleriYukle())[ek.metin] || {}).kitapAnahtar;
+  const yukle = (deneme = 0) => anahtarAl().then(a => { if (!a) throw new Error('Kitap anahtarı gelmedi (yazar kodu?)'); return kitapCoz(ek.kitap, a); }).then(html => {
     if (!g.isConnected) return;
     const f = document.createElement('iframe');
     f.className = 'rk-cerceve'; f.title = m.baslik || 'Hikâye'; f.setAttribute('allow', 'autoplay');
@@ -595,9 +592,8 @@ function resimliKitap(g, ek, m) {
   }).catch(hata => {
     console.error('Resimli kitap açılamadı:', hata);
     if (!g.isConnected) return;
-    // Bir kez daha dene; yine olmazsa yazılı e-kitabı aç, öğrenci beklemede kalmasın.
-    if (deneme === 0) { setTimeout(() => { if (g.isConnected) yukle(1); }, 1500); return; }
-    RENDER.ekitap(g, { ...ek, kitap: null });
+    if (deneme < 2) { setTimeout(() => { if (g.isConnected) yukle(deneme + 1); }, 1500); return; }
+    g.querySelector('.rk-kutu').innerHTML = `<div class="rk-yukleniyor">Kitap açılamadı. Sayfayı yenileyip tekrar dene.<br><small>${esc(String(hata && hata.message || hata))}</small></div>`;
   });
   yukle();
 }
@@ -760,7 +756,7 @@ const RENDER = {
   // SAYFA_SERBEST (üstte tanımlı) geçici olarak true; kilidi geri açmak için false yap.
   ekitap(g, ek) {
     const m = I.metinler[ek.metin], t0 = Date.now();
-    if (ek.kitap && m && m.kitapAnahtar && window.crypto && crypto.subtle) return resimliKitap(g, ek, m);
+    if (ek.kitap) return resimliKitap(g, ek, m || {});
     const sayfalar = m.paragraflar.map(p => p.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g) || [p]);
     const okunan = new Set();
     let s = 0, jeton = 0, yavas = false, bitti = false;
