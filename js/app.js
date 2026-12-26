@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=149').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=150').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -559,7 +559,7 @@ function metinPenceresi(anahtar) {
 async function kitapCoz(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=149`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=150`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -567,8 +567,12 @@ async function kitapCoz(ad, anahtar) {
 }
 function resimliKitap(g, ek, m) {
   const t0 = Date.now(); let bitti = false;
-  g.innerHTML = `<h3>${esc(ek.baslik || 'Hikâyeyi dinliyorum')}</h3><p class="yonerge">${esc(ek.kitapYonerge || ek.yonerge)}</p>
-    <div class="rk-kutu"><div class="rk-yukleniyor">📖 Kitap hazırlanıyor…</div></div>`;
+  const yon = ek.kitapYonerge || ek.yonerge;
+  g.innerHTML = basHTML({ baslik: ek.baslik || 'Hikâyeyi dinliyorum', yonerge: yon, sv: ek.kitapSv }) + `<div class="rk-kutu"><div class="rk-yukleniyor">📖 Kitap hazırlanıyor…</div></div>`;
+  yardimBagla(g, yon);
+  // Yönerge dinlenirken kitabın kendi okuması dursun.
+  const dn = g.querySelector('[data-dinle]'), dnEski = dn.onclick;
+  dn.onclick = () => { const f = g.querySelector('.rk-cerceve'); try { f && f.contentWindow.stopCurrentPlayback(); } catch (e) {} dnEski(); };
   const ac = () => {
     if (bitti) return; bitti = true; ses('dogru');
     bar({ durum: 'dogru', mesaj: 'Harika! Hikâyeyi dinledin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
@@ -814,7 +818,8 @@ const RENDER = {
       ${ek.ust ? `<div class="sk-ust">${ek.ust}</div>` : ''}${ek.giris ? `<p class="sk-giris" data-p="0">${esc(ek.giris)}</p>` : ''}
       <div class="sk-izgara">${ek.maddeler.map((x, i) => `<div class="sk-madde r${i}" data-p="${i + 1}"><span class="sk-ikon">${x.ikon}</span><b>${esc(x.ad)}</b><span>${esc(x.metin)}</span></div>`).join('')}</div>
       ${ek.son ? `<p class="sk-giris son${ek.solaDayali ? ' sola' : ''}" data-p="${ek.maddeler.length + 1}">${esc(ek.son).replace(/\n/g, '<br>')}</p>` : ''}</div>
-      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button></div>`;
+      <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button>${ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : ''}</div>${ek.sv ? `<div class="sv" data-svk lang="sv">🇸🇪 ${esc(ek.sv)}</div>` : ''}`;
+    yardimBagla(g, '');
     const parcalar = [ek.giris || '', ...ek.maddeler.map(x => x.ad + '. ' + x.metin), ek.son || ''];
     let jeton = 0, bitti = false;
     const isaret = i => g.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('okunuyor', +p.dataset.p === i));
@@ -1065,7 +1070,7 @@ const RENDER = {
     const R = ['#ff7aa8', '#ffb020', '#38c172', '#3a9bf0', '#a46cf0', '#ff7043'];
     g.innerHTML = basHTML(ek) + `<div class="eslestir ${ek.anlam ? 'anlam-oyun' : ''}"><div class="secenekler">${sol.map((x, k) => `<button class="secenek" data-y="s" data-i="${x.i}" ${ek.anlam ? `style="--r:${R[k % R.length]}"` : ''}>${esc(x.t)}</button>`).join('')}</div>
       <div class="secenekler">${sag.map(x => `<button class="secenek" data-y="g" data-i="${x.i}">${ek.anlam ? '' : '🇸🇪 '}${esc(x.t)}</button>`).join('')}</div></div>`;
-    yardimBagla(g, ek.ciftler.map(c => c[0]).join(', '));
+    yardimBagla(g, ek.dinleYonerge ? ek.yonerge : ek.ciftler.map(c => c[0]).join(', '));
     let secili = null, biten = 0; const hatali = new Set();
     bar({ etiket: 'DEVAM', aktif: false });
     g.querySelectorAll('.eslestir .secenek').forEach(b => b.onclick = () => {
@@ -1093,7 +1098,7 @@ const RENDER = {
     const ciz = () => {
       g.innerHTML = basHTML(ek) + `<div class="hedef-alan">${hedef.length ? hedef.map((x, k) => `<button class="sira-oge" data-h="${k}"><span class="n">${k + 1}</span>${siraOge(ek, x)}</button>`).join('')
         : '<div class="bos">👇 Aşağıdakilere sırayla dokun</div>'}</div><div class="havuz">${havuz.map((x, k) => `<button class="sira-oge" data-p="${k}">${siraOge(ek, x)}</button>`).join('')}</div>`;
-      yardimBagla(g, (hedef.length ? hedef : havuz).map(x => x.t.replace(/^\S+\s/, '')).join('. '));
+      yardimBagla(g, ek.dinleYonerge ? ek.yonerge : (hedef.length ? hedef : havuz).map(x => x.t.replace(/^\S+\s/, '')).join('. '));
       g.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { hedef.push(havuz.splice(+b.dataset.p, 1)[0]); ses('tik'); ciz(); });
       g.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { havuz.push(hedef.splice(+b.dataset.h, 1)[0]); ciz(); });
       bar({ etiket: 'KONTROL ET', aktif: havuz.length === 0, tikla: kontrol });
@@ -1157,6 +1162,8 @@ const RENDER = {
         `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu${ek.renkli ? ' renkli r' + j : ''}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>
         ${ek.kutuAciklama ? `<div class="alt">${esc(ek.kutuAciklama[j])}</div>` : ''}${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</button>`).join('')}</div>`;
       yardimBagla(g, akt ? akt.metin : ek.kutular.join(', '));
+      // dinleYonerge: önce yönergeyi, sonra sıradaki sözcüğü oku (ikisi de kayıtlı sesle).
+      if (ek.dinleYonerge) g.querySelector('[data-dinle]').onclick = () => { D.yardim.dinle++; sustur(); konus(ek.yonerge, () => { if (akt && g.isConnected) setTimeout(() => konus(akt.metin), 250); }); };
       g.querySelectorAll('.gr-kutu').forEach(b => b.onclick = () => {
         if (!akt) return; const j = +b.dataset.j;
         if (j === akt.kutu) {

@@ -29,7 +29,8 @@ window.HY_ICERIK = {
               ipucu: 'Bu sözcüklerden birine dokunabilirsin.',
               oneriler: ['deniz', 'hava', 'bulut', 'gökyüzü', 'yağmur', 'toprak', 'nehir', 'çiçek'] },
             { tur: 'bilgi', sahne: 'hazir',
-              metin: 'Ne güzel bir tahmin! Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?' }
+              metin: 'Ne güzel bir tahmin! Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?',
+              sv: 'Vilken fin gissning! Vi ska lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa?' }
           ]
         },
         {
@@ -37,6 +38,7 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'ekitap', metin: 'damla', kitap: 'damla', baslik: 'Hikâyeyi dinliyorum',
               kitapYonerge: 'Şimdi Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Sayfa okununca “Sonraki” düğmesiyle sayfayı çevir.',
+              kitapSv: 'Nu ska vi lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa? När sidan har lästs klart, tryck på ”Sonraki” (Nästa) för att bläddra.',
               yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
             { tur: 'dinleSec', baslik: '🎧 Dinle ve seç',
               yonerge: 'Sözcüğü dinle. Doğru resmi bul.',
@@ -49,12 +51,13 @@ window.HY_ICERIK = {
                 { tr: 'kök', emoji: '🫚', resim: 'img/damla-unsur/kok.webp' }, { tr: 'filiz', emoji: '🌱', resim: 'img/damla-unsur/filiz.webp' }
               ] },
             { tur: 'eslestir', baslik: '🧩 Sözcük ve anlamı', anlam: true,
-              yonerge: 'Önce bir sözcüğe, sonra onun anlamına dokun.',
+              yonerge: 'Önce bir sözcüğe, sonra onun anlamına dokun.', dinleYonerge: true,
               sv: 'Tryck först på ett ord och sedan på vad ordet betyder.',
               ciftler: [['bulut', 'Gökyüzündeki beyaz, yumuşak görünen su buharı'], ['yağmur', 'Buluttan düşen su damlaları'], ['tohum', 'Bitkinin içinden çıktığı küçük tane'],
                         ['rüzgâr', 'Esen hava'], ['toprak', 'Bitkilerin büyüdüğü yer'], ['filiz', 'Tohumdan yeni çıkan küçük yeşil bitki']] },
             { tur: 'sirala', baslik: 'Damlanın yolculuğu',
-              yonerge: 'Damlanın gittiği yerleri sırayla diz.',
+              yonerge: 'Damlanın gittiği yerleri sırayla diz.', dinleYonerge: true,
+              sv: 'Ordna platserna som droppen reser till i rätt ordning.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
               resimler: ['img/damla-unsur/deniz.webp', 'img/damla-unsur/bulut.webp', 'img/damla-unsur/yagmur.webp', 'img/damla-unsur/toprak.webp', 'img/damla-unsur/cicek.webp'] }
           ]
@@ -93,6 +96,7 @@ window.HY_ICERIK = {
                   secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
               ] },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
+              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
               maddeler: [
                 { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
@@ -115,6 +119,7 @@ window.HY_ICERIK = {
                 { etiket: 'arkadaş', kok: 'arkadaş' }
               ] },
             { tur: 'sesliKart', baslik: '🧩 Hikâyenin dört parçası', ust: '🦸📍⏰⚡', stil: 'unsur',
+              sv: 'Varje berättelse har fyra viktiga delar: huvudperson, plats, tid och händelse. Huvudperson: den som saker händer – en person, ett djur eller en sak. Vår huvudperson är en liten vattendroppe. Plats: där händelserna utspelar sig, till exempel havet, himlen, molnet och jorden. Tid: när händelserna sker – ord som ”öğlen” (mitt på dagen), ”önce” (först), ”sonra” (sedan) och ”sonunda” (till slut) visar tiden. Händelse: det som händer – droppen flög upp mot himlen, blev regn och mötte ett frö. Nu ska vi hitta de fyra delarna i berättelsen!',
               giris: 'Her hikâyede dört önemli parça vardır. Bunlar kahraman, yer, zaman ve olaydır.',
               maddeler: [
                 { ikon: '🦸', ad: 'Kahraman', metin: 'Hikâyede başından olaylar geçen kişi, hayvan ya da varlıktır. Bizim kahramanımız küçük bir su damlası.' },
@@ -124,7 +129,8 @@ window.HY_ICERIK = {
               ],
               son: 'Şimdi bu dört parçayı hikâyede bulalım!' },
             { tur: 'grupla', baslik: 'Sözcükler bize ne söylüyor?',
-              yonerge: 'Her sözcüğü doğru kutuya koy.',
+              yonerge: 'Her sözcüğü doğru kutuya koy.', dinleYonerge: true,
+              sv: 'Lägg varje ord i rätt låda: huvudperson, plats, tid eller händelse.',
               kutular: ['🦸 Kahraman', '📍 Yer', '⏰ Zaman', '⚡ Olay'],
               ogeler: [
                 { metin: 'su damlası', kutu: 0 }, { metin: 'tohum', kutu: 0 },
