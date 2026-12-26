@@ -417,8 +417,9 @@ body.genis #app { max-width: 1240px; }
 .zh-sayac i.dolu { color: #F5B82E; text-shadow: 0 1px 0 #B9801A; }
 .zh-sayac i.yeni { animation: zhYildiz .5s ease; }
 .zh-resimli { background: #FFF8E5; border-radius: 0 0 22px 22px; padding: 10px 10px 16px; margin-top: 0; }
-.zh-resimli .zh-cizgi line { stroke: #D9C3A0; stroke-dasharray: 2 9; stroke-width: 4; }
-.zh-resimli .zh-cizgi line.dolu { stroke: #A0703F; stroke-dasharray: none; }
+.zh-resimli { gap: 18px 34px; }
+.zh-resimli .zh-cizgi line { stroke: #B98A55; stroke-dasharray: 9 7; stroke-width: 4; }
+.zh-resimli .zh-cizgi line.dolu { stroke: #7FB55A; stroke-dasharray: none; stroke-width: 5; }
 .zh-resimli .zh-merkez { width: min(100%, 230px); aspect-ratio: auto; border-radius: 0; background: none; border: 0; box-shadow: none; padding: 0; }
 .zh-resimli .zh-merkez img { width: 100%; display: block; animation: zhSalin 4s ease-in-out infinite; }
 .zh-resimli .zh-dal { background: #FFFDF7; border: 3px solid #D9C3A0; box-shadow: 0 4px 0 #D9C3A0; padding-top: 0; text-align: center; }
@@ -432,7 +433,7 @@ body.genis #app { max-width: 1240px; }
 @keyframes zhYildiz { 0% { transform: scale(.3) rotate(-90deg); } 70% { transform: scale(1.4); } 100% { transform: scale(1); } }
 @keyframes zhSalin { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
 @keyframes zhNabiz { 50% { transform: scale(1.03); } }
-@media (max-width: 599px) { .zh-resimli .zh-merkez { width: 200px; } }
+@media (max-width: 599px) { .zh-resimli .zh-merkez { width: 200px; } .zh-resimli { gap: 16px 14px; } }
 @media (prefers-reduced-motion: reduce) { .zh-dal.salla, .zh-pil.yeni, .zh-sayac i.yeni, .zh-resimli .zh-merkez img, .zh-resimli .zh-dal.hedef { animation: none; } }
 
 /* ── Su damlası: Nereden → Nereye ── */
