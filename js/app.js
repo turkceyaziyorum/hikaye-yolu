@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=155').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=156').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -580,7 +580,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=155`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=156`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -629,6 +629,7 @@ function resimliKitap(g, ek, m) {
     const dinle = e => {
       if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
+      if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); return; }
       if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
       else if (e.data.son && e.data.hyKitap === 'sayfa') ac();
