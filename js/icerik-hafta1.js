@@ -170,7 +170,7 @@ window.HY_ICERIK = {
           id: '2.2', ad: 'Hikâyenin Zihin Haritası', ikon: '🗺️',
           ekranlar: [
             { tur: 'zihinHaritasi', baslik: 'Hikâyenin zihin haritasını çıkar', metinAc: 'ciftci',
-              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun. İstersen hikâyeyi açıp yeniden bakabilirsin.',
+              yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru kutuya dokun. İstersen hikâyeyi açıp yeniden bakabilirsin.',
               sv: 'Tryck först på ett ord och sedan på rätt gren i tankekartan.',
               merkez: 'Çiftçi ve Oğulları', merkezIkon: '👨‍🌾',
               baslikResim: 'img/ciftci-harita/baslik.webp', merkezResim: 'img/ciftci-harita/merkez.webp',
