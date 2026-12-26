@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=157').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=158').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -580,7 +580,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=157`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=158`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -600,8 +600,8 @@ function resimliKitap(g, ek, m) {
   let szSayfa = -1, szBekle = false, sonBekle = false;
   const kucuk = s => s.toLocaleLowerCase('tr').replace(/[âÂ]/g, 'a');
   const kitapW = () => { const f = g.querySelector('.rk-cerceve'); return f && f.contentWindow; };
-  const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk(w.eval('storyPages')[i].sentences.map(s => s.text).join(' '));
-    return Object.keys(SZ).filter(k => t.includes(kucuk(k))); } catch (e) { return []; } };
+  const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk(w.eval('storyPages')[i].sentences.map(s => typeof s === 'string' ? s : s.text).join(' '));
+    return Object.keys(SZ).filter(k => { const kk = kucuk(k); return t.includes(/m[ae]k$/.test(kk) ? kk.slice(0, -3) : kk); }); /* fiiller kökle aranır: küsmek → küs */ } catch (e) { return []; } };
   let kutu = null, dg, pn, kt, cp;
   const kilit = acik => { const w = kitapW(); if (!w) return; try { w.hySozlukBekle = acik; w.updateNavigationButtons(); } catch (e) {} };
   const cipCiz = ks => {

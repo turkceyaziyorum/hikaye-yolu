@@ -152,6 +152,9 @@ window.HY_ICERIK = {
           id: '2.1', ad: 'Hikâyeyi Dinliyorum', ikon: '👨‍🌾',
           ekranlar: [
             { tur: 'ekitap', metin: 'ciftci', baslik: 'Çiftçi ve Oğulları',
+              kitap: 'ciftci',
+              kitapYonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz.',
+              kitapSv: 'Nu ska vi lyssna på berättelsen ”Bonden och hans söner”.',
               yonerge: 'Şimdi Çiftçi ve Oğulları isimli hikâyeyi dinleyeceğiz. Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
             { tur: 'sirala', baslik: 'Hikâyedeki olayları sırala',
               yonerge: 'Hikâyedeki olayları oluş sırasına göre diz.',
