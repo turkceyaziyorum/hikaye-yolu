@@ -212,15 +212,6 @@ window.HY_ICERIK = {
                 { metin: 'Baba onlara birlikte olmanın gücünü anlatmış.', kutu: 2 },
                 { metin: 'Kardeşler hatalarını anlamış ve bir daha kavga etmemişler.', kutu: 2 }
               ] },
-            { tur: 'iskeletTablo', baslik: 'Küçük Su Damlası ve Çiftçinin Oğulları',
-              yonerge: 'Aşağıda okuduğumuz iki hikâyeye ait bölümler var. Bu bölümleri doğru bir şekilde doldurunuz.',
-              sv: 'Här är delarna av de två berättelserna vi har läst. Fyll i delarna på rätt sätt.',
-              satirlar: ['Giriş', 'Gelişme', 'Sonuç'], sutunlar: ['💧 Küçük Su Damlası', '👨‍🌾 Çiftçi ve Oğulları'],
-              cumleler: [
-                { t: 'Küçük bir su damlası denizde yüzüyordu.', h: '0-0' }, { t: 'Su damlası yağmur olmak istiyordu.', h: '1-0' }, { t: 'Tohumla buluşup güzel bir çiçek oldu.', h: '2-0' },
-                { t: 'Yaşlı bir çiftçinin dört oğlu vardı.', h: '0-1' }, { t: 'Kardeşler sürekli kavga ediyordu.', h: '1-1' }, { t: 'Kardeşler birlik olmayı öğrendi.', h: '2-1' }
-              ],
-              sonra: 'İki hikâyenin de yer, zaman, kahraman ve olayları farklı, ama ikisi de aynı iskelete sahiptir.' },
             { tur: 'dogruYanlisRota', baslik: '🗺️ Doğru-Yanlış Rotası: Hazine Avı',
               yonerge: 'Her adımda cümleyi oku. Cümle doğruysa Doğru yoluna, yanlışsa Yanlış yoluna git.',
               sv: 'Läs meningen i varje steg. Välj vägen Rätt om meningen stämmer, annars vägen Fel.',
