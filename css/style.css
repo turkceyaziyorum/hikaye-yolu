@@ -768,3 +768,6 @@ body.genis #app { max-width: 1240px; }
 .rk-sz-kart p { margin: 4px 0; color: #1e293b; }
 .rk-sz-baslik { font-size: 1.3rem; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 8px; }
 .rk-sz-ses { font-size: 1rem; border: 0; background: #fff; border-radius: 10px; padding: 4px 8px; cursor: pointer; box-shadow: 0 2px 0 #bae6fd; }
+
+.rk-sz-dugme.yanip { animation: rkYanip 1s ease-in-out infinite; border-color: #f59e0b; color: #b45309; box-shadow: 0 3px 0 #fcd34d; }
+@keyframes rkYanip { 0%, 100% { transform: scale(1); background: #fff; } 50% { transform: scale(1.08); background: #fef3c7; box-shadow: 0 0 0 6px rgba(245,158,11,.25); } }

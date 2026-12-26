@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=156').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=157').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -580,7 +580,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=156`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=157`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -594,29 +594,52 @@ function resimliKitap(g, ek, m) {
   // Yönerge dinlenirken kitabın kendi okuması dursun.
   const dn = g.querySelector('[data-dinle]'), dnEski = dn.onclick;
   dn.onclick = () => { const f = g.querySelector('.rk-cerceve'); try { f && f.contentWindow.stopCurrentPlayback(); } catch (e) {} dnEski(); };
-  // Sözlük: okuma bitince açılır; sözcüğe dokununca Türkçe anlamı ve İsveççesi görünür, sözcük okunur.
-  const SZ = m.sozluk || {};
-  if (Object.keys(SZ).length) {
-    const kutu = document.createElement('div'); kutu.className = 'rk-sozluk';
-    kutu.innerHTML = `<button class="rk-sz-dugme" disabled aria-expanded="false">📖 Sözlük <small>(okuma bitince açılır)</small></button>
-      <div class="rk-sz-panel" hidden><p class="rk-sz-not">Bilmediğin sözcüğe dokun.</p>
-      <div class="rk-sz-cipler">${Object.keys(SZ).map(w => `<button class="rk-sz-cip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
-      <div class="rk-sz-kart" aria-live="polite"></div></div>`;
-    g.querySelector('.rk-kutu').after(kutu);
-    const dg = kutu.querySelector('.rk-sz-dugme'), pn = kutu.querySelector('.rk-sz-panel'), kt = kutu.querySelector('.rk-sz-kart');
-    dg.onclick = () => { pn.hidden = !pn.hidden; dg.setAttribute('aria-expanded', !pn.hidden); ses('tik'); if (!pn.hidden) pn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
-    kutu.querySelectorAll('.rk-sz-cip').forEach(c => c.onclick = () => {
+  // Sözlük: her sayfanın okuması bitince o sayfadaki sözcüklerle açılır ve yanıp söner.
+  // Öğrenci Sözlük'e dokunmadan sayfayı çeviremez (son sayfada DEVAM açılmaz). Bir kez bakılan sayfa yeniden kilitlenmez.
+  const SZ = m.sozluk || {}, szVar = Object.keys(SZ).length > 0, bakildi = new Set();
+  let szSayfa = -1, szBekle = false, sonBekle = false;
+  const kucuk = s => s.toLocaleLowerCase('tr').replace(/[âÂ]/g, 'a');
+  const kitapW = () => { const f = g.querySelector('.rk-cerceve'); return f && f.contentWindow; };
+  const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk(w.eval('storyPages')[i].sentences.map(s => s.text).join(' '));
+    return Object.keys(SZ).filter(k => t.includes(kucuk(k))); } catch (e) { return []; } };
+  let kutu = null, dg, pn, kt, cp;
+  const kilit = acik => { const w = kitapW(); if (!w) return; try { w.hySozlukBekle = acik; w.updateNavigationButtons(); } catch (e) {} };
+  const cipCiz = ks => {
+    cp.innerHTML = ks.map(k => `<button class="rk-sz-cip" data-w="${esc(k)}">${esc(k)}</button>`).join(''); kt.innerHTML = '';
+    cp.querySelectorAll('.rk-sz-cip').forEach(c => c.onclick = () => {
       const w = c.dataset.w, v = SZ[w] || {};
-      kutu.querySelectorAll('.rk-sz-cip').forEach(x => x.classList.toggle('secili', x === c));
+      cp.querySelectorAll('.rk-sz-cip').forEach(x => x.classList.toggle('secili', x === c));
       kt.innerHTML = `<div class="rk-sz-baslik">${esc(w)} <button class="rk-sz-ses" aria-label="Dinle">🔊</button></div>
         <p><b>Türkçe:</b> ${esc(v.tr || '')}</p><p lang="sv"><b>🇸🇪 Svenska:</b> ${esc(v.sv || '')}</p>`;
-      const oku = () => { const f = g.querySelector('.rk-cerceve'); try { f && f.contentWindow.stopCurrentPlayback(); } catch (e) {} sustur(); konus(w); };
+      const oku = () => { try { kitapW().stopCurrentPlayback(); } catch (e) {} sustur(); konus(w); };
       kt.querySelector('.rk-sz-ses').onclick = oku; oku(); D.yardim.sozluk++;
     });
+  };
+  if (szVar) {
+    kutu = document.createElement('div'); kutu.className = 'rk-sozluk';
+    kutu.innerHTML = `<button class="rk-sz-dugme" disabled aria-expanded="false">📖 Sözlük <small>(sayfa okununca açılır)</small></button>
+      <div class="rk-sz-panel" hidden><p class="rk-sz-not">Bu sayfadaki sözcükler. Bilmediğin sözcüğe dokun.</p>
+      <div class="rk-sz-cipler"></div><div class="rk-sz-kart" aria-live="polite"></div></div>`;
+    g.querySelector('.rk-kutu').after(kutu);
+    dg = kutu.querySelector('.rk-sz-dugme'); pn = kutu.querySelector('.rk-sz-panel'); kt = kutu.querySelector('.rk-sz-kart'); cp = kutu.querySelector('.rk-sz-cipler');
+    dg.onclick = () => {
+      pn.hidden = !pn.hidden; dg.setAttribute('aria-expanded', !pn.hidden); ses('tik');
+      if (!pn.hidden) pn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (szBekle) { szBekle = false; bakildi.add(szSayfa); dg.classList.remove('yanip'); kilit(false); if (sonBekle) { sonBekle = false; ac(); } }
+    };
   }
+  // Sayfa okunmaya başlayınca sözlük kapanır; sayfa bitince o sayfanın sözcükleriyle açılır.
+  const szKapat = () => { if (!szVar) return; szBekle = false; dg.disabled = true; dg.classList.remove('yanip'); pn.hidden = true; dg.setAttribute('aria-expanded', false);
+    dg.innerHTML = '📖 Sözlük <small>(sayfa okununca açılır)</small>'; kilit(false); };
+  const sayfaBitti = (i, son) => {
+    const ks = szVar ? sayfaSozcukleri(i) : [];
+    if (!ks.length) { if (szVar) { dg.disabled = true; dg.innerHTML = '📖 Sözlük <small>(bu sayfada yeni sözcük yok)</small>'; } if (son) ac(); return; }
+    szSayfa = i; cipCiz(ks); dg.disabled = false; dg.innerHTML = '📖 Sözlük';
+    if (bakildi.has(i)) { if (son) ac(); return; }
+    szBekle = true; dg.classList.add('yanip'); kilit(true); if (son) sonBekle = true;
+  };
   const ac = () => {
     if (bitti) return; bitti = true; ses('dogru');
-    const sd = g.querySelector('.rk-sz-dugme'); if (sd) { sd.disabled = false; sd.innerHTML = '📖 Sözlük'; }
     bar({ durum: 'dogru', mesaj: 'Harika! Hikâyeyi dinledin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
   };
   bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
@@ -629,10 +652,11 @@ function resimliKitap(g, ek, m) {
     const dinle = e => {
       if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
-      if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); return; }
+      if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); szKapat(); return; }
       if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
-      else if (e.data.son && e.data.hyKitap === 'sayfa') ac();
+      // Sayfa okununca sözlük açılır; son sayfada DEVAM, sözlüğe bakılınca açılır.
+      else if (e.data.hyKitap === 'sayfa') sayfaBitti(e.data.sayfa, e.data.son);
     };
     window.addEventListener('message', dinle);
     f.srcdoc = html;
