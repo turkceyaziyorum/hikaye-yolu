@@ -740,3 +740,8 @@ body.genis #app { max-width: 1240px; }
 .kh-sec img { width: 100%; max-width: 150px; aspect-ratio: 1; object-fit: contain; border-radius: 12px; }
 @media (max-width: 520px) { .kh-sec { gap: 6px; } .kh-sec .secenek { font-size: 13px; padding: 6px; } }
 .kh-ad { margin: 12px 0 0; font-size: 18px; font-weight: 900; color: #1e3a34; }
+
+/* Resimli e-kitap (şifreli kitap/ klasörü) */
+.rk-kutu { margin: 6px 0 12px; }
+.rk-cerceve { width: 100%; height: 640px; border: 0; display: block; background: transparent; }
+.rk-yukleniyor { padding: 40px 16px; text-align: center; font-weight: 700; color: #0369a1; background: #e0f2fe; border-radius: 16px; }

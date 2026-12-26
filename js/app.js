@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=145').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=146').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -555,6 +555,50 @@ function metinPenceresi(anahtar) {
   d.onclick = e => { if (e.target === d || e.target.classList.contains('mp-kapat')) d.remove(); };
   document.body.appendChild(d);
 }
+// Şifreli resimli e-kitap (kitap/<ad>/): dosyalar açık depoda şifreli durur; anahtar yalnız öğrenci koduyla Supabase'ten gelir.
+async function kitapCoz(ad, anahtar) {
+  const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
+  const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
+  const coz = async (dosya, tur) => {
+    const b = new Uint8Array(await (await fetch(`kitap/${ad}/${dosya}?v=146`)).arrayBuffer());
+    const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
+    return tur ? URL.createObjectURL(new Blob([acik], { type: tur })) : new TextDecoder().decode(acik);
+  };
+  let html = await coz('kitap.bin');
+  const yer = [...new Set(html.match(/@@[gs]\d+@@/g) || [])];
+  const url = await Promise.all(yer.map(y => coz(y.slice(2, -2) + '.bin', y[2] === 'g' ? 'image/webp' : 'audio/mpeg')));
+  yer.forEach((y, i) => { html = html.split(y).join(url[i]); });
+  return html;
+}
+function resimliKitap(g, ek, m) {
+  const t0 = Date.now(); let bitti = false;
+  g.innerHTML = `<h3>${esc(ek.baslik || 'Hikâyeyi dinliyorum')}</h3><p class="yonerge">${esc(ek.kitapYonerge || ek.yonerge)}</p>
+    <div class="rk-kutu"><div class="rk-yukleniyor">📖 Kitap hazırlanıyor…</div></div>`;
+  const ac = () => {
+    if (bitti) return; bitti = true; ses('dogru');
+    bar({ durum: 'dogru', mesaj: 'Harika! Hikâyeyi dinledin.', etiket: 'HAZIRSAN DEVAM EDELİM', tikla: () => { D.yanit[ek._i] = { dinlemeSn: Math.round((Date.now() - t0) / 1000) }; ileri(); } });
+  };
+  bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
+  kitapCoz(ek.kitap, m.kitapAnahtar).then(html => {
+    if (!g.isConnected) return;
+    const f = document.createElement('iframe');
+    f.className = 'rk-cerceve'; f.title = m.baslik || 'Hikâye'; f.setAttribute('allow', 'autoplay');
+    const dinle = e => {
+      if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
+      if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
+      if (e.data.hyKitap === 'boy') f.style.height = e.data.h + 'px';
+      else if (e.data.son && (e.data.hyKitap === 'sayfa' || SAYFA_SERBEST)) ac();
+    };
+    window.addEventListener('message', dinle);
+    f.srcdoc = html;
+    const kutu = g.querySelector('.rk-kutu'); kutu.innerHTML = ''; kutu.appendChild(f);
+  }).catch(() => {
+    if (!g.isConnected) return;
+    g.querySelector('.rk-kutu').innerHTML = '<div class="rk-yukleniyor">Kitap açılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';
+  });
+}
+// SAYFA_SERBEST: geçici olarak true; sesli okuma bitmeden ilerlemeye izin verir. Kilidi geri açmak için false yap.
+const SAYFA_SERBEST = true;
 // E-kitap sayfa resimleri (Küçük Su Damlası, 7 sayfa)
 function sayfaResmi(i) {
   const damla = (x, y, k = 1, yuz = 'mutlu') => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -26 C10 -10 18 0 18 10 A18 18 0 0 1 -18 10 C-18 0 -10 -10 0 -26Z" fill="#5cc8ff" stroke="#2a6fb0" stroke-width="2"/><ellipse cx="-6" cy="2" rx="4" ry="6" fill="#fff" opacity=".6"/><circle cx="-6" cy="8" r="2.6" fill="#1a2a4a"/><circle cx="6" cy="8" r="2.6" fill="#1a2a4a"/>${yuz === 'sasi' ? '<ellipse cx="0" cy="17" rx="3" ry="4" fill="#1a2a4a"/>' : '<path d="M-6 15 Q0 21 6 15" stroke="#1a2a4a" stroke-width="2" fill="none"/>'}</g>`;
@@ -709,10 +753,10 @@ const RENDER = {
 
   // E-kitap: her paragraf bir sayfa. Sesli okuma cümleleri işaretler, sayfayı çocuk çevirir.
   // Sesli okuma bir kez bitmeden devam düğmesi açılmaz.
-  // SAYFA_SERBEST: geçici olarak true; sesli okuma bitmeden sayfa geçişine izin verir. Kilidi geri açmak için false yap.
+  // SAYFA_SERBEST (üstte tanımlı) geçici olarak true; kilidi geri açmak için false yap.
   ekitap(g, ek) {
-    const SAYFA_SERBEST = true;
     const m = I.metinler[ek.metin], t0 = Date.now();
+    if (ek.kitap && m && m.kitapAnahtar && window.crypto && crypto.subtle) return resimliKitap(g, ek, m);
     const sayfalar = m.paragraflar.map(p => p.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g) || [p]);
     const okunan = new Set();
     let s = 0, jeton = 0, yavas = false, bitti = false;

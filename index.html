@@ -7,7 +7,7 @@
   <script>
     // Kendiliğinden güncelleme: sunucudaki sürüm bu sayfadakinden yeniyse sayfayı taze hâliyle yeniden açar.
     (function () {
-      var bu = 'v=145'.slice(2);
+      var bu = 'v=146'.slice(2);
       fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
         var m = t.match(/app\.js\?v=(\d+)/); if (!m || m[1] === bu) return;
         if (sessionStorage.getItem('hy_guncelleme') === m[1]) return; // döngüye girmesin
@@ -19,20 +19,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=145">
-  <link rel="stylesheet" href="css/kitap.css?v=145">
-  <link rel="stylesheet" href="css/birlikte-yazma.css?v=145">
+  <link rel="stylesheet" href="css/style.css?v=146">
+  <link rel="stylesheet" href="css/kitap.css?v=146">
+  <link rel="stylesheet" href="css/birlikte-yazma.css?v=146">
 </head>
 <body>
   <div id="app"></div>
   <canvas id="konfeti"></canvas>
-  <script src="js/config.js?v=145"></script>
-  <script src="js/icerik-hafta1.js?v=145"></script>
-  <script src="js/karakter.js?v=145"></script>
-  <script src="js/sahne.js?v=145"></script>
-  <script src="js/kitap.js?v=145"></script>
-  <script src="js/karakter-bul.js?v=145"></script>
-  <script src="js/birlikte-yazma.js?v=145"></script>
-  <script src="js/app.js?v=145"></script>
+  <script src="js/config.js?v=146"></script>
+  <script src="js/icerik-hafta1.js?v=146"></script>
+  <script src="js/karakter.js?v=146"></script>
+  <script src="js/sahne.js?v=146"></script>
+  <script src="js/kitap.js?v=146"></script>
+  <script src="js/karakter-bul.js?v=146"></script>
+  <script src="js/birlikte-yazma.js?v=146"></script>
+  <script src="js/app.js?v=146"></script>
 </body>
 </html>

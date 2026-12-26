@@ -35,17 +35,18 @@ window.HY_ICERIK = {
         {
           id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
-            { tur: 'ekitap', metin: 'damla', baslik: 'Hikâyeyi dinliyorum',
+            { tur: 'ekitap', metin: 'damla', kitap: 'damla', baslik: 'Hikâyeyi dinliyorum',
+              kitapYonerge: 'Şimdi Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Sayfa okununca “Sonraki” düğmesiyle sayfayı çevir.',
               yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
             { tur: 'dinleSec', baslik: '🎧 Dinle ve seç',
               yonerge: 'Sözcüğü dinle. Doğru resmi bul.',
               sv: 'Lyssna på ordet. Hitta rätt bild.',
               ayri: [['damla', 'yağmur']],
               kartlar: [
-                { tr: 'damla', emoji: '💧' }, { tr: 'bulut', emoji: '☁️', resim: 'img/bulutlar.png' },
-                { tr: 'rüzgâr', emoji: '🌬️', resim: 'img/bulut.png' }, { tr: 'yağmur', emoji: '🌧️', resim: 'img/yagmur.png' },
-                { tr: 'toprak', emoji: '🟫', resim: 'img/toprak.png' }, { tr: 'tohum', emoji: '🌰', resim: 'img/tohum.png' },
-                { tr: 'kök', emoji: '🫚', resim: 'img/kok.png' }, { tr: 'filiz', emoji: '🌱' }
+                { tr: 'damla', emoji: '💧', resim: 'img/damla-unsur/damla.webp' }, { tr: 'bulut', emoji: '☁️', resim: 'img/damla-unsur/bulut.webp' },
+                { tr: 'rüzgâr', emoji: '🌬️', resim: 'img/damla-unsur/ruzgar.webp' }, { tr: 'yağmur', emoji: '🌧️', resim: 'img/damla-unsur/yagmur.webp' },
+                { tr: 'toprak', emoji: '🟫', resim: 'img/damla-unsur/toprak.webp' }, { tr: 'tohum', emoji: '🌰', resim: 'img/damla-unsur/tohum.webp' },
+                { tr: 'kök', emoji: '🫚', resim: 'img/damla-unsur/kok.webp' }, { tr: 'filiz', emoji: '🌱', resim: 'img/damla-unsur/filiz.webp' }
               ] },
             { tur: 'eslestir', baslik: '🧩 Sözcük ve anlamı', anlam: true,
               yonerge: 'Önce bir sözcüğe, sonra onun anlamına dokun.',
@@ -55,7 +56,7 @@ window.HY_ICERIK = {
             { tur: 'sirala', baslik: 'Damlanın yolculuğu',
               yonerge: 'Damlanın gittiği yerleri sırayla diz.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
-              resimler: ['img/deniz.png', 'img/bulutlar.png', 'img/yagmur.png', 'img/toprak.png', 'img/cicek.png'],
+              resimler: ['img/damla-unsur/deniz.webp', 'img/damla-unsur/bulut.webp', 'img/damla-unsur/yagmur.webp', 'img/damla-unsur/toprak.webp', 'img/damla-unsur/cicek.webp'],
               sonra: 'Fen köşesi: Suyun denizden buluta, buluttan yağmura gitmesine suyun döngüsü denir. Hikâye, bu bilgiyi bir masal gibi anlatıyor.' }
           ]
         },
