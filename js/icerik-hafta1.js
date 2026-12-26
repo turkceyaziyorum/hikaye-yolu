@@ -159,7 +159,9 @@ window.HY_ICERIK = {
             { tur: 'sirala', baslik: 'Hikâyedeki olayları sırala',
               yonerge: 'Hikâyedeki olayları oluş sırasına göre diz.',
               ogeler: ['😠 Kardeşler kavga ediyor.', '🪵 Oğullar birer çubuk getiriyor.', '🪢 Baba çubukları iple bağlıyor.',
-                       '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'] },
+                       '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'],
+              resimler: ['img/ciftci-olay/kavga.webp', 'img/ciftci-olay/getiriyor.webp', 'img/ciftci-olay/bagliyor.webp',
+                         'img/ciftci-olay/kiramiyor.webp', 'img/ciftci-olay/kiriliyor.webp', 'img/ciftci-olay/barisiyor.webp'], kartli: true },
             { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi dersi veriyor?', sv: 'Vad lär oss berättelsen?',
               secenekler: ['Birlikte olursak daha güçlü oluruz.', 'Çubuklar her zaman kırılır.', 'Çiftlikte çok hayvan olmalı.'], dogru: 0 }
           ]

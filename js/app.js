@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=159').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=160').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=159`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=160`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1166,8 +1166,8 @@ const RENDER = {
     while (havuz.length > 1 && havuz.every((x, k) => x.i === k)) havuz = kar(havuz);
     let hedef = [], ilk = true;
     const ciz = () => {
-      g.innerHTML = basHTML(ek) + `<div class="hedef-alan">${hedef.length ? hedef.map((x, k) => `<button class="sira-oge" data-h="${k}"><span class="n">${k + 1}</span>${siraOge(ek, x)}</button>`).join('')
-        : '<div class="bos">👇 Aşağıdakilere sırayla dokun</div>'}</div><div class="havuz">${havuz.map((x, k) => `<button class="sira-oge" data-p="${k}">${siraOge(ek, x)}</button>`).join('')}</div>`;
+      g.innerHTML = basHTML(ek) + `<div class="${ek.kartli ? 'sira-kartli' : ''}"><div class="hedef-alan">${hedef.length ? hedef.map((x, k) => `<button class="sira-oge" data-h="${k}"><span class="n">${k + 1}</span>${siraOge(ek, x)}</button>`).join('')
+        : '<div class="bos">👇 Aşağıdakilere sırayla dokun</div>'}</div><div class="havuz">${havuz.map((x, k) => `<button class="sira-oge" data-p="${k}">${siraOge(ek, x)}</button>`).join('')}</div></div>`;
       yardimBagla(g, ek.dinleYonerge ? ek.yonerge : (hedef.length ? hedef : havuz).map(x => x.t.replace(/^\S+\s/, '')).join('. '));
       g.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { hedef.push(havuz.splice(+b.dataset.p, 1)[0]); ses('tik'); ciz(); });
       g.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { havuz.push(hedef.splice(+b.dataset.h, 1)[0]); ciz(); });
