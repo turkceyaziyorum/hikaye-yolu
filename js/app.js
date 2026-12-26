@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=152').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=153').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -173,6 +173,7 @@ function sesleriYukle() {
 }
 if ('speechSynthesis' in window) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 function konus(metin, bitti, hiz) {
+  if (typeof D === 'object' && D) D._sonKonus = Date.now();
   // Yeni bir ses başlarken öncekini sustur: iki ses asla üst üste çalmaz.
   if (calan) { const o = calan; calan = null; o._iptal = true; o.pause(); }
   if ('speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.cancel();
@@ -495,9 +496,22 @@ function puan(dogruMu, sayilsin = true) {
   seriGuncelle();
 }
 function seriGuncelle() { const s = $('#seri'); if (s) s.textContent = D.seri >= 2 ? `🔥 ${D.seri}` : ''; }
+// Ekran açılınca yönerge bir kez kendiliğinden okunur; ekranın kendi sesi (sözcük, cümle) ondan sonra gelir.
+function yonergeSonra(ek, sonra) {
+  if (ek.yonerge && D._yonEk !== ek && D.ekranlar[D.i] === ek) { D._yonEk = ek; konus(ek.yonerge, () => setTimeout(sonra, 250)); }
+  else sonra();
+}
 function ekranGoster() {
-  sustur(); D._kilit = false;
-  const ek = D.ekranlar[D.i];
+  sustur(); D._kilit = false; D._yonEk = null;
+  const ek = D.ekranlar[D.i], acilis = Date.now();
+  // Kendiliğinden ses çalmayan ekranlarda yönergeyi (Dinle düğmesinin metnini) okut; yardım sayacına yazılmaz.
+  setTimeout(() => {
+    if (D.ekranlar[D.i] !== ek || D._yonEk === ek || (D._sonKonus || 0) >= acilis) return;
+    D._yonEk = ek;
+    if (ek.yonerge && !ek.kitap) { sustur(); konus(ek.yonerge); return; }
+    const b = $('#govde') && $('#govde').querySelector('[data-dinle], [data-oku]'); if (!b) return;
+    const once = D.yardim.dinle; b.click(); D.yardim.dinle = once;
+  }, 800);
   app.innerHTML = `<div class="ders"><div class="ders-ust"><button class="kapat" id="kapat" aria-label="Kapat">✕</button>
     <div class="ilerleme"><i style="width:${D.i / D.ekranlar.length * 100}%"></i></div><div class="seri" id="seri"></div></div>
     <div class="ders-govde" id="govde"></div></div><div class="alt-bar" id="altbar"></div>`;
@@ -559,7 +573,7 @@ function metinPenceresi(anahtar) {
 async function kitapCoz(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=152`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=153`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -810,7 +824,7 @@ const RENDER = {
     g.querySelector('#ileriS').onclick = () => { durdur(); s++; ciz('cevir-ileri'); setTimeout(() => { if (g.isConnected) sayfaOku(); }, 650); };
     ciz();
     bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
-    setTimeout(() => { if (g.isConnected && g.querySelector('#sayfa')) sayfaOku(); }, 600);
+    setTimeout(() => { if (g.isConnected && g.querySelector('#sayfa')) yonergeSonra(ek, () => { if (g.isConnected && g.querySelector('#sayfa')) { durdur(); oku(jeton, 0); } }); }, 600);
   },
 
   // Renkli bilgi kartı: açılınca sesli okunur; okuma bitince devam açılır.
@@ -853,7 +867,7 @@ const RENDER = {
     const oku = (j, i) => { if (j !== jeton || !g.isConnected) return; if (i >= ek.paragraflar.length) { if (oto) devam(); return; }
       konus(duz(ek.paragraflar[i]), () => setTimeout(() => oku(j, i + 1), 300)); };
     g.querySelector('[data-dinle]').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
-    if (oto) { bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false }); setTimeout(() => { jeton++; oku(jeton, 0); }, 600); } else devam();
+    if (oto) { bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false }); setTimeout(() => yonergeSonra(ek, () => { if (g.isConnected) { jeton++; oku(jeton, 0); } }), 600); } else devam();
   },
 
   tahmin(g, ek) {
@@ -923,7 +937,7 @@ const RENDER = {
       const c = ek.cumleler[n];
       g.innerHTML = basHTML(ek) + `<div class="ds-noktalar">${ek.cumleler.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
         <div class="dy-kart">${esc(c.t)}</div><div class="dy-dug"><button class="dy-b evet" data-c="1">👍<small>Doğru</small></button><button class="dy-b hayir" data-c="0">👎<small>Yanlış</small></button></div><div class="dy-mesaj" id="dyM"></div>`;
-      yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); konus(c.t); } }, 300);
+      yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); yonergeSonra(ek, () => { if (g.isConnected) konus(c.t); }); } }, 300);
       g.querySelectorAll('.dy-b').forEach(b => b.onclick = () => {
         if (D._kilit) return;
         if (+b.dataset.c === (c.d ? 1 : 0)) { D._kilit = true; puan(true, ilk); if (ilk) ilkDogru++; b.classList.add('dogru'); const m = g.querySelector('#dyM'); m.className = 'dy-mesaj iyi'; m.textContent = '✔ ' + c.a; sustur(); konus(c.a);
@@ -946,7 +960,7 @@ const RENDER = {
       g.innerHTML = basHTML(ek) + `<div class="hz-giris"><div class="hz-isik"></div><div class="hz-buyuk">${sandikSVG(false)}</div>
         <div class="hz-baslik">🗺️ Hazine avı başlıyor!</div><p>${esc(HEDEF)}</p>${iz()}
         <div class="hz-kural"><span>✔ DOĞRU</span> ya da <span class="y">✘ YANLIŞ</span> tabelasını seç, robotu doğru yoldan götür.</div></div>`;
-      yardimBagla(g, HEDEF); setTimeout(() => { if (g.isConnected) { sustur(); konus(HEDEF); } }, 400);
+      yardimBagla(g, HEDEF); setTimeout(() => { if (g.isConnected) { sustur(); yonergeSonra(ek, () => { if (g.isConnected) konus(HEDEF); }); } }, 400);
       bar({ etiket: 'MACERAYA BAŞLA 🚀', tikla: () => { sustur(); ciz(); } });
     };
     const bitis = () => {
@@ -970,7 +984,7 @@ const RENDER = {
           <div class="rt-uzak">${sandikSVG(false)}<small>${N - n} adım kaldı</small></div>
           ${yol('sol', sol)}${yol('sag', !sol)}<div class="rt-robot" id="rtR">${maskot('mutlu')}</div></div>
         <div class="rt-geri" id="dyM"></div>`;
-      yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); konus(c.t); } }, 300);
+      yardimBagla(g, c.t); setTimeout(() => { if (g.isConnected) { sustur(); yonergeSonra(ek, () => { if (g.isConnected) konus(c.t); }); } }, 300);
       const R = g.querySelector('#rtR'), m = g.querySelector('#dyM');
       g.querySelectorAll('.rt-yol').forEach(b => b.onclick = () => {
         if (D._kilit) return; D._kilit = true; sustur();
@@ -1037,7 +1051,7 @@ const RENDER = {
         <div class="ds-izgara">${sec.map((k, j) => `<button class="ds-kart" data-i="${k.i}" style="background:${R[j]}">${k.resim ? `<img src="${k.resim}" alt="">` : `<span class="e">${k.emoji}</span>`}</button>`).join('')}</div>`;
       yardimBagla(g, ek.yonerge || '');
       const oyn = () => { sustur(); konus(h.tr); const b = g.querySelector('#dsOyn'); b.classList.remove('caliyor'); void b.offsetWidth; b.classList.add('caliyor'); };
-      g.querySelector('#dsOyn').onclick = oyn; setTimeout(() => { if (g.isConnected) oyn(); }, 350);
+      g.querySelector('#dsOyn').onclick = oyn; setTimeout(() => { if (g.isConnected) yonergeSonra(ek, () => { if (g.isConnected) oyn(); }); }, 350);
       g.querySelectorAll('.ds-kart').forEach(b => b.onclick = () => {
         if (D._kilit) return;
         if (+b.dataset.i === h.i) {
