@@ -56,8 +56,7 @@ window.HY_ICERIK = {
             { tur: 'sirala', baslik: 'Damlanın yolculuğu',
               yonerge: 'Damlanın gittiği yerleri sırayla diz.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
-              resimler: ['img/damla-unsur/deniz.webp', 'img/damla-unsur/bulut.webp', 'img/damla-unsur/yagmur.webp', 'img/damla-unsur/toprak.webp', 'img/damla-unsur/cicek.webp'],
-              sonra: 'Fen köşesi: Suyun denizden buluta, buluttan yağmura gitmesine suyun döngüsü denir. Hikâye, bu bilgiyi bir masal gibi anlatıyor.' }
+              resimler: ['img/damla-unsur/deniz.webp', 'img/damla-unsur/bulut.webp', 'img/damla-unsur/yagmur.webp', 'img/damla-unsur/toprak.webp', 'img/damla-unsur/cicek.webp'] }
           ]
         },
         {

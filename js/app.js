@@ -63,7 +63,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=148').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=149').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -559,7 +559,7 @@ function metinPenceresi(anahtar) {
 async function kitapCoz(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=148`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=149`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
