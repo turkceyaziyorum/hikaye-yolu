@@ -410,7 +410,30 @@ body.genis #app { max-width: 1240px; }
   .zd0, .zd1, .zd2, .zd3, .zd4, .zd5 { grid-column: auto; grid-row: auto; }
   .zh-form { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .zh-dal.salla { animation: none; } }
+/* Resimli (çiftlik) zihin haritası */
+.zh-baslik-resim { display: block; width: 100%; margin: 6px 0 0; background: #FFF8E5; border-radius: 22px 22px 0 0; padding: 4px 8% 0; box-sizing: border-box; }
+.zh-sayac { text-align: center; font-size: 22px; letter-spacing: 2px; color: #E4D6BE; margin: 0; background: #FFF8E5; padding: 0 0 4px; }
+.zh-sayac i { font-style: normal; display: inline-block; }
+.zh-sayac i.dolu { color: #F5B82E; text-shadow: 0 1px 0 #B9801A; }
+.zh-sayac i.yeni { animation: zhYildiz .5s ease; }
+.zh-resimli { background: #FFF8E5; border-radius: 0 0 22px 22px; padding: 10px 10px 16px; margin-top: 0; }
+.zh-resimli .zh-cizgi line { stroke: #D9C3A0; stroke-dasharray: 2 9; stroke-width: 4; }
+.zh-resimli .zh-cizgi line.dolu { stroke: #A0703F; stroke-dasharray: none; }
+.zh-resimli .zh-merkez { width: min(100%, 230px); aspect-ratio: auto; border-radius: 0; background: none; border: 0; box-shadow: none; padding: 0; }
+.zh-resimli .zh-merkez img { width: 100%; display: block; animation: zhSalin 4s ease-in-out infinite; }
+.zh-resimli .zh-dal { background: #FFFDF7; border: 3px solid #D9C3A0; box-shadow: 0 4px 0 #D9C3A0; padding-top: 0; text-align: center; }
+.zh-resimli .zh-dal .bas { display: table; margin: -2px auto 6px; padding: 6px 12px; border-radius: 0 0 10px 10px; font-family: var(--baslik); font-size: 14px; color: #5A3A1E;
+  background: linear-gradient(#E7BE84, #D29E5E); border: 2px solid #A0703F; border-top: 0; box-shadow: 0 3px 0 #8A5E33; text-transform: uppercase; white-space: normal; }
+.zh-resimli .zh-dal.hedef { border-color: #F5B82E; box-shadow: 0 4px 0 #E0A21B; background: #FFF6DA; animation: zhNabiz 1s ease-in-out infinite; }
+.zh-resimli .zh-dal.salla { animation: salla .3s; border-color: var(--yanlis); }
+.zh-resimli .zh-pil { background: #E8F5D9; border: 2px solid #9CC97A; font-weight: 700; }
+.zh-pil.yeni { animation: zhPop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes zhPop { 0% { transform: scale(.2); } 100% { transform: scale(1); } }
+@keyframes zhYildiz { 0% { transform: scale(.3) rotate(-90deg); } 70% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@keyframes zhSalin { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes zhNabiz { 50% { transform: scale(1.03); } }
+@media (max-width: 599px) { .zh-resimli .zh-merkez { width: 200px; } }
+@media (prefers-reduced-motion: reduce) { .zh-dal.salla, .zh-pil.yeni, .zh-sayac i.yeni, .zh-resimli .zh-merkez img, .zh-resimli .zh-dal.hedef { animation: none; } }
 
 /* ── Su damlası: Nereden → Nereye ── */
 .yolcu-gorsel { text-align: center; }

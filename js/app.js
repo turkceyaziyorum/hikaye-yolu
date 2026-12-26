@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=160').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=161').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=160`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=161`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1253,7 +1253,7 @@ const RENDER = {
   // çocuğun kendi kartları puanlanmaz, yanıtla birlikte öğretmene gider.
   zihinHaritasi(g, ek) {
     const yer = ek.dallar.map(() => []), kendi = ek.dallar.map(() => []), hata = new Set();
-    const havuz = kar(ek.kartlar.map((k, i) => ({ ...k, i }))); let sec = null, ro;
+    const havuz = kar(ek.kartlar.map((k, i) => ({ ...k, i }))); let sec = null, ro, yeniJ = -1;
     const cizgiler = () => {
       const zh = g.querySelector('.zh'), svg = g.querySelector('.zh-cizgi'); if (!zh) return;
       const r = zh.getBoundingClientRect(), m = zh.querySelector('.zh-merkez').getBoundingClientRect();
@@ -1264,10 +1264,13 @@ const RENDER = {
     };
     const ciz = () => {
       const bitti = !havuz.length;
-      g.innerHTML = basHTML(ek) + `<div class="zh"><svg class="zh-cizgi"></svg>
-        <div class="zh-merkez"><span>${ek.merkezIkon || '📖'}</span><b>${esc(ek.merkez)}</b></div>
-        ${ek.dallar.map((d, j) => `<button class="zh-dal zd${j} ${sec !== null ? 'hedef' : ''}" data-j="${j}" ${bitti ? 'disabled' : ''}><div class="bas">${esc(d)}</div>
-          ${yer[j].map(t => `<span class="zh-pil">${esc(t)}</span>`).join('')}${kendi[j].map(t => `<span class="zh-pil kendi">${esc(t)}</span>`).join('')}</button>`).join('')}</div>` +
+      const say = ek.kartlar.length - havuz.length;
+      g.innerHTML = basHTML(ek) + (ek.baslikResim ? `<img class="zh-baslik-resim" src="${ek.baslikResim}" alt="">` : '') +
+        (ek.merkezResim ? `<div class="zh-sayac">${ek.kartlar.map((k, i) => `<i class="${i < say ? 'dolu' : ''} ${i === say - 1 && yeniJ >= 0 ? 'yeni' : ''}">★</i>`).join('')}</div>` : '') +
+        `<div class="zh ${ek.merkezResim ? 'zh-resimli' : ''}"><svg class="zh-cizgi"></svg>
+        <div class="zh-merkez">${ek.merkezResim ? `<img src="${ek.merkezResim}" alt="${esc(ek.merkez)}">` : `<span>${ek.merkezIkon || '📖'}</span><b>${esc(ek.merkez)}</b>`}</div>
+        ${ek.dallar.map((d, j) => `<button class="zh-dal zd${j} ${sec !== null ? 'hedef' : ''}" data-j="${j}" ${bitti ? 'disabled' : ''}><div class="bas">${esc(ek.merkezResim ? d.replace(/^[^\p{L}]+/u, '') : d)}</div>
+          ${yer[j].map((t, n) => `<span class="zh-pil ${j === yeniJ && n === yer[j].length - 1 ? 'yeni' : ''}">${esc(t)}</span>`).join('')}${kendi[j].map(t => `<span class="zh-pil kendi">${esc(t)}</span>`).join('')}</button>`).join('')}</div>` +
         (bitti && ek.kendiYok ? '' : bitti
           ? `<div class="zh-kendi"><div class="maskot-sira">${maskot('dusunen')}<div class="balon">${esc(ek.kendiSoru || 'Haritaya eklemek istediğin bir sözcük var mı? Yaz ve dalını seç.')}</div></div>
               <div class="zh-form"><input id="zhK" maxlength="30" placeholder="Sözcüğün…" autocomplete="off"><select id="zhD">${ek.dallar.map((d, j) => `<option value="${j}">${esc(d)}</option>`).join('')}</select></div>
@@ -1281,7 +1284,7 @@ const RENDER = {
         if (sec === null) { bilgiKutusu('Önce aşağıdan bir sözcük seç.', 1800); return; }
         const j = +b.dataset.j, k = ek.kartlar[sec];
         if (j === k.dal) {
-          puan(true, !hata.has(sec)); yer[j].push(k.metin); havuz.splice(havuz.findIndex(x => x.i === sec), 1); sec = null; ciz();
+          puan(true, !hata.has(sec)); yer[j].push(k.metin); havuz.splice(havuz.findIndex(x => x.i === sec), 1); sec = null; yeniJ = j; ciz(); yeniJ = -1;
           if (!havuz.length) bitir();
         } else {
           puan(false, !hata.has(sec)); hata.add(sec);

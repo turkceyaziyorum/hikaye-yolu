@@ -173,6 +173,7 @@ window.HY_ICERIK = {
               yonerge: 'Önce aşağıdan bir sözcüğe, sonra haritada doğru dala dokun. İstersen hikâyeyi açıp yeniden bakabilirsin.',
               sv: 'Tryck först på ett ord och sedan på rätt gren i tankekartan.',
               merkez: 'Çiftçi ve Oğulları', merkezIkon: '👨‍🌾',
+              baslikResim: 'img/ciftci-harita/baslik.webp', merkezResim: 'img/ciftci-harita/merkez.webp',
               dallar: ['🦸 Kahramanlar', '✨ Kahramanların özellikleri', '📍 Yer', '⏰ Zaman', '⚡ Sorun', '🌈 Sonuç'],
               kartlar: [
                 { metin: 'çiftçi', dal: 0 }, { metin: 'dört oğul', dal: 0 },
