@@ -68,7 +68,7 @@ window.HY_ICERIK = {
               secenekler: ['Bir gazeteci', 'Bir futbolcu', 'Bir yazar'], dogru: 2 },
             { tur: 'coktan', soru: 'Metin kim için yazılmıştır?', sv: 'Vem är texten skriven för?',
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1 },
-            { tur: 'coktan', soru: 'Hikâyeyi kim anlatıyor?', sv: 'Vem berättar historien?',
+            { tur: 'coktan', soru: '“Küçük Su Damlası” isimli hikâyeyi kim anlatıyor?', sv: 'Vem berättar berättelsen ”Den lilla vattendroppen”?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
               yanMetin: { metin: 'damla', p: 0 }, ikonlar: ['💧', '🌱', '👀'],
               ipucu: 'Hikâyeyi metnin içinden bir kahraman mı, yoksa metnin dışından birisi mi anlatıyor?',
