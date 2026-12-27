@@ -160,7 +160,7 @@ window.HY_ICERIK = {
                        '💪 Kimse bağlı çubukları kıramıyor.', '✂️ Tek çubuklar kolayca kırılıyor.', '🤝 Kardeşler barışıyor.'],
               resimler: ['img/ciftci-olay/kavga.webp', 'img/ciftci-olay/getiriyor.webp', 'img/ciftci-olay/bagliyor.webp',
                          'img/ciftci-olay/kiramiyor.webp', 'img/ciftci-olay/kiriliyor.webp', 'img/ciftci-olay/barisiyor.webp'], kartli: true },
-            { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi dersi veriyor?', sv: 'Vad lär oss berättelsen?',
+            { tur: 'coktan', soru: 'Çiftçi ve Oğulları bize hangi mesajı veriyor?', sv: 'Vilket budskap ger berättelsen oss?',
               secenekler: ['Birlikte olursak daha güçlü oluruz.', 'Çubuklar her zaman kırılır.', 'Çiftlikte çok hayvan olmalı.'], dogru: 0 }
           ]
         },
