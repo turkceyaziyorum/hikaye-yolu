@@ -124,7 +124,8 @@ function ustCiz() {
   $('#dY').style.width = d[0] + '%'; $('#dO').style.width = d[1] + '%';
 }
 // Paragraflar: her bölüm, yeniP işaretli cümlelerde bölünür. Düz metin olarak da alınabilir (gözden geçirme için).
-const paragraflar = () => { const ps = []; S.metin.forEach(b => b.forEach((x, i) => { if (!ps.length || x.yeniP || (i === 0 && !x.devam)) ps.push([]); ps[ps.length - 1].push(x); })); return ps; };
+const paragraflar = () => { const ps = []; S.metin.forEach((b, bi) => b.forEach((x, i) => { const onceki = bi > 0 && S.metin[bi - 1][S.metin[bi - 1].length - 1]; // önceki bölüm öğrencinin cümlesiyle bitmediyse yeni paragraf
+  if (!ps.length || x.yeniP || (i === 0 && !(x.devam && onceki && onceki.k === 'o'))) ps.push([]); ps[ps.length - 1].push(x); })); return ps; };
 function sayfaCiz() {
   // Gözden geçirmeden sonra öğrencinin düzenlediği son hâl gösterilir (renksiz, çünkü artık metnin tamamı onun).
   if (S.son) { $('#sayfa').innerHTML = `<h4>📖 HİKÂYEMİZ</h4>${S.son.baslik ? `<p style="text-align:center;font-weight:900">${esc(S.son.baslik)}</p>` : ''}${S.son.govde.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}`; return; }
