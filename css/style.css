@@ -942,3 +942,6 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .anlam-oyun .secenek.sol.birlesti::after, .anlam-oyun .secenek.sag.birlesti::before { display: none; }
 .anlam-oyun .secenek.sag.birlesti { transform: translateX(calc(-1 * var(--ara))); border-radius: 0 14px 14px 0; border-left: 0; }
 @media (max-width: 600px) { .anlam-oyun .secenek.sol i img { width: 32px; height: 32px; } }
+.srx-liste { counter-reset: srx; }
+.srx-oge::before { counter-increment: srx; content: counter(srx); flex: none; width: 34px; height: 34px; border-radius: 50%; background: #2F86D6; color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #1d5f9e; margin-left: 4px; }
+@media (max-width: 600px) { .srx-oge::before { width: 28px; height: 28px; font-size: 15px; } .srx-oge { gap: 10px; } }
