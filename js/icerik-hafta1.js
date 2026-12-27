@@ -244,7 +244,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '2.5', ad: 'Konuşma Cümleleri', ikon: '💬',
+          id: '2.5', ad: 'Kahramanlar Konuşuyor', ikon: '💬',
           ekranlar: [
             { tur: 'sesliKart', baslik: '✏️ Yazım ve noktalama', stil: 'iskelet',
               giris: 'Hikâyede bir kahraman konuşunca onun söylediği sözü tırnak işareti içine yazarız.',
