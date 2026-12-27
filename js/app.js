@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=191').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=192').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=191`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=192`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -837,6 +837,12 @@ const RENDER = {
       : `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="maskot-sira">${maskot(ek.maskot || 'mutlu', 'zipla')}<div class="balon">${esc(ek.metin)}</div></div>
       <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`;
     yardimBagla(g, ek.metin);
+    if (ek.sahne === 'dedektif') {
+      // Yönerge okunup bitmeden DEVAM açılmaz.
+      bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false });
+      setTimeout(() => { if (g.isConnected) { sustur(); konus(ek.metin, () => { if (g.isConnected) bar({ etiket: 'DEVAM', tikla: ileri }); }); } }, 400);
+      return;
+    }
     bar({ etiket: 'DEVAM', tikla: ileri });
   },
 
