@@ -88,14 +88,6 @@ window.HY_ICERIK = {
               secenekler: ['Bir gazeteci', 'Bir futbolcu', 'Bir yazar'], dogru: 2 },
             { tur: 'coktan', soru: 'Metin kim için yazılmıştır?', sv: 'Vem är texten skriven för?',
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1 },
-            { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
-              kartlar: [
-                { ikon: '🎭', baslik: 'İki çeşit anlatıcı',
-                  paragraflar: ['Bir hikâye, **hikâyenin içindeki kahramanlardan biri** tarafından anlatılabilir.', 'Ya da **hikâyenin dışında olan birisi** tarafından anlatılabilir.'] },
-                { ikon: '🔭', baslik: 'Bizim hikâyemizde',
-                  paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin,', '_Su damlası gökyüzüne uçtu. Su damlası yere düştü._'] }
-              ],
-              sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
             { tur: 'coktan', soru: '“Küçük Su Damlası” isimli hikâyeyi kim anlatıyor?', sv: 'Vem berättar berättelsen ”Den lilla vattendroppen”?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
               yanMetin: { metin: 'damla', p: 0 }, ikonlar: ['💧', '🌱', '👀'],
