@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=175').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=176').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=175`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=176`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1241,6 +1241,11 @@ const RENDER = {
       (ek.metinKutusu ? `${ek.metinKutusu.yonerge ? `<p class="mk-yonerge">${esc(ek.metinKutusu.yonerge)}</p>` : ''}<div class="metin-kutusu">${ek.metinKutusu.baslik ? `<div class="mk-ust">${esc(ek.metinKutusu.baslik)}</div>` : ''}${ek.metinKutusu.paragraflar.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '') +
       `<div class="secenekler">${s.map(x => `<button class="secenek" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
     yardimBagla(g, (ek.metinKutusu ? (ek.metinKutusu.yonerge || '') + ' ' + ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru + ' ' + ek.secenekler.join('. '));
+    // Şıklar ekranda göründüğü sırayla, tek tek okunur.
+    const dn = g.querySelector('[data-dinle]');
+    if (dn) dn.onclick = () => { D.yardim.dinle++; sustur();
+      const parca = [(ek.metinKutusu ? (ek.metinKutusu.yonerge || '') + ' ' + ek.metinKutusu.paragraflar.join(' ') + ' ' : '') + ek.soru, ...s.map(x => x.t)];
+      const sira = j => { if (j < parca.length && g.isConnected) konus(parca[j], () => setTimeout(() => sira(j + 1), 250)); }; sira(0); };
     if (ek.yanMetin && I.metinler[ek.yanMetin.metin]) {
       const sc = g.querySelector('.secenekler'), m = I.metinler[ek.yanMetin.metin];
       sc.insertAdjacentHTML('beforebegin', `<div class="a-defter"><div class="a-pin">📖 Hikâyenin ilk paragrafı</div><p>${esc(m.paragraflar[ek.yanMetin.p || 0])}</p></div>`);
