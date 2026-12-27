@@ -91,12 +91,13 @@ window.HY_ICERIK = {
             { tur: 'coktan', soru: '“Küçük Su Damlası” isimli hikâyeyi kim anlatıyor?', sv: 'Vem berättar berättelsen ”Den lilla vattendroppen”?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Filiz anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
               yanMetin: { metin: 'damla', p: 0 }, ikonlar: ['💧', '🌱', '👀'],
+              anlatici: { resimler: ['img/anlatici/damla.webp', 'img/anlatici/filiz.webp', 'img/anlatici/durbun.webp'], renkler: ['#35C276', '#369CEE', '#F66399'] },
               ipucu: 'Hikâyeyi hikâyenin içinden bir kahraman mı, yoksa hikâyenin dışından birisi mi anlatıyor?',
               dogruMesaj: 'Harika dedektif!' },
             { tur: 'coktan', soru: 'Bu hikâyenin anlatıcısı kim?', sv: 'Vem berättar den här berättelsen?',
               metinKutusu: { yonerge: '“Küçük Su Damlası” hikâyesi aşağıda farklı bir anlatıcı tarafından yazılmıştır. Giriş paragrafını oku ve anlatıcının kim olduğunu bul.',
                 paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
-              secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
+              secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, anlatici: { resimler: ['img/anlatici/kahraman.webp', 'img/anlatici/durbun.webp'], renkler: ['#EE8F35', '#F66399'] }, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
           ]
         },
         {

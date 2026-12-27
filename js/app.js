@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=192').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=193').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=192`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=193`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1279,6 +1279,16 @@ const RENDER = {
       sc.insertAdjacentHTML('beforebegin', `<div class="a-defter"><div class="a-pin">📖 Hikâyenin ilk paragrafı</div><p>${esc(m.paragraflar[ek.yanMetin.p || 0])}</p></div>`);
       sc.classList.add('renkli-sec'); const R = ['#38c172', '#3a9bf0', '#ff7aa8', '#ffb020'];
       sc.querySelectorAll('.secenek').forEach((b, k) => { const j = +b.dataset.i; b.style.setProperty('--r', R[j % R.length]); if (ek.ikonlar) b.insertAdjacentHTML('afterbegin', `<i>${ek.ikonlar[j]}</i>`); });
+    }
+    if (ek.anlatici) {
+      // Anlatıcı soruları: büyüteçli başlık, kitap görünümlü paragraf, resimli renkli şıklar.
+      g.classList.add('ant'); g.querySelector('h3')?.insertAdjacentHTML('afterbegin', '<img class="ant-buyutec" src="img/anlatici/buyutec.webp" alt="">');
+      let k = g.querySelector('.a-defter');
+      if (!k && (k = g.querySelector('.metin-kutusu'))) { k.className = 'a-defter'; k.insertAdjacentHTML('afterbegin', '<div class="a-pin">📖 Hikâyenin ilk paragrafı</div>'); }
+      if (k) { k.classList.add('ant-kitap'); k.insertAdjacentHTML('beforeend', '<img class="ant-dedektif" src="img/anlatici/dedektif-damla.webp" alt="">'); }
+      const sc = g.querySelector('.secenekler'); sc.classList.add('renkli-sec');
+      sc.querySelectorAll('.secenek').forEach(b => { const j = +b.dataset.i; b.style.setProperty('--r', ek.anlatici.renkler[j]);
+        b.querySelector('i')?.remove(); b.insertAdjacentHTML('afterbegin', `<img src="${ek.anlatici.resimler[j]}" alt="">`); });
     }
     bar({ etiket: 'KONTROL ET', aktif: false });
     const bs = g.querySelectorAll('.secenek');
