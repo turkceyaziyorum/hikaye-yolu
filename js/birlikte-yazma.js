@@ -49,7 +49,7 @@ const KARAKTER = [
         giris: [{ y: 'Bir zamanlar {Ad} adında sporcu bir çocuk varmış. Futbol oynamayı çok severmiş.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} arkadaşlarıyla futbol sahasına gitmiş. Maç başlamış.' }],
         gelisme: [{ y: '{Ad} topu kapmış ve kaleye doğru koşmaya başlamış.' }, { s: '' }] },
       { ad: 'Kahramanın futbol seçmelerinde düşmesi',
-        giris: [{ y: 'Bir zamanlar {Ad} adında çok başarılı bir sporcu çocuk varmış. Hayali kaleci olmakmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} futbol sahasında kaleci seçmeleri yapılıyormuş. Sıra ona gelmiş. {Ad} kaleye geçmiş.' }],
+        giris: [{ y: 'Bir zamanlar {Ad} adında çok başarılı bir sporcu çocuk varmış. Hayali kaleci olmakmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} futbol sahasında kaleci seçmeleri yapılıyormuş. Sıra ona gelmiş.' }, { y: '{Ad} kaleye geçmiş.', yeniP: true, dus: 'Şimdi kahramanımızı kaleye geçireyim.' }],
         gelisme: [{ y: 'Rakip kaleye sert bir şut atmış.' }, { s: '{Ad} ' }] } ] },
     { ad: 'Okul bahçesi', zamanlar: ['Bir pazartesi günü', 'Günlerden bir gün', 'Karlı bir kış günü'], olaylar: [
       { ad: 'Kahramanın oynarken düşmesi',
@@ -84,10 +84,10 @@ function bolum(parcalar, tur) {
   let ilkY = true, ogrenciGecti = false;
   return parcalar.map(p => {
     if (p.y !== undefined) {
-      const dus = tur === 'giris' ? (ilkY ? 'Hikâyeye kahramanımızı tanıtarak başlayayım.' : 'Şimdi hikâyemizin nerede ve ne zaman geçtiğini anlatayım.')
-        : 'Şimdi olayı ben başlatayım, en heyecanlı kısmı sen yaz.';
+      const dus = p.dus || (tur === 'giris' ? (ilkY ? 'Hikâyeye kahramanımızı tanıtarak başlayayım.' : 'Şimdi hikâyemizin nerede ve ne zaman geçtiğini anlatayım.')
+        : 'Şimdi olayı ben başlatayım, en heyecanlı kısmı sen yaz.');
       // Girişte öğrencinin cümlesinden sonra gelen Yazbot cümlesi yeni paragrafla başlar.
-      const yeniP = tur === 'giris' && ogrenciGecti;
+      const yeniP = !!p.yeniP || (tur === 'giris' && ogrenciGecti);
       ilkY = false; return { y: dus, c: doldur(p.y), yeniP };
     }
     ogrenciGecti = true;
