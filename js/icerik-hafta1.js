@@ -229,8 +229,9 @@ window.HY_ICERIK = {
         {
           id: '2.4', ad: 'Hikâyelerin Zaman Sözcükleri', ikon: '🔢',
           ekranlar: [
-            { tur: 'grupla', baslik: 'Zaman sözcükleri',
-              yonerge: 'Bu sözcükler hikâyenin neresinde kullanılır?',
+            { tur: 'grupla', baslik: 'Zaman sözcükleri', zamanTasarim: true,
+              yonerge: 'Bu sözcükler hikâyenin neresinde kullanılır?', balon: 'Bu sözcüğü doğru yere koyalım! ⏱️✨', sv: 'Var i berättelsen används de här orden? I början, när händelserna ordnas eller i slutet?',
+              kutuResimler: ['img/zaman/basla.webp', 'img/zaman/sirala.webp', 'img/zaman/bitir.webp'],
               kutular: ['🚀 Başlarken', '➡️ Olayları sıralarken', '🏁 Bitirirken'],
               ogeler: [
                 { metin: 'Bir zamanlar', kutu: 0 }, { metin: 'Bir gün', kutu: 0 }, { metin: 'Günlerden bir gün', kutu: 0 },

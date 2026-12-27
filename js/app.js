@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=217').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=218').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=217`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=218`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1372,7 +1372,13 @@ const RENDER = {
     let k = 0, ilk = true;
     const ciz = () => {
       const akt = sira[k];
-      if (ek.kutuResimler) g.innerHTML = basHTML(ek) + `<div class="grs"><div class="grs-ust"><span class="grs-madalya">🏅</span><div><b>${akt ? `Soru ${k + 1} / ${sira.length}` : 'Tamamlandı!'}</b>
+      if (ek.zamanTasarim) g.innerHTML = `<div class="zmn-ust"><div>${basHTML(ek).replace(/^<h3>([^<]*)<\/h3>/, '<h3>$1 <span class="zmn-saat">⏱️</span></h3>')}</div>
+        <div class="zmn-maskot"><div class="zmn-balon">${esc(ek.balon || '')}</div><img src="img/anlatici/dedektif-damla.webp" alt=""></div></div>
+        <div class="zmn-orta"><div class="zmn-sayac"><img src="img/zaman/sayac.webp" alt=""><b>${akt ? `${k + 1} / ${sira.length}` : '✓'}</b></div>
+        ${akt ? `<div class="gr-aktif zmn-kart" id="akt"><span>${esc(akt.metin)}</span></div>` : '<div class="zmn-kart bitti"><span>🎉 Hepsi yerinde!</span></div>'}</div>
+        <div class="zmn-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu zmn-kutu z${j}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="zmn-bas">${esc(kt)}</div>
+        <img src="${ek.kutuResimler[j]}" alt="" draggable="false"><div class="zmn-yer">${yer[j].map(t => `<span class="yerlesen">${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`;
+      else if (ek.kutuResimler) g.innerHTML = basHTML(ek) + `<div class="grs"><div class="grs-ust"><span class="grs-madalya">🏅</span><div><b>${akt ? `Soru ${k + 1} / ${sira.length}` : 'Tamamlandı!'}</b>
         <div class="grs-yildiz">${sira.map((x, i) => `<i class="${i < k ? 'dolu' : ''}">★</i>`).join('')}</div></div></div>
         <div class="grs-pano">${akt ? `<div class="gr-aktif grs-kart" id="akt">${esc(akt.metin)}<span class="grs-el">👆</span></div><div class="grs-ipucu">${esc(ek.surukleIpucu || 'Doğru bölüme sürükle!')}</div>` : '<div class="grs-bitti">🎉 Bütün bilgiler yerinde!</div>'}</div>
         <div class="grs-kutular${ek.kutular.length === 4 ? ' k4' : ''}">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu r${j}" data-j="${j}" ${akt ? '' : 'disabled'} aria-label="${esc(kt)}"><img src="${ek.kutuResimler[j]}" alt="${esc(kt)}" draggable="false">
@@ -1380,7 +1386,7 @@ const RENDER = {
       else g.innerHTML = basHTML(ek) + (akt ? `<div class="gr-sira">${k + 1} / ${sira.length}</div><div class="gr-aktif" id="akt">${esc(akt.metin)}</div>` : '') +
         `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu${ek.renkli ? ' renkli r' + j : ''}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>
         ${ek.kutuAciklama ? `<div class="alt">${esc(ek.kutuAciklama[j])}</div>` : ''}${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</button>`).join('')}</div>`;
-      yardimBagla(g, akt ? akt.metin : ek.kutular.join(', '));
+      yardimBagla(g, akt ? akt.metin : ek.kutular.map(t => t.replace(/^[^\p{L}]+/u, '')).join(', '));
       // dinleYonerge: önce yönergeyi, sonra sıradaki sözcüğü oku (ikisi de kayıtlı sesle).
       if (ek.dinleYonerge) g.querySelector('[data-dinle]').onclick = () => { D.yardim.dinle++; sustur(); konus(ek.yonerge, () => { if (akt && g.isConnected) setTimeout(() => konus(akt.metin), 250); }); };
       g.querySelectorAll('.gr-kutu').forEach(b => b.onclick = () => {
