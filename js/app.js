@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=196').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=197').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=196`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=197`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1317,8 +1317,8 @@ const RENDER = {
       const akt = sira[k];
       if (ek.kutuResimler) g.innerHTML = basHTML(ek) + `<div class="grs"><div class="grs-ust"><span class="grs-madalya">🏅</span><div><b>${akt ? `Soru ${k + 1} / ${sira.length}` : 'Tamamlandı!'}</b>
         <div class="grs-yildiz">${sira.map((x, i) => `<i class="${i < k ? 'dolu' : ''}">★</i>`).join('')}</div></div></div>
-        <div class="grs-pano">${akt ? `<div class="gr-aktif grs-kart" id="akt">${esc(akt.metin)}<span class="grs-el">👆</span></div><div class="grs-ipucu">Doğru bölüme sürükle!</div>` : '<div class="grs-bitti">🎉 Bütün bilgiler yerinde!</div>'}</div>
-        <div class="grs-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu r${j}" data-j="${j}" ${akt ? '' : 'disabled'} aria-label="${esc(kt)}"><img src="${ek.kutuResimler[j]}" alt="${esc(kt)}" draggable="false">
+        <div class="grs-pano">${akt ? `<div class="gr-aktif grs-kart" id="akt">${esc(akt.metin)}<span class="grs-el">👆</span></div><div class="grs-ipucu">${esc(ek.surukleIpucu || 'Doğru bölüme sürükle!')}</div>` : '<div class="grs-bitti">🎉 Bütün bilgiler yerinde!</div>'}</div>
+        <div class="grs-kutular${ek.kutular.length === 4 ? ' k4' : ''}">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu r${j}" data-j="${j}" ${akt ? '' : 'disabled'} aria-label="${esc(kt)}"><img src="${ek.kutuResimler[j]}" alt="${esc(kt)}" draggable="false">
         <div class="grs-yer">${yer[j].map(t => `<div class="yerlesen">${esc(t)}</div>`).join('')}</div></button>`).join('')}</div></div>`;
       else g.innerHTML = basHTML(ek) + (akt ? `<div class="gr-sira">${k + 1} / ${sira.length}</div><div class="gr-aktif" id="akt">${esc(akt.metin)}</div>` : '') +
         `<div class="gr-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu${ek.renkli ? ' renkli r' + j : ''}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="bas">${esc(kt)}</div>

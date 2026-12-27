@@ -124,8 +124,9 @@ window.HY_ICERIK = {
               ],
               son: 'Şimdi bu dört parçayı hikâyede bulalım!' },
             { tur: 'grupla', baslik: 'Sözcükler bize ne söylüyor?',
-              yonerge: 'Her sözcüğü doğru kutuya koy.', dinleYonerge: true,
-              sv: 'Lägg varje ord i rätt låda: huvudperson, plats, tid eller händelse.',
+              yonerge: 'Her sözcüğü doğru sandığa yerleştir.', dinleYonerge: true, surukleIpucu: 'Bu sözcük hangi sandığa ait? Sürükle!',
+              sv: 'Lägg varje ord i rätt kista: huvudperson, plats, tid eller händelse.',
+              kutuResimler: ['img/bolumler/sandik-kahraman.webp', 'img/bolumler/sandik-yer.webp', 'img/bolumler/sandik-zaman.webp', 'img/bolumler/sandik-olay.webp'],
               kutular: ['🦸 Kahraman', '📍 Yer', '⏰ Zaman', '⚡ Olay'],
               ogeler: [
                 { metin: 'su damlası', kutu: 0 }, { metin: 'tohum', kutu: 0 },
