@@ -227,7 +227,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '2.4', ad: 'Sıralama Sözcükleri', ikon: '🔢',
+          id: '2.4', ad: 'Hikâyelerin Zaman Sözcükleri', ikon: '🔢',
           ekranlar: [
             { tur: 'grupla', baslik: 'Zaman sözcükleri',
               yonerge: 'Bu sözcükler hikâyenin neresinde kullanılır?',
