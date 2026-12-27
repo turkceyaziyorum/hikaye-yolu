@@ -1427,6 +1427,7 @@ const RENDER = {
       D.yanit[ek._i] = { secilen: [...secili].map(i => ek.kelimeler[i].etiket), isabet };
       ses('dogru');
       bar({ durum: 'dogru', mesaj: isabet >= 2 ? 'Tam bir kelime avcısısın!' : 'İyi tahmin!', detay: `En çok kullanılanlar: <b>${s.slice(0, 3).map(x => esc(x.etiket)).join(', ')}</b>. Senin ${isabet} tahminin tuttu.`, etiket: 'DEVAM', tikla: ileri });
+      sustur(); konus(`${isabet >= 2 ? 'Tam bir kelime avcısısın!' : 'İyi tahmin!'} En çok kullanılanlar: ${s.slice(0, 3).map(x => x.etiket).join(', ')}. Senin ${isabet} tahminin tuttu.`);
       g.querySelector('#sonuc').scrollIntoView({ behavior: 'smooth' });
     };
     g.querySelectorAll('.cip').forEach(c => c.onclick = () => {
