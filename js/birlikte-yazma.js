@@ -97,7 +97,7 @@ function bolum(parcalar, tur) {
   });
 }
 // Girişte öğrenci yazdıysa girişin son paragrafı olayın yerini ve zamanını anlatır; gelişmenin ilk cümlesi o paragrafta sürer.
-function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); if (O().giris.some(p => p.s !== undefined) && l[0] && l[0].c) l[0].devam = true; return l; }
+function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); const gs = O().giris; if (gs.length && gs[gs.length - 1].s !== undefined && l[0] && l[0].c) l[0].devam = true; // giriş öğrencinin cümlesiyle bitiyorsa aynı paragrafta sürer return l; }
 function akisKur() {
   return [
     { ad: '🏠 Giriş', destek: [60, 40], baslik: 'Girişte Yazbot yol gösterir.', akis: bolum(O().giris, 'giris') },
@@ -187,6 +187,7 @@ function planCiz() {
   const tamamKh = () => {
     const yeniK = khGecici >= 0 ? khGecici : P.karakter, isim = $('#adGir').value.trim().split(/\s+/).filter(Boolean).map(buyuk).join(' ');
     if (yeniK < 0 || !isim) { konus(yeniK < 0 ? 'Önce bir kahraman seç.' : 'Kahramanının adını yaz.'); return; }
+    if (typeof anlamsizSozcukler === 'function' && anlamsizSozcukler(isim).length) { konus('Bu ad anlamlı görünmüyor. Gerçek bir ad yaz.'); if (typeof bilgiKutusu === 'function') bilgiKutusu('Bu ad anlamlı görünmüyor. Gerçek bir ad yaz.', 3000); return; }
     if (yeniK !== P.karakter) Object.assign(P, { yer: -1, olay: -1, zaman: -1 });
     P.karakter = yeniK; P.ad = isim; khGecici = -1; ileriKart('kahraman');
   };
