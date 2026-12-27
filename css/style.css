@@ -890,3 +890,17 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 
 .grs-kutular.k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grs-kutu.r3 .yerlesen { border: 2px solid #A35BD6; }
+
+/* Dinle ve seç: kulaklıklı damla sahnesi */
+.dsx-sahne { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px auto 6px; position: relative; }
+.dsx-hop { background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.dsx-daire { width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6cc4ff, #1f7fe0 70%); border: 6px solid #d8ecff; box-shadow: 0 6px 0 #1663b5, 0 10px 24px rgba(31,127,224,.35); display: flex; align-items: center; justify-content: center; font-size: 46px; }
+.dsx-hop b { margin-top: -10px; background: #eef6ff; border: 3px solid #8bbbe8; border-radius: 14px; padding: 3px 14px; font-weight: 900; color: #1f4f80; font-size: 15px; box-shadow: 0 3px 0 #8bbbe8; position: relative; }
+.dsx-hop.caliyor .dsx-daire { animation: zhNabiz .6s ease-out; }
+.dsx-maskot { display: flex; align-items: flex-start; gap: 4px; }
+.dsx-maskot img { width: 92px; height: auto; }
+.dsx-balon { background: #fff; border: 2px solid #cfdcec; border-radius: 16px; padding: 8px 12px; font-weight: 700; font-size: 14px; color: #33475b; max-width: 130px; text-align: center; margin-top: 6px; }
+.ds-izgara.dsx { gap: 14px; }
+.ds-izgara.dsx .ds-kart { background: #fff !important; border: 6px solid var(--c) !important; border-radius: 22px; padding: 6px; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 70%, #000 12%); }
+.ds-izgara.dsx .ds-kart img { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 12 / 5; object-fit: cover; border-radius: 14px; display: block; }
+@media (max-width: 600px) { .dsx-daire { width: 78px; height: 78px; font-size: 34px; } .dsx-maskot img { width: 64px; } .dsx-balon { font-size: 12px; max-width: 96px; padding: 6px 8px; } .ds-izgara.dsx { gap: 8px; } .ds-izgara.dsx .ds-kart { border-width: 4px; padding: 3px; } }

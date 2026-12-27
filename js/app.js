@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=200').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=201').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=200`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=201`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1174,8 +1174,10 @@ const RENDER = {
     const ciz = () => {
       const h = turlar[n]; const sec = kar([h, ...kar(ek.kartlar.filter((k, i) => i !== h.i && !(ek.ayri || []).some(c => c.includes(h.tr) && c.includes(k.tr)))).slice(0, 3)]);
       g.innerHTML = basHTML(ek) + `<div class="ds-ust"><div class="ds-noktalar">${turlar.map((_, k) => `<i class="${k < n ? 'tamam' : k === n ? 'simdi' : ''}"></i>`).join('')}</div>
-        <button class="ds-hoparlor" id="dsOyn" aria-label="Sözcüğü dinle">🔊</button><div class="ds-ipucu">Dinle ve doğru resme dokun!</div></div>
-        <div class="ds-izgara">${sec.map((k, j) => `<button class="ds-kart" data-i="${k.i}" style="background:${R[j]}">${k.resim ? `<img src="${k.resim}" alt="">` : `<span class="e">${k.emoji}</span>`}</button>`).join('')}</div>`;
+        ${ek.kulaklik ? `<div class="dsx-sahne"><button class="dsx-hop" id="dsOyn" aria-label="Sözcüğü dinle"><span class="dsx-daire">🔊</span><b>DİNLE 🔊</b></button>
+          <div class="dsx-maskot"><div class="dsx-balon">Kulaklarını aç ve dinle! 🎧</div><img src="img/dinle/damla-kulaklik.webp" alt=""></div></div></div>`
+        : `<button class="ds-hoparlor" id="dsOyn" aria-label="Sözcüğü dinle">🔊</button><div class="ds-ipucu">Dinle ve doğru resme dokun!</div></div>`}
+        <div class="ds-izgara${ek.kulaklik ? ' dsx' : ''}">${sec.map((k, j) => `<button class="ds-kart" data-i="${k.i}" style="${ek.kulaklik ? `--c:${['#F08A8A', '#F5C842', '#8BD169', '#6AAFE8'][j]}` : `background:${R[j]}`}">${k.resim ? `<img src="${k.resim}" alt="">` : `<span class="e">${k.emoji}</span>`}</button>`).join('')}</div>`;
       yardimBagla(g, ek.yonerge || '');
       const oyn = () => { sustur(); konus(h.tr); const b = g.querySelector('#dsOyn'); b.classList.remove('caliyor'); void b.offsetWidth; b.classList.add('caliyor'); };
       g.querySelector('#dsOyn').onclick = oyn; setTimeout(() => { if (g.isConnected) yonergeSonra(ek, () => { if (g.isConnected) oyn(); }); }, 350);

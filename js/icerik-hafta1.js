@@ -32,15 +32,15 @@ window.HY_ICERIK = {
               kitapYonerge: 'Şimdi Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?',
               kitapSv: 'Nu ska vi lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa?',
               yonerge: 'Şimdi Küçük Bir Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın? Renkli sözcüklere dokununca Türkçe anlamını ve İsveççesini görürsün. Sayfa bitince ▶ ile sayfayı çevir.' },
-            { tur: 'dinleSec', baslik: '🎧 Dinle ve seç',
+            { tur: 'dinleSec', baslik: '✨ Dinle ve doğru resme dokun! ✨', kulaklik: true,
               yonerge: 'Sözcüğü dinle. Doğru resmi bul.',
               sv: 'Lyssna på ordet. Hitta rätt bild.',
               ayri: [['damla', 'yağmur']],
               kartlar: [
-                { tr: 'damla', emoji: '💧', resim: 'img/damla-unsur/damla.webp' }, { tr: 'bulut', emoji: '☁️', resim: 'img/damla-unsur/bulut.webp' },
-                { tr: 'rüzgâr', emoji: '🌬️', resim: 'img/damla-unsur/ruzgar.webp' }, { tr: 'yağmur', emoji: '🌧️', resim: 'img/damla-unsur/yagmur.webp' },
-                { tr: 'toprak', emoji: '🟫', resim: 'img/damla-unsur/toprak.webp' }, { tr: 'tohum', emoji: '🌰', resim: 'img/damla-unsur/tohum.webp' },
-                { tr: 'kök', emoji: '🫚', resim: 'img/damla-unsur/kok.webp' }, { tr: 'filiz', emoji: '🌱', resim: 'img/damla-unsur/filiz.webp' }
+                { tr: 'damla', emoji: '💧', resim: 'img/dinle/damla.webp' }, { tr: 'bulut', emoji: '☁️', resim: 'img/dinle/bulut.webp' },
+                { tr: 'rüzgâr', emoji: '🌬️', resim: 'img/dinle/ruzgar.webp' }, { tr: 'yağmur', emoji: '🌧️', resim: 'img/dinle/yagmur.webp' },
+                { tr: 'toprak', emoji: '🟫', resim: 'img/dinle/toprak.webp' }, { tr: 'tohum', emoji: '🌰', resim: 'img/dinle/tohum.webp' },
+                { tr: 'kök', emoji: '🫚', resim: 'img/dinle/kok.webp' }, { tr: 'filiz', emoji: '🌱', resim: 'img/dinle/filiz.webp' }
               ] },
             { tur: 'eslestir', baslik: '🧩 Sözcük ve anlamı', anlam: true,
               yonerge: 'Önce bir sözcüğe, sonra onun anlamına dokun.', dinleYonerge: true,
