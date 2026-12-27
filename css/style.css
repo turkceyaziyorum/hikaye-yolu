@@ -889,3 +889,4 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 @media (max-width: 600px) { .ant-kitap { padding: 28px 16px 70px 18px !important; } .ant-dedektif { width: 96px; right: -10px; bottom: -16px; } .ant-buyutec { width: 46px; } }
 
 .grs-kutular.k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grs-kutu.r3 .yerlesen { border: 2px solid #A35BD6; }
