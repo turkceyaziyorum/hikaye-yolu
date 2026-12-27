@@ -114,13 +114,13 @@ window.HY_ICERIK = {
               ] },
             { tur: 'sesliKart', resim: 'img/bolumler/dort-parca.webp',
               alanlar: [[25.7, 15.8, 52.9, 9.2], [9.1, 28.6, 39.7, 28.9], [51.1, 28.6, 39.7, 28.9], [9.1, 59.7, 39.7, 28.9], [51.1, 59.7, 39.7, 28.9], [16.4, 91.7, 67.2, 6.9]],
-              sv: 'Varje berättelse har fyra viktiga delar: huvudperson, plats, tid och händelse. Huvudperson: den som saker händer – en person, ett djur eller en sak. Vår huvudperson är en liten vattendroppe. Plats: där händelserna utspelar sig, till exempel havet, himlen, molnet och jorden. Tid: när händelserna sker – ord som ”öğlen” (mitt på dagen), ”önce” (först), ”sonra” (sedan) och ”sonunda” (till slut) visar tiden. Händelse: det som händer – droppen flög upp mot himlen, blev regn och mötte ett frö. Nu ska vi hitta de fyra delarna i berättelsen!',
+              sv: 'Varje berättelse har fyra viktiga delar: huvudperson, plats, tid och händelse. 1. Huvudperson: den person, det djur eller den sak som saker händer. 2. Plats: där händelserna utspelar sig. 3. Tid: när händelserna sker. 4. Händelse: det som händer i berättelsen. Nu ska vi hitta de fyra delarna i berättelsen!',
               giris: 'Her hikâyede dört önemli parça vardır. Bunlar kahraman, yer, zaman ve olaydır.',
               maddeler: [
-                { ikon: '🦸', ad: 'Kahraman', metin: 'Hikâyede başından olaylar geçen kişi, hayvan ya da varlıktır. Bizim kahramanımız küçük bir su damlası.' },
-                { ikon: '📍', ad: 'Yer', metin: 'Olayların geçtiği yerdir. Deniz, gökyüzü, bulut ve toprak bu hikâyenin yerleridir.' },
-                { ikon: '⏰', ad: 'Zaman', metin: 'Olayların ne zaman olduğunu söyler. Öğlen, önce, sonra ve sonunda gibi sözcükler zamanı gösterir.' },
-                { ikon: '⚡', ad: 'Olay', metin: 'Hikâyede olan şeylerdir. Su damlası gökyüzüne uçtu, yağmur oldu ve bir tohumla buluştu.' }
+                { ikon: '🦸', ad: 'Kahraman', metin: 'Hikâyede başından olaylar geçen kişi, hayvan ya da varlıktır.' },
+                { ikon: '📍', ad: 'Yer', metin: 'Hikâyede olayların geçtiği yerdir.' },
+                { ikon: '⏰', ad: 'Zaman', metin: 'Hikâyede yaşanan olayların ne zaman olduğunu söyler.' },
+                { ikon: '⚡', ad: 'Olay', metin: 'Hikâyede yaşanan olaylardır.' }
               ],
               son: 'Şimdi bu dört parçayı hikâyede bulalım!' },
             { tur: 'grupla', baslik: 'Sözcükler bize ne söylüyor?',
