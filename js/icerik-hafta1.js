@@ -69,9 +69,15 @@ window.HY_ICERIK = {
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
                 { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
               ] },
-            { tur: 'sesliKart', baslik: '✏️ Yazmadan önce', resim: 'img/dedektif/yazmadan-once.webp', alanlar: [[0, 0, 0, 0], [26, 6, 69, 47]],
-              sv: 'Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
-              giris: '', maddeler: [], son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?' },
+            { tur: 'sesliKart', baslik: '✏️ Yazmadan önce', resim: 'img/dedektif/yazmadan-once.webp',
+              alanlar: [[17.7, 8.8, 67, 21.2], [8.8, 35.1, 39.6, 53.5], [53.1, 34.4, 40.4, 54.2]],
+              secim: { alanlar: [[55.2, 53.9, 17.2, 26.3], [74, 53.9, 17.3, 26.3]], etiketler: ['Kahraman anlatıcı (ben / biz)', 'Dışarıdan anlatıcı (o / onlar)'] },
+              sv: 'Före skrivandet: min anteckningsbok. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? Vem är din läsare? Vad handlar berättelsen om? Vill du roa eller få läsaren att tänka? 2. Ska du berätta som en person i berättelsen (jag/vi) eller som någon utanför (han/hon/de)? Bestäm dig!',
+              giris: 'Yazmadan önce: Hikâye not defterim. Sen de bir hikâye yazmadan önce şunlara karar vermelisin.',
+              maddeler: [
+                { ad: 'Bir', metin: 'Kim için, hangi konuda ve hangi amaçla yazacaksın? Kim için? Okuyucun kim? Hangi konuda? Hikâyenin konusu ne? Hangi amaçla? Eğlendirmek mi, düşündürmek mi?' },
+                { ad: 'İki', metin: 'Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın? Kahraman anlatıcı: ben, biz. Dışarıdan anlatıcı: o, onlar. İçeriden mi, dışarıdan mı? Kararını ver!' }
+              ] },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyede ne anlatılıyor?' },
