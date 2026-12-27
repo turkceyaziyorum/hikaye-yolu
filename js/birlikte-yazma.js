@@ -97,7 +97,7 @@ function bolum(parcalar, tur) {
   });
 }
 // Girişte öğrenci yazdıysa girişin son paragrafı olayın yerini ve zamanını anlatır; gelişmenin ilk cümlesi o paragrafta sürer.
-function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); const gs = O().giris; if (gs.length && gs[gs.length - 1].s !== undefined && l[0] && l[0].c) l[0].devam = true; // giriş öğrencinin cümlesiyle bitiyorsa aynı paragrafta sürer return l; }
+function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); const gs = O().giris; if (gs.length && gs[gs.length - 1].s !== undefined && l[0] && l[0].c) l[0].devam = true; /* giriş öğrencinin cümlesiyle bitiyorsa aynı paragrafta sürer */ return l; }
 function akisKur() {
   return [
     { ad: '🏠 Giriş', destek: [60, 40], baslik: 'Girişte Yazbot yol gösterir.', akis: bolum(O().giris, 'giris') },
