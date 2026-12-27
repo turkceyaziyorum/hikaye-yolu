@@ -69,7 +69,7 @@ window.HY_ICERIK = {
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
                 { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
               ] },
-            { tur: 'sesliKart', resim: 'img/dedektif/yazmadan-once.webp',
+            { tur: 'sesliKart', resim: 'img/dedektif/yazmadan-once.webp?v=2',
               alanlar: [[17.7, 8.8, 67, 21.2], [8.8, 35.1, 39.6, 53.5], [53.1, 34.4, 40.4, 54.2]],
               sv: 'Min anteckningsbok. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? Vem är din läsare? Vad handlar berättelsen om? Vill du roa eller få läsaren att tänka? 2. Ska du berätta som en person i berättelsen (jag/vi) eller som någon utanför (han/hon/de)?',
               giris: 'Hikâye not defterim. Sen de bir hikâye yazmadan önce şunlara karar vermelisin.',
