@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=201').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=202').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=201`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=202`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1212,7 +1212,9 @@ const RENDER = {
   eslestir(g, ek) {
     const sol = kar(ek.ciftler.map((c, i) => ({ t: c[0], i }))), sag = kar(ek.ciftler.map((c, i) => ({ t: c[1], i })));
     const R = ['#ff7aa8', '#ffb020', '#38c172', '#3a9bf0', '#a46cf0', '#ff7043'];
-    g.innerHTML = basHTML(ek) + `<div class="eslestir ${ek.anlam ? 'anlam-oyun' : ''}"><div class="secenekler">${sol.map((x, k) => `<button class="secenek" data-y="s" data-i="${x.i}" ${ek.anlam ? `style="--r:${R[k % R.length]}"` : ''}>${esc(x.t)}</button>`).join('')}</div>
+    if (ek.anlam) g.innerHTML = basHTML(ek) + `<div class="eslestir anlam-oyun">${sol.map((x, k) => `<button class="secenek sol" data-y="s" data-i="${x.i}" style="--r:${R[k % R.length]};grid-row:${k + 1}">${ek.ikonlar ? `<i>${ek.ikonlar[x.i]}</i>` : ''}<span>${esc(x.t)}</span></button>`).join('')}
+      ${sag.map((x, k) => `<button class="secenek sag" data-y="g" data-i="${x.i}" style="grid-row:${k + 1}">${esc(x.t)}</button>`).join('')}</div>`;
+    else g.innerHTML = basHTML(ek) + `<div class="eslestir ${ek.anlam ? 'anlam-oyun' : ''}"><div class="secenekler">${sol.map((x, k) => `<button class="secenek" data-y="s" data-i="${x.i}" ${ek.anlam ? `style="--r:${R[k % R.length]}"` : ''}>${ek.ikonlar ? `<i>${ek.ikonlar[x.i]}</i>` : ''}<span>${esc(x.t)}</span></button>`).join('')}</div>
       <div class="secenekler">${sag.map(x => `<button class="secenek" data-y="g" data-i="${x.i}">${ek.anlam ? '' : '🇸🇪 '}${esc(x.t)}</button>`).join('')}</div></div>`;
     yardimBagla(g, ek.dinleYonerge ? ek.yonerge : ek.ciftler.map(c => c[0]).join(', '));
     let secili = null, biten = 0; const hatali = new Set();
@@ -1225,7 +1227,16 @@ const RENDER = {
       const a = secili; secili = null; a.classList.remove('secili');
       const solI = (a.dataset.y === 's' ? a : b).dataset.i;
       if (a.dataset.i === b.dataset.i) {
-        [a, b].forEach(x => { x.classList.add('dogru'); setTimeout(() => x.classList.add('bitti'), 350); });
+        if (ek.anlam) {
+          // Anlam parçası, sözcüğün satırına kayar, onun açık rengini alır ve iki parça birleşir.
+          const sl = a.dataset.y === 's' ? a : b, sg = sl === a ? b : a, kap = sl.parentNode;
+          const satir = sl.style.gridRow.split('/')[0].trim(), yer = [...kap.querySelectorAll('.sag')].find(x => x.style.gridRow.split('/')[0].trim() === satir);
+          const tumu = [...kap.querySelectorAll('.sag')], once = new Map(tumu.map(x => [x, x.getBoundingClientRect().top]));
+          if (yer && yer !== sg) { yer.style.gridRow = sg.style.gridRow; sg.style.gridRow = satir; }
+          tumu.forEach(x => { const d = once.get(x) - x.getBoundingClientRect().top; if (d) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,1.3,.5,1)' }); });
+          sg.style.setProperty('--r', sl.style.getPropertyValue('--r'));
+          setTimeout(() => { [sl, sg].forEach(x => x.classList.add('birlesti')); ses('dogru'); }, 460);
+        } else [a, b].forEach(x => { x.classList.add('dogru'); setTimeout(() => x.classList.add('bitti'), 350); });
         puan(true, !hatali.has(solI)); biten++;
         if (biten === ek.ciftler.length) bar({ durum: 'dogru', mesaj: rastgele(OVGU), etiket: 'DEVAM', tikla: ileri });
       } else {

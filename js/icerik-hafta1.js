@@ -42,7 +42,7 @@ window.HY_ICERIK = {
                 { tr: 'toprak', emoji: '🟫', resim: 'img/dinle/toprak.webp' }, { tr: 'tohum', emoji: '🌰', resim: 'img/dinle/tohum.webp' },
                 { tr: 'kök', emoji: '🫚', resim: 'img/dinle/kok.webp' }, { tr: 'filiz', emoji: '🌱', resim: 'img/dinle/filiz.webp' }
               ] },
-            { tur: 'eslestir', baslik: '🧩 Sözcük ve anlamı', anlam: true,
+            { tur: 'eslestir', baslik: '🧩🔎 Sözcük ve anlamı', anlam: true, ikonlar: ['☁️', '🌧️', '🌰', '🌬️', '🟫', '🌱'],
               yonerge: 'Önce bir sözcüğe, sonra onun anlamına dokun.', dinleYonerge: true,
               sv: 'Tryck först på ett ord och sedan på vad ordet betyder.',
               ciftler: [['bulut', 'Gökyüzündeki beyaz, yumuşak görünen su buharı'], ['yağmur', 'Buluttan düşen su damlaları'], ['tohum', 'Bitkinin içinden çıktığı küçük tane'],
