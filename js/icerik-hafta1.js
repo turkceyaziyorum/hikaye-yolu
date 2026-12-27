@@ -66,7 +66,7 @@ window.HY_ICERIK = {
                 { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
               ],
               son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?', solaDayali: true },
-            { tur: 'bilgi', sahne: 'dedektif', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak! Hikâye hakkında beş soru çözeceğiz.', sv: 'Ta på dig detektivhatten! Vi ska lösa fem frågor om berättelsen.' },
+            { tur: 'bilgi', sahne: 'dedektif', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak! “Küçük Su Damlası” hikâyesi hakkında beş soru çözeceğiz.', sv: 'Ta på dig detektivhatten! Vi ska lösa fem frågor om berättelsen ”Den lilla vattendroppen”.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyede ne anlatılıyor?' },
