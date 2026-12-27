@@ -984,3 +984,19 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
   .zmn-yer .yerlesen { font-size: 11px; padding: 2px 5px; }
 }
 .zmn-kart, .zmn-bas { font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; letter-spacing: .3px; }
+/* Zaman sözcükleri: kısa ekranlara sığsın */
+.zmn-kutu img { max-height: clamp(54px, calc(100vh - 560px), 130px); object-fit: cover; }
+@media (max-height: 820px) {
+  .zmn-orta { margin: 4px 0 10px; } .zmn-kart { min-height: 72px; font-size: 34px; border-width: 6px; }
+  .zmn-sayac { width: 72px; } .zmn-sayac b { font-size: 17px; }
+  .zmn-maskot img { width: 80px; } .zmn-yer { min-height: 36px; padding: 4px; }
+  .zmn-ust .yonerge { margin-bottom: 4px; }
+}
+@media (max-height: 700px) {
+  .zmn-ust h3 { margin: 0 0 2px; font-size: 22px; } .zmn-ust .yonerge { font-size: 15px; margin: 0 0 4px; }
+  .zmn-ust .yardim-sira { margin: 0; } .zmn-ust .ikon-btn { padding: 5px 12px; }
+  .zmn-maskot img { width: 64px; } .zmn-balon { font-size: 13px; padding: 6px 9px; }
+  .zmn-kart { min-height: 60px; font-size: 30px; } .zmn-sayac { width: 60px; } .zmn-sayac b { font-size: 14px; }
+  .zmn-orta { margin: 2px 0 8px; } .zmn-kutu { padding: 6px 8px 8px; gap: 4px; } .zmn-bas { font-size: 17px; }
+  .zmn-kutu img { max-height: 44px; } .zmn-yer { min-height: 30px; gap: 3px; padding: 3px; } .zmn-yer .yerlesen { font-size: 13px; padding: 2px 7px; }
+}
