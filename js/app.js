@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=167').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=168').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -458,7 +458,7 @@ function harita() {
       html += `<div class="dugum-kap" style="left:${OFS[sayac++ % OFS.length]}px;position:relative">
         <button class="dugum r-${a.renk} ${ac ? '' : 'kilitli'} ${i === siradaki ? 'siradaki' : ''}" data-i="${i}" aria-label="${esc(e.ad)}">
           ${bitti ? '✔️' : e.ikon}${bitti ? `<span class="yildizlar">${'⭐'.repeat(y)}</span>` : ''}</button>
-        <div class="dugum-ad">${esc(e.id)} ${esc(e.ad)}</div></div>`;
+        <div class="dugum-ad">${esc(e.no || e.id)} ${esc(e.ad)}</div></div>`;
     });
     html += '</div>';
   });
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=167`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=168`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));

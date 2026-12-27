@@ -21,7 +21,7 @@ window.HY_ICERIK = {
       aciklama: 'Küçük Su Damlası ile hikâyenin dünyasına gir.',
       etkinlikler: [
         {
-          id: '1.1', ad: 'Küçük Su Damlasının Yolculuğu', ikon: '💧',
+          id: '1.2', no: '1.1', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
           ekranlar: [
             { tur: 'nereden', baslik: 'Hayal et!',
               soru: 'Bir su damlasının yolculuğa çıktığını hayal edin. Sizce bu su damlası nereden nereye yolculuk ederdi?',
@@ -30,12 +30,7 @@ window.HY_ICERIK = {
               oneriler: ['deniz', 'hava', 'bulut', 'gökyüzü', 'yağmur', 'toprak', 'nehir', 'çiçek'] },
             { tur: 'bilgi', sahne: 'hazir',
               metin: 'Ne güzel bir tahmin! Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?',
-              sv: 'Vilken fin gissning! Vi ska lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa?' }
-          ]
-        },
-        {
-          id: '1.2', ad: 'Hikâyeyi Dinliyorum', ikon: '🎧',
-          ekranlar: [
+              sv: 'Vilken fin gissning! Vi ska lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa?' },
             { tur: 'ekitap', metin: 'damla', kitap: 'damla', baslik: 'Hikâyeyi dinliyorum',
               kitapYonerge: 'Şimdi Küçük Su Damlası isimli hikâyeyi dinleyeceğiz. Küçük su damlasının yolculuğuna hazır mısın?',
               kitapSv: 'Nu ska vi lyssna på berättelsen ”Den lilla vattendroppen”. Är du redo för den lilla vattendroppens resa?',
@@ -63,7 +58,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '1.3', ad: 'Hikâye Dedektifi', ikon: '🔍',
+          id: '1.3', no: '1.2', ad: 'Hikâye Dedektifi', ikon: '🔍',
           ekranlar: [
             { tur: 'bilgi', sahne: 'dedektif', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak! Hikâye hakkında beş soru çözeceğiz.', sv: 'Ta på dig detektivhatten! Vi ska lösa fem frågor om berättelsen.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
@@ -107,7 +102,7 @@ window.HY_ICERIK = {
           ]
         },
         {
-          id: '1.4', ad: 'Hikâyenin Önemli Unsurları', ikon: '🗺️',
+          id: '1.4', no: '1.3', ad: 'Hikâyenin Önemli Unsurları', ikon: '🗺️',
           ekranlar: [
             { tur: 'kelimeSec', metin: 'damla', adet: 3,
               soru: 'Sence bu hikâyede en çok kullanılan üç sözcük hangisi?',
