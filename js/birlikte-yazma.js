@@ -34,12 +34,12 @@ const KARAKTER = [
         giris: [{ y: 'Bir zamanlar {Ad} adında unutkan bir kız varmış. Sorumluluklarını zamanında yerine getirmezmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} okula gelmiş. Dersin sonunda öğretmen öğrencilerin ödevlerini toplamaya başlamış.' }],
         gelisme: [{ y: '{Ad} o anda ödevini yapmadığını hatırlamış. Öğretmeni ödevini getirmesini istemiş.' }, { s: 'Ama ' }] },
       { ad: 'Kahramanın okuma yarışması için heyecanlanması',
-        giris: [{ y: 'Bir zamanlar {Ad} adında utangaç bir kız varmış. Kitap okumayı çok severmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} okulda hızlı okuma yarışması düzenlenmiş. {Ad} yarışmaya katılmak istememiş. Öğretmeni bu isteğini kabul etmemiş.' }],
+        giris: [{ y: 'Bir zamanlar {Ad} adında utangaç bir kız varmış. Kitap okumayı çok severmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} okulda hızlı okuma yarışması düzenlenmiş. {Ad} yarışmaya katılmak istememiş. Ama öğretmeni bu isteğini kabul etmemiş.' }],
         gelisme: [{ y: 'Çok korktuğu o gün gelmiş. Yarışma başlamış. Sıra {Ad’a} gelmiş. Adı söylenince kalbi hızla atmış.' }, { s: '' }] } ] },
     { ad: 'Hayvan barınağı', zamanlar: ['Bir ilkbahar günü', 'Bir hafta sonu', 'Dünya Hayvanları Koruma Günü'], zamanCumle: [, , 'Dünya Hayvanları Koruma Günü’nde'], olaylar: [
       { ad: 'Kahramanın kaybolması',
         giris: [{ y: 'Bir zamanlar {Ad} adında sevimli bir kız varmış. Tavşanları çok severmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} sınıfıyla hayvan barınağına gitmiş.' }],
-        gelisme: [{ y: 'Barınaktaki tavşanları görmüş. Arkadaşlarından ayrılmış ve tavşanların yanına gitmiş. Arkadaşları oradan uzaklaşmış.' }, { s: '' }] },
+        gelisme: [{ y: 'Barınaktaki tavşanları görmüş. Arkadaşlarından ayrılmış ve hemen tavşanların yanına gitmiş. Arkadaşları yollarına devam etmiş.' }, { s: '' }] },
       { ad: 'Kahramanın köpeklerden korkması',
         giris: [{ y: 'Bir zamanlar {Ad} adında bir kız varmış. Bu kız köpeklerden çok korkarmış.' }, { s: 'Bu kız ' }, { y: '{Zaman} sınıf gezisi düzenlenmiş. {Ad} arkadaşıyla hayvan barınağına gitmiş.' }],
         gelisme: [{ y: 'Barınaktaki tavşanları beslemeye başlamışlar. Bir anda kocaman bir köpek {Ad’a} doğru koşmaya başlamış.' }, { s: '' }] } ] } ] },
@@ -54,14 +54,14 @@ const KARAKTER = [
     { ad: 'Okul bahçesi', zamanlar: ['Bir pazartesi günü', 'Günlerden bir gün', 'Karlı bir kış günü'], olaylar: [
       { ad: 'Kahramanın oynarken düşmesi',
         giris: [{ y: 'Bir zamanlar {Ad} adında hareketli bir çocuk varmış. Arkadaşlarıyla hep yakalamaca oynarmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} teneffüste arkadaşlarıyla yakalamaca oynamaya başlamış.' }],
-        gelisme: [{ y: 'Bir arkadaşı onu yakalamak için koşmuş ve itmiş.' }, { s: '' }] },
+        gelisme: [{ y: 'Bir arkadaşı onu yakalamak için koşmuş ve onu itmiş.' }, { s: '' }] },
       { ad: 'Kahramanın buzda kayması',
         giris: [{ y: 'Bir zamanlar {Ad} adında aceleci bir çocuk varmış. Her yere koşarak gidermiş.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} okula geç kalmış. Okul bahçesi buz tutmuş.' }],
         gelisme: [{ y: 'Zil çalınca {Ad} sınıfa koşmaya başlamış. Bir anda ayağı buzda kaymış.' }, { s: '' }] } ] },
     { ad: 'Mahalle', zamanlar: ['Bir cumartesi sabahı', 'Bir akşamüstü', 'Bir yaz tatilinde'], olaylar: [
       { ad: 'Kahramanın bisikletten düşmesi',
         giris: [{ y: 'Bir zamanlar {Ad} adında sevimli bir çocuk varmış. {Ad} bisiklet sürmeyi çok severmiş.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} bisikletiyle mahallede dolaşmaya çıkmış.' }],
-        gelisme: [{ y: 'Bir anda bir köpek onu kovalamaya başlamış. Çok korkmuş. Yoldaki taşa çarpmış ve yere düşmüş.' }, { s: '' }] },
+        gelisme: [{ y: 'Bir anda bir köpek onu kovalamaya başlamış. Çok korkmuş. Köpekten kaçarken yoldaki taşa çarpmış ve yere düşmüş.' }, { s: '' }] },
       { ad: 'Kahramanın çukura düşmesi',
         giris: [{ y: 'Bir zamanlar {Ad} adında dalgın bir çocuk varmış. Yürürken hep başka yerlere bakarmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} mahallede arkadaşının evine gidiyormuş.' }],
         gelisme: [{ y: 'Yolda gökyüzündeki uçurtmalara bakmış. Önündeki çukuru görmemiş ve içine düşmüş.' }, { s: '' }] } ] } ] }
