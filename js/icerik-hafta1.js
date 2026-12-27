@@ -51,7 +51,9 @@ window.HY_ICERIK = {
               yonerge: 'Damlanın gittiği yerleri sırayla diz.', dinleYonerge: true,
               sv: 'Ordna platserna som droppen reser till i rätt ordning.',
               ogeler: ['🌊 Deniz', '☁️ Bulut', '🌧️ Yağmur', '🟫 Toprak', '🌸 Çiçek'],
-              resimler: ['img/damla-unsur/deniz.webp', 'img/damla-unsur/bulut.webp', 'img/damla-unsur/yagmur.webp', 'img/damla-unsur/toprak.webp', 'img/damla-unsur/cicek.webp'] }
+              surukle: true, balon: 'Hadi, damlanın yolculuğunu sıraya dizelim! 🗺️💧',
+              renkler: ['#A9DDEE', '#DCEFFB', '#B7D3EC', '#D9B48A', '#F7B8C6'],
+              resimler: ['img/sira/deniz.webp', 'img/sira/bulut.webp', 'img/sira/yagmur.webp', 'img/sira/toprak.webp', 'img/sira/cicek.webp'] }
           ]
         },
         {

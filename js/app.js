@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=202').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=203').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=202`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=203`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1247,6 +1247,7 @@ const RENDER = {
   },
 
   sirala(g, ek) {
+    if (ek.surukle) return RENDER.siralaSurukle(g, ek);
     let havuz = kar(ek.ogeler.map((t, i) => ({ t, i })));
     while (havuz.length > 1 && havuz.every((x, k) => x.i === k)) havuz = kar(havuz);
     let hedef = [], ilk = true;
@@ -1274,6 +1275,46 @@ const RENDER = {
       }
     };
     ciz();
+  },
+
+  // Sırala (tasarım): satırlar sürüklenerek ya da iki satıra dokunarak yer değiştirir.
+  siralaSurukle(g, ek) {
+    let sira = kar(ek.ogeler.map((t, i) => i)); while (sira.length > 1 && sira.every((x, k) => x === k)) sira = kar(sira);
+    let ilk = true, secili = null;
+    const ad = t => t.replace(/^\S+\s/, '');
+    g.innerHTML = basHTML(ek) + `<div class="srx-maskot"><div class="dsx-balon">${esc(ek.balon || 'Hadi, sıraya dizelim!')}</div><img src="img/sira/damla-gezgin.webp" alt=""></div>
+      <div class="srx-kagit"><span class="srx-ataş">📎</span><span class="srx-raptiye">📌</span><div class="srx-liste">${sira.map(i => `<div class="srx-oge" data-i="${i}" style="--c:${ek.renkler[i]}" role="button" tabindex="0">
+        <img src="${ek.resimler[i]}" alt="" draggable="false"><b>${esc(ad(ek.ogeler[i]))}</b><span class="srx-tut" aria-hidden="true">⠿ ☰</span></div>`).join('')}</div></div>`;
+    yardimBagla(g, ek.yonerge);
+    const L = g.querySelector('.srx-liste');
+    const temizle = () => L.querySelectorAll('.srx-oge').forEach(x => x.classList.remove('dogru', 'yanlis'));
+    const flip = f => { const ilkY = new Map([...L.children].map(x => [x, x.getBoundingClientRect().top])); f();
+      [...L.children].forEach(x => { if (x.classList.contains('tasiniyor')) return; const d = ilkY.get(x) - x.getBoundingClientRect().top; if (d) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); }); };
+    L.querySelectorAll('.srx-oge').forEach(o => {
+      let basY = null, oy = 0, oynadi = false;
+      o.onpointerdown = e => { if (D._kilit) return; basY = e.clientY; oy = 0; oynadi = false; o.setPointerCapture(e.pointerId); };
+      o.onpointermove = e => { if (basY === null) return; const dy = e.clientY - basY;
+        if (!oynadi && Math.abs(dy) < 6) return; if (!oynadi) { oynadi = true; temizle(); o.classList.add('tasiniyor'); if (secili) { secili.classList.remove('secili'); secili = null; } }
+        o.style.transform = `translateY(${dy - oy}px)`;
+        const k = [...L.children].filter(x => x !== o), r = o.getBoundingClientRect(), orta = r.top + r.height / 2;
+        let hedef = k.find(x => { const q = x.getBoundingClientRect(); return orta < q.top + q.height / 2; });
+        const once = o.getBoundingClientRect().top;
+        if ((hedef || null) !== o.nextElementSibling) { flip(() => L.insertBefore(o, hedef || null)); oy += o.getBoundingClientRect().top - once; o.style.transform = `translateY(${dy - oy}px)`; ses('tik'); } };
+      o.onpointerup = o.onpointercancel = () => { if (basY === null) return; basY = null;
+        if (oynadi) { o.classList.remove('tasiniyor'); o.style.transform = ''; return; }
+        // Dokunma: iki satıra sırayla dokunulursa yer değiştirirler.
+        if (!secili) { secili = o; o.classList.add('secili'); ses('tik'); return; }
+        if (secili === o) { o.classList.remove('secili'); secili = null; return; }
+        const a = secili, b = o; secili = null; a.classList.remove('secili'); temizle();
+        flip(() => { const n = b.nextElementSibling; if (n === a) L.insertBefore(a, b); else { L.insertBefore(b, a); L.insertBefore(a, n); } }); ses('tik'); };
+    });
+    const kontrol = () => {
+      const s2 = [...L.children].map(x => +x.dataset.i), ok = s2.every((x, k) => x === k);
+      puan(ok, ilk); [...L.children].forEach((x, k) => x.classList.add(s2[k] === k ? 'dogru' : 'yanlis'));
+      if (ok) { D._kilit = true; D.yanit[ek._i] = { ilkDenemedeDogru: ilk }; bar({ durum: 'dogru', mesaj: rastgele(OVGU), detay: esc(ek.sonra || ''), etiket: 'DEVAM', tikla: () => { D._kilit = false; ileri(); } }); }
+      else { ilk = false; bar({ durum: 'yanlis', mesaj: 'Neredeyse!', detay: 'Kırmızı olanların yerini değiştir.', etiket: 'TEKRAR DENE', tikla: () => { temizle(); bar({ etiket: 'KONTROL ET', tikla: kontrol }); } }); }
+    };
+    bar({ etiket: 'KONTROL ET', tikla: kontrol });
   },
 
   coktan(g, ek) {

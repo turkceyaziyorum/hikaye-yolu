@@ -917,3 +917,21 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .anlam-oyun .secenek.sag.birlesti { transform: translateX(calc(-1 * var(--ara) - 2px)); background: color-mix(in srgb, var(--r) 38%, #fff); border: 3px solid var(--r); box-shadow: 0 4px 0 color-mix(in srgb, var(--r) 60%, #000 10%); }
 .anlam-oyun .secenek.sag.birlesti::before { border: 0; left: -14px; }
 @media (max-width: 600px) { .eslestir.anlam-oyun { --ara: 30px; } .anlam-oyun .secenek.sol { font-size: 16px; padding-right: 26px; gap: 6px; } .anlam-oyun .secenek.sol i { font-size: 20px; } .anlam-oyun .secenek.sag { font-size: 14px; } }
+
+/* Sırala: sürüklenen yolculuk satırları */
+.srx-maskot { display: flex; align-items: flex-start; justify-content: flex-end; gap: 4px; margin: -8px 0 4px; }
+.srx-maskot img { width: 96px; height: auto; }
+.srx-maskot .dsx-balon { max-width: 190px; margin-top: 10px; }
+.srx-kagit { position: relative; background: #fffdf8; border: 2px solid #eadfca; border-radius: 18px; padding: 22px 16px 16px; box-shadow: 6px 8px 0 #efe4cf; }
+.srx-ataş { position: absolute; left: 4px; top: -14px; font-size: 30px; transform: rotate(-20deg); }
+.srx-raptiye { position: absolute; right: 6px; top: -12px; font-size: 26px; }
+.srx-liste { display: flex; flex-direction: column; gap: 10px; }
+.srx-oge { position: relative; display: flex; align-items: center; gap: 16px; background: var(--c); border: 3px solid color-mix(in srgb, var(--c) 75%, #000 12%); border-radius: 16px; padding: 6px 14px 6px 8px; min-height: 66px; cursor: grab; user-select: none; touch-action: none; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 65%, #000 18%); }
+.srx-oge img { width: 92px; height: 56px; object-fit: cover; border-radius: 10px; pointer-events: none; }
+.srx-oge b { flex: 1; font-size: 22px; font-weight: 900; color: #16324a; }
+.srx-tut { color: rgba(22,50,74,.45); font-size: 20px; letter-spacing: 4px; }
+.srx-oge.tasiniyor { z-index: 5; cursor: grabbing; border-style: dashed; border-color: #6c9fcf; box-shadow: 0 12px 24px rgba(0,0,0,.18); }
+.srx-oge.secili { outline: 4px solid #2b8fe0; outline-offset: 2px; }
+.srx-oge.dogru { border-color: #2fae5e; box-shadow: 0 0 0 3px #2fae5e; }
+.srx-oge.yanlis { border-color: #e5484d; box-shadow: 0 0 0 3px #e5484d; animation: salla .4s; }
+@media (max-width: 600px) { .srx-oge img { width: 70px; height: 46px; } .srx-oge b { font-size: 18px; } .srx-maskot img { width: 70px; } .srx-maskot .dsx-balon { max-width: 150px; } }
