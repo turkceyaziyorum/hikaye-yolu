@@ -78,6 +78,7 @@ window.HY_ICERIK = {
                 { ad: 'Bir', metin: 'Kim için, hangi konuda ve hangi amaçla yazacaksın? Kim için? Okuyucun kim? Hangi konuda? Hikâyenin konusu ne? Hangi amaçla? Eğlendirmek mi, düşündürmek mi?' },
                 { ad: 'İki', metin: 'Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın? Kahraman anlatıcı: ben, biz. Dışarıdan anlatıcı: o, onlar. İçeriden mi, dışarıdan mı? Kararını ver!' }
               ] },
+            { tur: 'bilgi', sahne: 'dedektif', resim: 'img/dedektif/dedektif.webp', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif, şimdi “Küçük Su Damlası” hikâyesine ait altı soruyu cevaplayacağız.', sv: 'Detektiv, nu ska vi svara på sex frågor om berättelsen ”Den lilla vattendroppen”.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyede ne anlatılıyor?' },
