@@ -983,3 +983,4 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
   .zmn-kutular { gap: 6px; } .zmn-kutu { padding: 6px 5px 8px; border-radius: 16px; } .zmn-bas { font-size: 13px; }
   .zmn-yer .yerlesen { font-size: 11px; padding: 2px 5px; }
 }
+.zmn-kart, .zmn-bas { font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; letter-spacing: .3px; }
