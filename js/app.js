@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=168').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=169').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=168`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=169`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -820,7 +820,7 @@ const RENDER = {
       hedef.value = c.textContent; ses('tik'); son = hedef === a ? b : a; guncelle(); });
     const guncelle = () => bar({ etiket: 'DEVAM', aktif: a.value.trim().length >= 2 && b.value.trim().length >= 2, tikla: () => {
       D.yanit[ek._i] = { nereden: a.value.trim(), nereye: b.value.trim(), ipucuKullandi: !g.querySelector('#nrc').hidden }; ses('dogru');
-      bar({ durum: 'dogru', mesaj: rastgele(['Çok güzel bir fikir!', 'Harika hayal gücü!', 'İyi yolculuklar, küçük damla!']), etiket: 'DEVAM', tikla: ileri });
+      bar({ durum: 'dogru', mesaj: 'Çok güzel bir tahmindi!', etiket: 'DEVAM', tikla: ileri });
     } });
     a.oninput = b.oninput = guncelle; guncelle();
   },
