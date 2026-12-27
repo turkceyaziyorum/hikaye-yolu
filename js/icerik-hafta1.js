@@ -61,7 +61,7 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'bilgi', sahne: 'dedektif', resim: 'img/dedektif/dedektif.webp', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak. Önce hikâye kartındaki bilgileri dikkatlice dinle.', sv: 'Ta på dig detektivhatten. Lyssna först noga på informationen på berättelsekortet.' },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
-              resim: 'img/dedektif/tur-karti.webp?v=2', alanlar: [[29, 20.0, 42.4, 13.5], [12.4, 37.2, 36.8, 28.7], [50.6, 37.2, 36.8, 28.7], [12.4, 67.1, 75.2, 21.4]],
+              resim: 'img/dedektif/tur-karti.webp?v=3', alanlar: [[29, 20.0, 42.4, 13.5], [12.4, 37.2, 36.8, 28.7], [50.6, 37.2, 36.8, 28.7], [12.4, 67.1, 75.2, 21.4]],
               acilir: { alan: 3, etiket: 'Anlatıcı kutusuna dokun', resim: 'img/dedektif/anlatici-kartlar.webp', alanlar: [[0.4, 0.6, 48.6, 98.6], [50.9, 0.6, 48.7, 98.6]],
                 parcalar: ['Kahraman anlatıcı. İçerideki anlatıcı. Hikâyenin içindeki bir kahramandır. Olayları kendi gözünden anlatır. Örneğin, ben gittim, biz gördük!', 'Gözlemci anlatıcı. Dışarıdaki anlatıcı. Hikâyenin dışından birisidir. Her şeyi uzaktan görür ve anlatır. Örneğin, o uçtu, o gördü!'] },
               sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför. Vem tror du är berättaren i ”Den lilla vattendroppen”? Tänk efter en stund.',
