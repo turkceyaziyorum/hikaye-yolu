@@ -59,15 +59,17 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'bilgi', sahne: 'dedektif', resim: 'img/dedektif/dedektif.webp', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak. Önce hikâye kartındaki bilgileri dikkatlice dinle.', sv: 'Ta på dig detektivhatten. Lyssna först noga på informationen på berättelsekortet.' },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
-              resim: 'img/dedektif/tur-karti.webp', alanlar: [[29, 16, 42.4, 10.8], [12.4, 29.8, 36.8, 23], [50.6, 29.8, 36.8, 23], [12.4, 53.8, 75.2, 17.2], [11.8, 71.6, 74.5, 15.6]],
-              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
+              resim: 'img/dedektif/tur-karti.webp', alanlar: [[29, 20.0, 42.4, 13.5], [12.4, 37.2, 36.8, 28.7], [50.6, 37.2, 36.8, 28.7], [12.4, 67.1, 75.2, 21.4]],
+              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför.',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
               maddeler: [
                 { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
                 { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
-              ],
-              son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?', solaDayali: true },
+              ] },
+            { tur: 'sesliKart', baslik: '✏️ Yazmadan önce', resim: 'img/dedektif/yazmadan-once.webp', alanlar: [[0, 0, 0, 0], [26, 6, 69, 47]],
+              sv: 'Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
+              giris: '', maddeler: [], son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
               ipucu: 'Hikâyede ne anlatılıyor?' },
