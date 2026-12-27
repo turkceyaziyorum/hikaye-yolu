@@ -948,3 +948,4 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 
 .secenekler.kilitli .secenek { pointer-events: none; opacity: .6; filter: saturate(.7); }
 .secenekler .secenek { transition: opacity .3s, filter .3s; }
+.grs-pano:has(.grs-bitti) { min-height: 0; padding: 12px 18px; }
