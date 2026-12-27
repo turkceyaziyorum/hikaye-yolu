@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=221').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=222').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -534,7 +534,26 @@ function bar({ etiket = 'DEVAM', aktif = true, tikla, durum, mesaj, detay } = {}
   b.className = 'alt-bar' + (durum ? ' ' + durum : '');
   b.innerHTML = `<div class="ic">${mesaj ? `<div class="mesaj">${durum === 'dogru' ? '✅ ' : durum === 'yanlis' ? '💭 ' : ''}${mesaj}</div>` : ''}${detay ? `<div class="detay">${detay}</div>` : ''}
     <button class="btn tam ${durum === 'dogru' ? 'yesil' : durum === 'yanlis' ? 'kirmizi' : ''}" id="altbtn" ${aktif ? '' : 'disabled'}>${etiket}</button></div>`;
-  $('#altbtn').onclick = () => { ses('tik'); tikla && tikla(); };
+  $('#altbtn').onclick = () => {
+    // Öğrencinin yazdığı yerlerde anlamsız sözcük varsa ilerlemez (ör. "DDDD", "sdfgh").
+    const yazi = [...document.querySelectorAll('#govde textarea, #govde input.metin-gir, #govde input[type=text]')].filter(t => t.offsetParent && !t.readOnly).map(t => t.value).join(' ');
+    const kotu = anlamsizSozcukler(yazi);
+    if (kotu.length) { ses('yanlis'); bilgiKutusu(`Bu sözcükler anlamlı görünmüyor: ${kotu.slice(0, 3).map(k => '“' + k + '”').join(', ')}. Lütfen gerçek sözcüklerle yaz.`, 3500); return; }
+    ses('tik'); tikla && tikla();
+  };
+}
+// Basit denetim: sözcük gerçek bir sözcüğe benziyor mu? (Türkçe ve İsveççe harfler.)
+function anlamsizSozcukler(metin) {
+  const sesli = /[aeıioöuüåäy]/i, kotu = [];
+  (metin.match(/[\p{L}]+/gu) || []).forEach(s => {
+    const k = s.toLocaleLowerCase('tr');
+    const sorun = (k.length >= 2 && !sesli.test(k)) // hiç sesli harf yok
+      || /([^aeıioöuüåä])\1\1/.test(k)              // aynı ünsüz üç kez: ddd
+      || /([aeıioöuüåä])\1\1\1/.test(k)            // aynı ünlü dört kez: aaaa
+      || /[^aeıioöuüåäy]{5,}/.test(k);                // beş ünsüz yan yana
+    if (sorun && !kotu.includes(s)) kotu.push(s);
+  });
+  return kotu;
 }
 function ileri() { D.i++; if (D.i >= D.ekranlar.length) dersBitir(); else ekranGoster(); }
 function basHTML(ek, baslik) {
@@ -604,7 +623,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=221`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=222`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
