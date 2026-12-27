@@ -945,3 +945,6 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .srx-liste { counter-reset: srx; }
 .srx-oge::before { counter-increment: srx; content: counter(srx); flex: none; width: 34px; height: 34px; border-radius: 50%; background: #2F86D6; color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #1d5f9e; margin-left: 4px; }
 @media (max-width: 600px) { .srx-oge::before { width: 28px; height: 28px; font-size: 15px; } .srx-oge { gap: 10px; } }
+
+.secenekler.kilitli .secenek { pointer-events: none; opacity: .6; filter: saturate(.7); }
+.secenekler .secenek { transition: opacity .3s, filter .3s; }
