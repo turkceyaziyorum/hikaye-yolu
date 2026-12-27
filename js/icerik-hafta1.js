@@ -61,15 +61,15 @@ window.HY_ICERIK = {
           ekranlar: [
             { tur: 'bilgi', sahne: 'dedektif', resim: 'img/dedektif/dedektif.webp', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak. Önce hikâye kartındaki bilgileri dikkatlice dinle.', sv: 'Ta på dig detektivhatten. Lyssna först noga på informationen på berättelsekortet.' },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
-              resim: 'img/dedektif/tur-karti.webp', alanlar: [[29, 20.0, 42.4, 13.5], [12.4, 37.2, 36.8, 28.7], [50.6, 37.2, 36.8, 28.7], [12.4, 67.1, 75.2, 21.4]],
+              resim: 'img/dedektif/tur-karti.webp?v=2', alanlar: [[29, 20.0, 42.4, 13.5], [12.4, 37.2, 36.8, 28.7], [50.6, 37.2, 36.8, 28.7], [12.4, 67.1, 75.2, 21.4]],
               acilir: { alan: 3, etiket: 'Anlatıcı kutusuna dokun', resim: 'img/dedektif/anlatici-kartlar.webp', alanlar: [[0.4, 0.6, 48.6, 98.6], [50.9, 0.6, 48.7, 98.6]],
                 parcalar: ['Kahraman anlatıcı. İçerideki anlatıcı. Hikâyenin içindeki bir kahramandır. Olayları kendi gözünden anlatır. Örneğin, ben gittim, biz gördük!', 'Gözlemci anlatıcı. Dışarıdaki anlatıcı. Hikâyenin dışından birisidir. Her şeyi uzaktan görür ve anlatır. Örneğin, o uçtu, o gördü!'] },
-              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför.',
+              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför. Vem tror du är berättaren i ”Den lilla vattendroppen”? Tänk efter en stund.',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
               maddeler: [
                 { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
                 { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
-                { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
+                { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Sence “Küçük Su Damlası” hikâyesindeki anlatıcı hangisi? Biraz düşün.' }
               ] },
             { tur: 'sesliKart', resim: 'img/dedektif/yazmadan-once.webp?v=2',
               alanlar: [[17.7, 8.8, 67, 21.2], [8.8, 35.1, 39.6, 53.5], [53.1, 34.4, 40.4, 54.2]],
