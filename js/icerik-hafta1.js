@@ -57,6 +57,15 @@ window.HY_ICERIK = {
         {
           id: '1.3', no: '1.2', ad: 'Hikâye Dedektifi', ikon: '🔍',
           ekranlar: [
+            { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
+              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
+              giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
+              maddeler: [
+                { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
+                { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
+                { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
+              ],
+              son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?', solaDayali: true },
             { tur: 'bilgi', sahne: 'dedektif', baslik: '🔍 Hikâye Dedektifi', metin: 'Dedektif şapkanı tak! Hikâye hakkında beş soru çözeceğiz.', sv: 'Ta på dig detektivhatten! Vi ska lösa fem frågor om berättelsen.' },
             { tur: 'coktan', soru: 'Metnin konusu nedir?', sv: 'Vad handlar texten om?',
               secenekler: ['Bir çiftçinin ağaç sevgisi', 'Denizdeki balıkların yolculuğu', 'Bir su damlasının yolculuğu'], dogru: 2,
@@ -84,16 +93,7 @@ window.HY_ICERIK = {
             { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
               metinKutusu: { yonerge: 'Aşağıdaki giriş paragrafını oku ve anlatıcısının kim olduğuna karar ver.',
                 paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
-              secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' },
-            { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
-              sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
-              giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
-              maddeler: [
-                { ikon: '💡', ad: 'Konu', metin: 'Hikâyenin konusu, metnin ne anlattığıdır. Bu hikâye bir su damlasının yolculuğunu anlatıyor.' },
-                { ikon: '🎯', ad: 'Amaç', metin: 'Hikâyeler bir olayı anlatır. Okuyucuyu eğlendirir ve düşündürür.' },
-                { ikon: '🗣️', ad: 'Anlatıcı', metin: 'Hikâyeyi içindeki bir kahraman ya da dışından birisi anlatabilir. Bizim hikâyemizi dışarıdan birisi anlatıyor.' }
-              ],
-              son: 'Sen de bir hikâye yazmadan önce şunlara karar vermelisin:\n1. Kim için, hangi konuda ve hangi amaçla yazacaksın?\n2. Hikâyenin içindeki bir kahraman gibi mi, yoksa dışarıdan birisi gibi mi anlatacaksın?', solaDayali: true }
+              secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
           ]
         },
         {
