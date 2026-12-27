@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=186').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=187').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=186`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=187`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -925,7 +925,7 @@ const RENDER = {
 
   // Renkli bilgi kartı: açılınca sesli okunur; okuma bitince devam açılır.
   sesliKart(g, ek) {
-    if (ek.resim) g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sk-resimli"><img src="${ek.resim}" alt="${esc([ek.giris, ...ek.maddeler.map(x => x.ad + ': ' + x.metin), ek.son].join(' '))}">
+    if (ek.resim) g.innerHTML = `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ""}<div class="sk-resimli"><img src="${ek.resim}" alt="${esc([ek.giris, ...ek.maddeler.map(x => x.ad + ': ' + x.metin), ek.son].join(' '))}">
       ${ek.alanlar.map((r, i) => `<div class="sk-alan" data-p="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}${ek.secim ? ek.secim.alanlar.map((r, i) => `<button class="sk-secim" data-s="${i}" hidden style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%" aria-label="${esc(ek.secim.etiketler[i])}"><i>✔</i></button>`).join('') : ''}${ek.acilir ? `<button class="sk-acilir-dugme" style="left:${ek.alanlar[ek.acilir.alan][0]}%;top:${ek.alanlar[ek.acilir.alan][1]}%;width:${ek.alanlar[ek.acilir.alan][2]}%;height:${ek.alanlar[ek.acilir.alan][3]}%" hidden aria-label="${esc(ek.acilir.etiket || 'Aç')}"><span>👆 ${esc(ek.acilir.etiket || 'Dokun')}</span></button>` : ''}</div>
       ${ek.acilir ? `<div class="sk-resimli sk-acilir" hidden><img src="${ek.acilir.resim}" alt="${esc(ek.acilir.parcalar.join(' '))}">${ek.acilir.alanlar.map((r, i) => `<div class="sk-alan" data-q="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>` : ''}
       <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button>${ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : ''}</div>${ek.sv ? `<div class="sv" data-svk lang="sv">🇸🇪 ${esc(ek.sv)}</div>` : ''}`;
