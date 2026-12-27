@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=203').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=204').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=203`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=204`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1212,7 +1212,7 @@ const RENDER = {
   eslestir(g, ek) {
     const sol = kar(ek.ciftler.map((c, i) => ({ t: c[0], i }))), sag = kar(ek.ciftler.map((c, i) => ({ t: c[1], i })));
     const R = ['#ff7aa8', '#ffb020', '#38c172', '#3a9bf0', '#a46cf0', '#ff7043'];
-    if (ek.anlam) g.innerHTML = basHTML(ek) + `<div class="eslestir anlam-oyun">${sol.map((x, k) => `<button class="secenek sol" data-y="s" data-i="${x.i}" style="--r:${R[k % R.length]};grid-row:${k + 1}">${ek.ikonlar ? `<i>${ek.ikonlar[x.i]}</i>` : ''}<span>${esc(x.t)}</span></button>`).join('')}
+    if (ek.anlam) g.innerHTML = basHTML(ek) + `<div class="eslestir anlam-oyun">${sol.map((x, k) => `<button class="secenek sol" data-y="s" data-i="${x.i}" style="--r:${R[k % R.length]};grid-row:${k + 1}">${ek.ikonlar ? `<i aria-hidden="true">${ek.ikonlar[x.i].includes('/') ? `<img src="${ek.ikonlar[x.i]}" alt="">` : ek.ikonlar[x.i]}</i>` : ''}<span>${esc(x.t)}</span></button>`).join('')}
       ${sag.map((x, k) => `<button class="secenek sag" data-y="g" data-i="${x.i}" style="grid-row:${k + 1}">${esc(x.t)}</button>`).join('')}</div>`;
     else g.innerHTML = basHTML(ek) + `<div class="eslestir ${ek.anlam ? 'anlam-oyun' : ''}"><div class="secenekler">${sol.map((x, k) => `<button class="secenek" data-y="s" data-i="${x.i}" ${ek.anlam ? `style="--r:${R[k % R.length]}"` : ''}>${ek.ikonlar ? `<i>${ek.ikonlar[x.i]}</i>` : ''}<span>${esc(x.t)}</span></button>`).join('')}</div>
       <div class="secenekler">${sag.map(x => `<button class="secenek" data-y="g" data-i="${x.i}">${ek.anlam ? '' : '🇸🇪 '}${esc(x.t)}</button>`).join('')}</div></div>`;
@@ -1222,7 +1222,7 @@ const RENDER = {
     g.querySelectorAll('.eslestir .secenek').forEach(b => b.onclick = () => {
       if (!secili || secili.dataset.y === b.dataset.y) {
         if (secili) secili.classList.remove('secili'); secili = b; b.classList.add('secili'); ses('tik');
-        if (b.dataset.y === 's' || ek.anlam) { sustur(); konus(b.textContent); } return;
+        if (b.dataset.y === 's' || ek.anlam) { sustur(); konus((b.querySelector('span') || b).textContent.trim()); } return;
       }
       const a = secili; secili = null; a.classList.remove('secili');
       const solI = (a.dataset.y === 's' ? a : b).dataset.i;

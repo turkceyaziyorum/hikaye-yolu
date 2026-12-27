@@ -935,3 +935,10 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .srx-oge.dogru { border-color: #2fae5e; box-shadow: 0 0 0 3px #2fae5e; }
 .srx-oge.yanlis { border-color: #e5484d; box-shadow: 0 0 0 3px #e5484d; animation: salla .4s; }
 @media (max-width: 600px) { .srx-oge img { width: 70px; height: 46px; } .srx-oge b { font-size: 18px; } .srx-maskot img { width: 70px; } .srx-maskot .dsx-balon { max-width: 150px; } }
+
+.anlam-oyun .secenek.sol i img { width: 46px; height: 46px; object-fit: contain; display: block; }
+.anlam-oyun .secenek.sol { transition: border-radius .3s, box-shadow .3s; }
+.anlam-oyun .secenek.sol.birlesti { border-radius: 14px 0 0 14px; }
+.anlam-oyun .secenek.sol.birlesti::after, .anlam-oyun .secenek.sag.birlesti::before { display: none; }
+.anlam-oyun .secenek.sag.birlesti { transform: translateX(calc(-1 * var(--ara))); border-radius: 0 14px 14px 0; border-left: 0; }
+@media (max-width: 600px) { .anlam-oyun .secenek.sol i img { width: 32px; height: 32px; } }
