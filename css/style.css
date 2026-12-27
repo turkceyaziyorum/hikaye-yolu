@@ -848,3 +848,12 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .rk-tutucu .rk-cerceve { width: 100%; max-width: none; }
 .rk-tutucu:not(.acik) .rk-cerceve { opacity: 0; pointer-events: none; }
 .rk-yer { margin: 0 auto; }
+
+/* Resimli dedektif ekranı */
+.ds-baslik { text-align: center; font-size: 28px; }
+.ds-baslik span { font-size: 22px; }
+.dedektif-sahne.resimli .ds-cerceve { background: #fff; border-radius: 26px; padding: 8px; box-shadow: 0 6px 18px rgba(160,120,40,.18); }
+.dedektif-sahne.resimli .ds-cerceve img { display: block; width: 100%; border-radius: 20px; animation: dsBelir .5s ease-out; }
+.dedektif-sahne.resimli .ds-balon { background: #FFF6E6; border-color: #F2B45A; box-shadow: 0 5px 0 #E8A640; margin-top: 16px; }
+@keyframes dsBelir { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dedektif-sahne.resimli .ds-cerceve img { animation: none; } }

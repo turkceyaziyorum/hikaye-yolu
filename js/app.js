@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=177').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=178').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=177`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=178`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -832,7 +832,7 @@ const RENDER = {
       bar({ etiket: 'HAZIRIM! 🚀', tikla: ileri }); return;
     }
     g.innerHTML = ek.sahne === 'dedektif'
-      ? `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="dedektif-sahne">${dedektifSVG()}<div class="ds-balon">${esc(ek.metin)}</div></div>
+      ? `${ek.baslik ? `<h3${ek.resim ? ' class="ds-baslik"' : ''}>${esc(ek.baslik)}${ek.resim ? ' <span>✨</span>' : ''}</h3>` : ''}<div class="dedektif-sahne${ek.resim ? ' resimli' : ''}">${ek.resim ? `<div class="ds-cerceve"><img src="${ek.resim}" alt="Dedektif şapkalı su damlası, büyüteçle hikâye kartına bakıyor"></div>` : dedektifSVG()}<div class="ds-balon">${esc(ek.metin)}</div></div>
         <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`
       : `${ek.baslik ? `<h3>${esc(ek.baslik)}</h3>` : ''}<div class="maskot-sira">${maskot(ek.maskot || 'mutlu', 'zipla')}<div class="balon">${esc(ek.metin)}</div></div>
       <div class="yardim-sira"><button class="ikon-btn" data-dinle>🔊 Dinle</button>${svBtn}</div>${svKutu}`;
