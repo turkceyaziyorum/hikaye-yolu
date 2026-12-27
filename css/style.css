@@ -951,3 +951,4 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 .grs-pano:has(.grs-bitti) { min-height: 0; padding: 12px 18px; }
 .dedektif-sahne.resimli .ds-cerceve { width: fit-content; max-width: 100%; margin: 0 auto; } .dedektif-sahne.resimli .ds-cerceve img { width: auto; max-width: 100%; max-height: max(220px, calc(100vh - 400px)); margin: 0 auto; }
 .sk-resimli:has(img[src*="tur-karti"]) { width: min(calc(100% + 120px), calc(100vw - 24px)); margin-left: 50%; transform: translateX(-50%); }
+@media (min-width: 760px) { .grs:has(.grs-kutular:not(.k4)) { width: min(calc(100% + 80px), calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); } .grs:has(.grs-kutular:not(.k4)) .grs-pano { min-height: 100px; padding-top: 18px; margin-bottom: 8px; } }

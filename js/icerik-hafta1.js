@@ -201,7 +201,7 @@ window.HY_ICERIK = {
               sv: 'Placera informationen om berättelsen i rätt del.',
               kutular: ['🏠 Giriş', '🌋 Gelişme', '🌈 Sonuç'],
               kutuAciklama: ['Yer, zaman ve kahramanlar tanıtılır.', 'Olaylar olur, bir sorun yaşanır.', 'Sorun çözüme kavuşur.'],
-              kutuResimler: ['img/bolumler/kutu-giris.webp', 'img/bolumler/kutu-gelisme.webp', 'img/bolumler/kutu-sonuc.webp'],
+              kutuResimler: ['img/bolumler/kutu-giris.webp?v=2', 'img/bolumler/kutu-gelisme.webp?v=2', 'img/bolumler/kutu-sonuc.webp?v=2'],
               ogeler: [
                 { metin: 'Uzak bir ülkede yaşlı bir çiftçi ve dört oğlu yaşarmış.', kutu: 0 },
                 { metin: 'Çiftçinin çok büyük bir çiftliği varmış.', kutu: 0 },
