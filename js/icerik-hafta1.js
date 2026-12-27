@@ -188,7 +188,7 @@ window.HY_ICERIK = {
           id: '2.3', ad: 'Hikâyenin Bölümleri', ikon: '🧩',
           ekranlar: [
             { tur: 'sesliKart', baslik: 'Giriş, Gelişme ve Sonuç', stil: 'iskelet',
-              resim: 'img/bolumler/giris-gelisme-sonuc.webp', alanlar: [[9, 5, 86, 15], [4.5, 22, 28, 61], [36, 22, 28.5, 63], [67.5, 22, 28.5, 61], [4.5, 87, 91, 10.5]],
+              resim: 'img/bolumler/giris-gelisme-sonuc.webp?v=2', alanlar: [[9, 5, 86, 15], [4.5, 22, 28, 61], [36, 22, 28.5, 63], [67.5, 22, 28.5, 61], [4.5, 87, 91, 10.5]],
               giris: 'Her hikâye üç bölümden oluşur: giriş, gelişme ve sonuç.',
               maddeler: [
                 { ikon: SVG_GIRIS, ad: 'Giriş', metin: 'Hikâyenin başıdır. Yer, zaman ve kahramanlar tanıtılır.' },
