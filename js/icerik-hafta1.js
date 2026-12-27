@@ -68,25 +68,23 @@ window.HY_ICERIK = {
               secenekler: ['Bir gazeteci', 'Bir futbolcu', 'Bir yazar'], dogru: 2 },
             { tur: 'coktan', soru: 'Metin kim için yazılmıştır?', sv: 'Vem är texten skriven för?',
               secenekler: ['Hemşireler', 'Çocuklar', 'Şoförler'], dogru: 1 },
+            { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
+              kartlar: [
+                { ikon: '🎭', baslik: 'İki çeşit anlatıcı',
+                  paragraflar: ['Bir hikâye, **hikâyenin içindeki kahramanlardan biri** tarafından anlatılabilir.', 'Ya da **hikâyenin dışında olan birisi** tarafından anlatılabilir.'] },
+                { ikon: '🔭', baslik: 'Bizim hikâyemizde',
+                  paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin,', '_Su damlası gökyüzüne uçtu. Su damlası yere düştü._'] }
+              ],
+              sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
             { tur: 'coktan', soru: '“Küçük Su Damlası” isimli hikâyeyi kim anlatıyor?', sv: 'Vem berättar berättelsen ”Den lilla vattendroppen”?',
               secenekler: ['Su damlası kendisi anlatıyor.', 'Tohum anlatıyor.', 'Olayları dışarıdan izleyen bir anlatıcı anlatıyor.'], dogru: 2,
               yanMetin: { metin: 'damla', p: 0 }, ikonlar: ['💧', '🌱', '👀'],
               ipucu: 'Hikâyeyi metnin içinden bir kahraman mı, yoksa metnin dışından birisi mi anlatıyor?',
-              dogruMesaj: 'Harika dedektif!',
-              sonraBilgi: [
-                { tur: 'notKart', baslik: '🕵️ Dedektif notu: Anlatıcı kim?',
-                  kartlar: [
-                    { ikon: '🎭', baslik: 'İki çeşit anlatıcı',
-                      paragraflar: ['Bir hikâye, **hikâyenin içindeki kahramanlardan biri** tarafından anlatılabilir.', 'Ya da **hikâyenin dışında olan birisi** tarafından anlatılabilir.'] },
-                    { ikon: '🔭', baslik: 'Bizim hikâyemizde',
-                      paragraflar: ['Bu hikâye, **hikâyenin dışından birisi** tarafından anlatılıyor. Anlatıcı her şeyi uzaktan görüyor ve bize anlatıyor.', 'Örneğin,', '_Su damlası gökyüzüne uçtu. Su damlası yere düştü._'] }
-                  ],
-                  sv: 'En berättelse kan berättas av en person i berättelsen eller av någon utanför berättelsen. Vår berättelse berättas av någon utanför.' },
-                { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
-                  metinKutusu: { yonerge: 'Aşağıdaki giriş paragrafını oku ve anlatıcısının kim olduğuna karar ver.',
-                    paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
-                  secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' }
-              ] },
+              dogruMesaj: 'Harika dedektif!' },
+            { tur: 'coktan', soru: 'Bu metnin anlatıcısı kim?', sv: 'Vem berättar den här texten?',
+              metinKutusu: { yonerge: 'Aşağıdaki giriş paragrafını oku ve anlatıcısının kim olduğuna karar ver.',
+                paragraflar: ['Ben küçük bir su damlasıyım. Denizde yüzüyordum. Öğlen oldu, hava ısınmaya başladı. Hava ısındıkça ben de değişmeye başladım.', 'Artık eskisinden daha hafiftim. Arkadaşlarımla birlikte gökyüzüne doğru uçmaya başladım. “Ooo, bu harika!” diye seslendim.'] },
+              secenekler: ['Hikâyenin içinden bir kahraman', 'Hikâyenin dışından birisi'], dogru: 0, dogruMesaj: 'Süper! Bu metni su damlası anlatıyor.' },
             { tur: 'sesliKart', baslik: '🃏 Tür kartın: HİKÂYE', ust: '📖✨💧',
               sv: 'Bra jobbat, detektiv! Texten vi läste är en berättelse. Ämne: vad texten handlar om – den här berättelsen handlar om en vattendroppes resa. Syfte: berättelser berättar om en händelse, roar läsaren och får hen att tänka. Berättare: en berättelse kan berättas av en person i berättelsen eller av någon utanför; vår berättelse berättas av någon utanför. Innan du skriver en berättelse ska du bestämma: 1. För vem, om vad och varför ska du skriva? 2. Ska du berätta som en person i berättelsen eller som någon utanför?',
               giris: 'Tebrikler dedektif! Okuduğumuz metin bir hikâye. Hikâyeyi tanıyalım.',
