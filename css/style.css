@@ -767,7 +767,7 @@ body.genis #app { max-width: 1240px; }
 
 /* Resimli e-kitap (şifreli kitap/ klasörü) */
 .rk-kutu { margin: 6px 0 12px; }
-.rk-cerceve { width: 100%; height: 640px; border: 0; display: block; background: transparent; }
+.rk-cerceve { width: 100%; max-width: 100%; height: 640px; border: 0; display: block; margin: 0 auto; background: transparent; }
 .rk-yukleniyor { padding: 40px 16px; text-align: center; font-weight: 700; color: #0369a1; background: #e0f2fe; border-radius: 16px; }
 
 /* Kitap açılırken yazı göstermeden sade bir alan; kitap hazır olunca yumuşakça belirir. */

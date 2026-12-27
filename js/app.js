@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=169').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=170').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -581,7 +581,7 @@ function kitapCoz(ad, anahtar) {
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=169`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=170`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -654,7 +654,7 @@ function resimliKitap(g, ek, m) {
       if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
       if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); szKapat(); return; }
-      if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
+      if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; f._h = e.data.h; sigdir(); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
       // Sayfa okununca sözlük açılır; son sayfada DEVAM, sözlüğe bakılınca açılır.
       else if (e.data.hyKitap === 'sayfa') sayfaBitti(e.data.sayfa, e.data.son);
@@ -662,6 +662,15 @@ function resimliKitap(g, ek, m) {
     window.addEventListener('message', dinle);
     // Kitabın alt boşluğunu kıs; sözlük kitaba yaklaşsın (kitabın içeriğine dokunmaz).
     f.srcdoc = html.replace('</head>', '<style>.gomulu body { padding-bottom: 0 !important; }</style></head>');
+    // Kitap ekrana sığsın: yüksekliği görünür alanı aşarsa genişliği orantılı küçült (kitap içi düzen genişliğe göre ölçeklenir).
+    const sigdir = () => { if (!f.isConnected || !f._h) return; const bar = document.querySelector('.alt-bar');
+      const A = innerHeight - (bar ? bar.offsetHeight : 90) - 12, tam = f.parentElement.clientWidth, w = f.offsetWidth;
+      let yeni = w;
+      if (f._h > A + 4) yeni = Math.max(300, Math.floor(w * A / f._h));
+      else if (f._h < A - 30 && w < tam) yeni = Math.min(tam, Math.floor(w * A / f._h));
+      if (Math.abs(yeni - w) > 6) f.style.width = yeni + 'px'; };
+    const sigOlay = () => { if (!f.isConnected) { removeEventListener('resize', sigOlay); return; } sigdir(); };
+    addEventListener('resize', sigOlay);
     g.querySelector('.rk-kutu').appendChild(f);
   }).catch(hata => {
     console.error('Resimli kitap açılamadı:', hata);
