@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=220').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=221').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=220`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=221`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -1373,8 +1373,8 @@ const RENDER = {
     const ciz = () => {
       const akt = sira[k];
       if (ek.zamanTasarim) g.innerHTML = `<div class="zmn-ust"><div>${basHTML(ek).replace(/^<h3>([^<]*)<\/h3>/, '<h3>$1 <span class="zmn-saat">⏱️</span></h3>')}</div>
-        <div class="zmn-maskot"><div class="zmn-balon">${esc(ek.balon || '')}</div><img src="img/anlatici/dedektif-damla.webp" alt=""></div></div>
-        <div class="zmn-orta"><div class="zmn-sayac"><img src="img/zaman/sayac.webp" alt=""><b>${akt ? `${k + 1} / ${sira.length}` : '✓'}</b></div>
+        <div class="zmn-sayac"><img src="img/zaman/sayac.webp?v=2" alt=""><b>${akt ? `${k + 1} / ${sira.length}` : '✓'}</b></div></div>
+        <div class="zmn-orta">
         ${akt ? `<div class="gr-aktif zmn-kart" id="akt"><span>${esc(akt.metin)}</span></div>` : '<div class="zmn-kart bitti"><span>🎉 Hepsi yerinde!</span></div>'}</div>
         <div class="zmn-kutular">${ek.kutular.map((kt, j) => `<button class="gr-kutu grs-kutu zmn-kutu z${j}" data-j="${j}" ${akt ? '' : 'disabled'}><div class="zmn-bas">${esc(kt)}</div>
         <img src="${ek.kutuResimler[j]}" alt="" draggable="false"><div class="zmn-yer">${yer[j].map(t => `<span class="yerlesen">${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`;

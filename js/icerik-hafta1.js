@@ -247,7 +247,8 @@ window.HY_ICERIK = {
         {
           id: '2.5', ad: 'Kahramanlar Konuşuyor', ikon: '💬',
           ekranlar: [
-            { tur: 'sesliKart', baslik: '✏️ Yazım ve noktalama', stil: 'iskelet',
+            { tur: 'sesliKart', baslik: '✨ Yazım ve Noktalama ✏️', stil: 'iskelet', resim: 'img/konusma/yazim-noktalama.webp',
+              alanlar: [[0.6, 0.8, 98.9, 18.6], [0.6, 24.5, 31.5, 55.4], [34.2, 24.5, 31.6, 55.4], [67.9, 24.5, 31.6, 55.4], [0.6, 81.9, 98.9, 17.2]],
               giris: 'Hikâyede bir kahraman konuşunca onun söylediği sözü tırnak işareti içine yazarız.',
               maddeler: [
                 { ikon: '🗣️', ad: 'Kim konuşuyor?', metin: 'Önce konuşan kişiyi yazarız ve virgül koyarız.' },
