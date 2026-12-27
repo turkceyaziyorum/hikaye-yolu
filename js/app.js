@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=180').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=181').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -604,7 +604,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=180`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=181`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -927,6 +927,8 @@ const RENDER = {
   sesliKart(g, ek) {
     if (ek.resim) g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sk-resimli"><img src="${ek.resim}" alt="${esc([ek.giris, ...ek.maddeler.map(x => x.ad + ': ' + x.metin), ek.son].join(' '))}">
       ${ek.alanlar.map((r, i) => `<div class="sk-alan" data-p="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>
+      ${ek.acilir ? `<button class="sk-acilir-dugme" style="left:${ek.alanlar[ek.acilir.alan][0]}%;top:${ek.alanlar[ek.acilir.alan][1]}%;width:${ek.alanlar[ek.acilir.alan][2]}%;height:${ek.alanlar[ek.acilir.alan][3]}%" hidden aria-label="${esc(ek.acilir.etiket || 'Aç')}"><span>👆 ${esc(ek.acilir.etiket || 'Dokun')}</span></button>` : ''}
+      ${ek.acilir ? `<div class="sk-resimli sk-acilir" hidden><img src="${ek.acilir.resim}" alt="${esc(ek.acilir.parcalar.join(' '))}">${ek.acilir.alanlar.map((r, i) => `<div class="sk-alan" data-q="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></div>`).join('')}</div>` : ''}
       <div class="yardim-sira"><button class="ikon-btn" id="oynat">🔊 Yeniden dinle</button>${ek.sv ? '<button class="ikon-btn" data-sv>🇸🇪 Svenska</button>' : ''}</div>${ek.sv ? `<div class="sv" data-svk lang="sv">🇸🇪 ${esc(ek.sv)}</div>` : ''}`;
     else g.innerHTML = `<h3>${esc(ek.baslik)}</h3><div class="sesli-kart ${ek.stil || ''}">
       ${ek.ust ? `<div class="sk-ust">${ek.ust}</div>` : ''}${ek.giris ? `<p class="sk-giris" data-p="0">${esc(ek.giris)}</p>` : ''}
@@ -937,7 +939,20 @@ const RENDER = {
     const parcalar = [ek.giris || '', ...ek.maddeler.map(x => x.ad + '. ' + x.metin), ek.son || ''];
     let jeton = 0, bitti = false;
     const isaret = i => g.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('okunuyor', +p.dataset.p === i));
-    const ac = () => { if (bitti) return; bitti = true; bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } }); };
+    let acildi = !ek.acilir;
+    const ac = () => {
+      if (!acildi) {
+        // Okuma bitti: ilgili kutu yanıp söner; öğrenci dokununca bilgi kartları açılır ve okunur.
+        const d = g.querySelector('.sk-acilir-dugme'); d.hidden = false; ses('tik');
+        d.onclick = () => { if (acildi) return; acildi = true; d.remove(); const k = g.querySelector('.sk-acilir'); k.hidden = false;
+          k.scrollIntoView({ behavior: 'smooth', block: 'start' }); jeton++; sustur(); const j = jeton;
+          const isq = i => k.querySelectorAll('[data-q]').forEach(p => p.classList.toggle('okunuyor', +p.dataset.q === i));
+          const okuQ = i => { if (j !== jeton || !g.isConnected) return; if (i >= ek.acilir.parcalar.length) { isq(-1); ac(); return; }
+            isq(i); konus(ek.acilir.parcalar[i], () => setTimeout(() => okuQ(i + 1), 300)); };
+          setTimeout(() => okuQ(0), 500); };
+        bar({ etiket: 'ÖNCE KUTUYA DOKUN 👆', aktif: false }); return;
+      }
+      if (bitti) return; bitti = true; bar({ etiket: 'DEVAM', tikla: () => { jeton++; sustur(); ileri(); } }); };
     const oku = (j, i) => {
       if (j !== jeton) return;
       if (i >= parcalar.length) { isaret(-1); ac(); return; }
@@ -945,6 +960,7 @@ const RENDER = {
       isaret(i); konus(parcalar[i], () => { if (j === jeton) setTimeout(() => oku(j, i + 1), 300); });
     };
     g.querySelector('#oynat').onclick = () => { jeton++; sustur(); D.yardim.dinle++; oku(jeton, 0); };
+    if (ek.acilir) g.querySelector('#oynat').onclick = () => { jeton++; sustur(); D.yardim.dinle++; const k = g.querySelector('.sk-acilir'); if (k && !k.hidden) { const j = jeton, P = ek.acilir.parcalar; const isq = i => k.querySelectorAll('[data-q]').forEach(p => p.classList.toggle('okunuyor', +p.dataset.q === i)); const q = i => { if (j !== jeton) return; if (i >= P.length) { isq(-1); return; } isq(i); konus(P[i], () => setTimeout(() => q(i + 1), 300)); }; q(0); } else oku(jeton, 0); };
     bar({ etiket: 'DİNLİYORUM… 🎧', aktif: false });
     setTimeout(() => { if (g.isConnected && g.querySelector('.sesli-kart, .sk-resimli')) oku(jeton, 0); }, 500);
   },
