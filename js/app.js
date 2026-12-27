@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=170').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=171').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -427,11 +427,14 @@ function giris(acilisGecildi = false) {
 
 // ───────────── Harita ─────────────
 function harita() {
+  Object.keys(KITAP_CER).forEach(kitapCerceveAt);
   sustur(); D = null; document.body.classList.remove('genis', 'kitapli');
   const xp = Object.values(S.ilerleme).reduce((t, x) => t + (x.xp || 0), 0);
   const yildiz = Object.values(S.ilerleme).reduce((t, x) => t + (x.yildiz || 0), 0);
   const aktif = I.asamalar.find(a => !asamaTamam(a)) || I.asamalar[I.asamalar.length - 1];
   const siradaki = DUZ.findIndex((x, i) => acik(i) && !tamam(x.e.id));
+  // Sıradaki etkinlik kitapla açılıyorsa kitabı haritadayken arka planda kur.
+  if (siradaki >= 0) DUZ[siradaki].e.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } });
   const bitenSayi = DUZ.filter(x => tamam(x.e.id)).length;
   const OFS = [0, 60, 85, 60, 0, -60, -85, -60];
   let html = `<div class="ustbar">${logoHTML()}<div class="bosluk"></div><div class="rozet" title="Yazar puanı">✏️ ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
@@ -489,6 +492,8 @@ let D = null;
 function dersBaslat(a, e) {
   D = { a, e, ekranlar: e.ekranlar.map((x, i) => ({ ...x, _i: i })), i: 0, dogru: 0, toplam: 0, deneme: 0, seri: 0, enIyiSeri: 0,
     yardim: { dinle: 0, sv: 0, ipucu: 0, sozluk: 0 }, yanit: {}, baslangic: new Date().toISOString() };
+  // Bu derste resimli kitap varsa, öğrenci önceki ekrandayken kitabı arka planda kur; ekrana gelince beklemeden görünsün.
+  D.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } });
   ekranGoster();
 }
 function puan(dogruMu, sayilsin = true) {
@@ -578,10 +583,28 @@ function kitapCoz(ad, anahtar) {
   if (!KITAP_HAZIR[ad]) KITAP_HAZIR[ad] = kitapCozAsil(ad, anahtar).catch(e => { delete KITAP_HAZIR[ad]; throw e; });
   return KITAP_HAZIR[ad];
 }
+// Kitap çerçevesi gövdeye bağlı bir tutucuda kurulur ve hiç taşınmaz (iframe taşınırsa yeniden yüklenir);
+// kitap ekranında tutucu, ekrandaki yer tutucunun üstüne konumlanır.
+const KITAP_CER = {};
+function kitapCerceve(ad, anahtar) {
+  const v = KITAP_CER[ad]; if (v && v.f.isConnected) return v.hazir;
+  if (!anahtar) return null;
+  const tut = document.createElement('div'); tut.className = 'rk-tutucu';
+  const f = document.createElement('iframe'); f.className = 'rk-cerceve'; f.setAttribute('allow', 'autoplay'); tut.appendChild(f);
+  const k = { f, tut, h: 0 };
+  k.boy = e => { if (e.source === f.contentWindow && e.data && e.data.hyKitap === 'boy') { k.h = e.data.h; f.style.height = k.h + 'px'; } };
+  addEventListener('message', k.boy);
+  k.hazir = kitapCoz(ad, anahtar).then(html => {
+    f.srcdoc = html.replace('</head>', '<style>.gomulu body { padding-bottom: 0 !important; }</style></head>');
+    document.body.appendChild(tut); return k;
+  }).catch(e => { delete KITAP_CER[ad]; throw e; });
+  KITAP_CER[ad] = k; return k.hazir;
+}
+function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEventListener('message', k.boy); k.tut.remove(); delete KITAP_CER[ad]; }
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=170`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=171`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -594,13 +617,14 @@ function resimliKitap(g, ek, m) {
   yardimBagla(g, yon);
   // Yönerge dinlenirken kitabın kendi okuması dursun.
   const dn = g.querySelector('[data-dinle]'), dnEski = dn.onclick;
-  dn.onclick = () => { const f = g.querySelector('.rk-cerceve'); try { f && f.contentWindow.stopCurrentPlayback(); } catch (e) {} dnEski(); };
+  dn.onclick = () => { try { F && F.contentWindow.stopCurrentPlayback(); } catch (e) {} dnEski(); };
   // Sözlük: her sayfanın okuması bitince o sayfadaki sözcüklerle açılır ve yanıp söner.
   // Öğrenci Sözlük'e dokunmadan sayfayı çeviremez (son sayfada DEVAM açılmaz). Bir kez bakılan sayfa yeniden kilitlenmez.
   const SZ = m.sozluk || {}, szVar = Object.keys(SZ).length > 0, bakildi = new Set();
   let szSayfa = -1, szBekle = false, sonBekle = false;
   const kucuk = s => s.toLocaleLowerCase('tr').replace(/[âÂ]/g, 'a');
-  const kitapW = () => { const f = g.querySelector('.rk-cerceve'); return f && f.contentWindow; };
+  let F = null;
+  const kitapW = () => F && F.contentWindow;
   const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk(w.eval('storyPages')[i].sentences.map(s => typeof s === 'string' ? s : s.text).join(' '));
     return Object.keys(SZ).filter(k => { const kk = kucuk(k); return t.includes(/m[ae]k$/.test(kk) ? kk.slice(0, -3) : kk); }); /* fiiller kökle aranır: küsmek → küs */ } catch (e) { return []; } };
   let kutu = null, dg, pn, kt, cp;
@@ -646,32 +670,40 @@ function resimliKitap(g, ek, m) {
   bar({ etiket: 'ÖNCE HİKÂYEYİ DİNLE 🎧', aktif: false });
   // Anahtar cihazdaki eski kayıtta yoksa Supabase'ten yeniden iste (yalnız geçerli kodla gelir).
   const anahtarAl = async () => m.kitapAnahtar || ((await metinleriYukle())[ek.metin] || {}).kitapAnahtar;
-  const yukle = (deneme = 0) => anahtarAl().then(a => { if (!a) throw new Error('Kitap anahtarı gelmedi (yazar kodu?)'); return kitapCoz(ek.kitap, a); }).then(html => {
+  const yukle = (deneme = 0) => anahtarAl().then(a => { if (!a) throw new Error('Kitap anahtarı gelmedi (yazar kodu?)'); return kitapCerceve(ek.kitap, a); }).then(k => {
     if (!g.isConnected) return;
-    const f = document.createElement('iframe');
-    f.className = 'rk-cerceve'; f.title = m.baslik || 'Hikâye'; f.setAttribute('allow', 'autoplay');
+    const f = k.f; F = f; f.title = m.baslik || 'Hikâye';
+    const yer = document.createElement('div'); yer.className = 'rk-yer'; g.querySelector('.rk-kutu').appendChild(yer);
+    // Kitabın üst şeridi (başlık) dışındaki kısmı, yani resim ve düğmeler, ekrana sığacak kadar büyük olsun.
+    const ustPay = () => { try { const st = f.contentDocument.getElementById('stageContainer'); return st ? st.getBoundingClientRect().top : 0; } catch (e) { return 0; } };
+    let gen = 0;
+    const yerlestir = () => {
+      if (!g.isConnected) { kitapCerceveAt(ek.kitap); return false; }
+      const kutuW = g.querySelector('.rk-kutu').clientWidth, bar = document.querySelector('.alt-bar');
+      const A = innerHeight - (bar ? bar.offsetHeight : 90) - 10;
+      if (!gen) gen = kutuW;
+      if (k.h) { const icH = k.h - ustPay(), hedef = Math.max(300, Math.min(kutuW, Math.floor(f.offsetWidth * A / Math.max(1, icH))));
+        if (Math.abs(hedef - gen) > 6 || gen > kutuW) gen = Math.min(hedef, kutuW); }
+      yer.style.width = gen + 'px'; yer.style.height = (k.h || 0) + 'px';
+      const r = yer.getBoundingClientRect();
+      Object.assign(k.tut.style, { left: (r.left + scrollX) + 'px', top: (r.top + scrollY) + 'px', width: gen + 'px' });
+      if (k.h && !k.tut.classList.contains('acik')) { k.tut.classList.add('acik'); f.classList.add('hazir'); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); }
+      return true;
+    };
+    const dongu = () => { if (yerlestir()) setTimeout(dongu, 250); };
+    const ro = new ResizeObserver(() => { if (!yerlestir()) ro.disconnect(); }); ro.observe(g); dongu();
     const dinle = e => {
       if (!g.isConnected) { window.removeEventListener('message', dinle); return; }
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
-      if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); szKapat(); return; }
-      if (e.data.hyKitap === 'boy') { f.style.height = e.data.h + 'px'; f._h = e.data.h; sigdir(); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); f.classList.add('hazir'); }
+      if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); szKapat();
+        // Okuma başlayınca resim ve düğmeler tam görünsün.
+        const r = yer.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + ustPay() - 8, behavior: 'smooth' }); return; }
+      if (e.data.hyKitap === 'boy') yerlestir();
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
       // Sayfa okununca sözlük açılır; son sayfada DEVAM, sözlüğe bakılınca açılır.
       else if (e.data.hyKitap === 'sayfa') sayfaBitti(e.data.sayfa, e.data.son);
     };
     window.addEventListener('message', dinle);
-    // Kitabın alt boşluğunu kıs; sözlük kitaba yaklaşsın (kitabın içeriğine dokunmaz).
-    f.srcdoc = html.replace('</head>', '<style>.gomulu body { padding-bottom: 0 !important; }</style></head>');
-    // Kitap ekrana sığsın: yüksekliği görünür alanı aşarsa genişliği orantılı küçült (kitap içi düzen genişliğe göre ölçeklenir).
-    const sigdir = () => { if (!f.isConnected || !f._h) return; const bar = document.querySelector('.alt-bar');
-      const A = innerHeight - (bar ? bar.offsetHeight : 90) - 12, tam = f.parentElement.clientWidth, w = f.offsetWidth;
-      let yeni = w;
-      if (f._h > A + 4) yeni = Math.max(300, Math.floor(w * A / f._h));
-      else if (f._h < A - 30 && w < tam) yeni = Math.min(tam, Math.floor(w * A / f._h));
-      if (Math.abs(yeni - w) > 6) f.style.width = yeni + 'px'; };
-    const sigOlay = () => { if (!f.isConnected) { removeEventListener('resize', sigOlay); return; } sigdir(); };
-    addEventListener('resize', sigOlay);
-    g.querySelector('.rk-kutu').appendChild(f);
   }).catch(hata => {
     console.error('Resimli kitap açılamadı:', hata);
     if (!g.isConnected) return;

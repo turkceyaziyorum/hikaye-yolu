@@ -842,3 +842,9 @@ body.kitapli .alt-bar .ic { max-width: 600px; }
 @keyframes grsEl { 50% { transform: translate(-6px, -6px); } }
 @media (max-width: 599px) { .grs-kutular { gap: 5px; } .grs-kart { font-size: 16px; } .grs-yer .yerlesen { font-size: 11px; margin: 4px 0 0; padding: 4px; } .grs { padding: 10px 6px 12px; } }
 @media (prefers-reduced-motion: reduce) { .grs-el, .grs-yer .yerlesen { animation: none; } }
+
+/* Kitap tutucu: gövdede durur, kitap ekranında yer tutucunun üstüne gelir */
+.rk-tutucu { position: absolute; left: -12000px; top: 0; width: 916px; z-index: 5; }
+.rk-tutucu .rk-cerceve { width: 100%; max-width: none; }
+.rk-tutucu:not(.acik) .rk-cerceve { opacity: 0; pointer-events: none; }
+.rk-yer { margin: 0 auto; }
