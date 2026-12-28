@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=231').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=232').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -434,8 +434,8 @@ function harita() {
   const aktif = I.asamalar.find(a => !asamaTamam(a)) || I.asamalar[I.asamalar.length - 1];
   const siradaki = DUZ.findIndex((x, i) => acik(i) && !tamam(x.e.id));
   // Sıradaki etkinlik kitapla açılıyorsa kitabı haritadayken arka planda kur.
-  // Açılabilen bütün kitaplı etkinliklerin kitapları haritadayken arka planda kurulur (öğrenci hangisini açarsa açsın hazır olsun).
-  DUZ.filter((x, i) => acik(i)).forEach(d => d.e.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } }));
+  // Bütün kitaplı etkinliklerin kitapları haritadayken arka planda kurulur (öğrenci hangisini açarsa açsın hazır olsun).
+  DUZ.forEach(d => d.e.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } }));
   const bitenSayi = DUZ.filter(x => tamam(x.e.id)).length;
   const OFS = [0, 60, 85, 60, 0, -60, -85, -60];
   let html = `<div class="ustbar">${logoHTML()}<div class="bosluk"></div><div class="rozet" title="Yazar puanı">✏️ ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
@@ -624,7 +624,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=231`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=232`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -645,7 +645,7 @@ function resimliKitap(g, ek, m) {
   const kucuk = s => s.toLocaleLowerCase('tr').replace(/[âÂ]/g, 'a');
   let F = null;
   const kitapW = () => F && F.contentWindow;
-  const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk(w.eval('storyPages')[i].sentences.map(s => typeof s === 'string' ? s : s.text).join(' '));
+  const sayfaSozcukleri = i => { try { const w = kitapW(), t = kucuk((w.eval('storyPages')[i].sentences || w.eval('storyPages')[i].blocks.flatMap(b => b.sentences)).map(s => typeof s === 'string' ? s : s.text).join(' '));
     return Object.keys(SZ).filter(k => { const kk = kucuk(k); return t.includes(/m[ae]k$/.test(kk) ? kk.slice(0, -3) : kk); }); /* fiiller kökle aranır: küsmek → küs */ } catch (e) { return []; } };
   let kutu = null, dg, pn, kt, cp;
   const kilit = acik => { const w = kitapW(); if (!w) return; try { w.hySozlukBekle = acik; w.updateNavigationButtons(); } catch (e) {} };
@@ -696,18 +696,27 @@ function resimliKitap(g, ek, m) {
     const yer = document.createElement('div'); yer.className = 'rk-yer'; g.querySelector('.rk-kutu').appendChild(yer);
     // Kitabın üst şeridi (başlık) dışındaki kısmı, yani resim ve düğmeler, ekrana sığacak kadar büyük olsun.
     const ustPay = () => { try { const st = f.contentDocument.getElementById('stageContainer'); return st ? st.getBoundingClientRect().top : 0; } catch (e) { return 0; } };
-    let gen = 0;
+    // Çiftçi kitabında başlık şeridi dahil kitabın tamamı ekrana sığdırılır; Damla kitabında eski hesap (resim ve düğmeler) sürer.
+    const tamSig = ek.kitap === 'ciftci';
+    const sahneBoy = () => { try { const im = f.contentDocument.getElementById('storyImage'); return im ? im.parentElement.offsetHeight : 0; } catch (e) { return 0; } };
+    let gen = 0, oturdu = 0; // Çiftçi kitabı boyutu oturunca görünür (öğrenci büyüyüp küçülmesini görmesin).
     const yerlestir = () => {
       if (!g.isConnected) { kitapCerceveAt(ek.kitap); return false; }
       const kutuW = g.querySelector('.rk-kutu').clientWidth, bar = document.querySelector('.alt-bar');
       const A = innerHeight - (bar ? bar.offsetHeight : 90) - 10;
       if (!gen) gen = kutuW;
-      if (k.h) { const icH = k.h - ustPay(), hedef = Math.max(300, Math.min(kutuW, Math.floor(f.offsetWidth * A / Math.max(1, icH))));
-        if (Math.abs(hedef - gen) > 6 || gen > kutuW) gen = Math.min(hedef, kutuW); }
+      if (k.h) { // Kitabın tamamı (başlık şeridi, resim, metin, düğmeler) ekran yüksekliğine sığsın; okuma başlayınca kitabın üstüne kaydırılır.
+        let hedef;
+        if (tamSig) { // Yalnız resim genişlikle büyür; başlık şeridi, metin ve düğmeler aşağı yukarı sabittir. Gidip gelmesin diye resim oranıyla hesaplanır.
+          const st = sahneBoy() || 1;
+          const sabit = f.contentDocument.body.scrollHeight - st, oran = st / Math.max(1, f.offsetWidth);
+          hedef = Math.max(300, Math.min(kutuW, Math.floor((A - 24 - sabit) / Math.max(0.1, oran))));
+        } else { const icH = k.h - ustPay(); hedef = Math.max(300, Math.min(kutuW, Math.floor(f.offsetWidth * A / Math.max(1, icH)))); }
+        if (Math.abs(hedef - gen) > (tamSig ? 16 : 6) || gen > kutuW) { gen = Math.min(hedef, kutuW); oturdu = 0; } else oturdu++; }
       yer.style.width = gen + 'px'; yer.style.height = (k.h || 0) + 'px';
       const r = yer.getBoundingClientRect();
       Object.assign(k.tut.style, { left: (r.left + scrollX) + 'px', top: (r.top + scrollY) + 'px', width: gen + 'px' });
-      if (k.h && !k.tut.classList.contains('acik')) { k.tut.classList.add('acik'); f.classList.add('hazir'); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); }
+      if (k.h && (!tamSig || oturdu >= 2) && !k.tut.classList.contains('acik')) { k.tut.classList.add('acik'); f.classList.add('hazir'); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); }
       return true;
     };
     const dongu = () => { if (yerlestir()) setTimeout(dongu, 250); };
@@ -717,7 +726,7 @@ function resimliKitap(g, ek, m) {
       if (e.source !== f.contentWindow || !e.data || !e.data.hyKitap) return;
       if (e.data.hyKitap === 'basladi') { D._yonEk = ek; sustur(); szKapat();
         // Okuma başlayınca resim ve düğmeler tam görünsün.
-        const r = yer.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + ustPay() - 8, behavior: 'smooth' }); return; }
+        const r = yer.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (tamSig ? 0 : ustPay()) - 8, behavior: 'smooth' }); return; }
       if (e.data.hyKitap === 'boy') yerlestir();
       // Devam yalnız son sayfanın sesli okuması bitince açılır.
       // Sayfa okununca sözlük açılır; son sayfada DEVAM, sözlüğe bakılınca açılır.
