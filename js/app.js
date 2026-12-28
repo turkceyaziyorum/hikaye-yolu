@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=230').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=231').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -434,7 +434,8 @@ function harita() {
   const aktif = I.asamalar.find(a => !asamaTamam(a)) || I.asamalar[I.asamalar.length - 1];
   const siradaki = DUZ.findIndex((x, i) => acik(i) && !tamam(x.e.id));
   // Sıradaki etkinlik kitapla açılıyorsa kitabı haritadayken arka planda kur.
-  if (siradaki >= 0) DUZ[siradaki].e.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } });
+  // Açılabilen bütün kitaplı etkinliklerin kitapları haritadayken arka planda kurulur (öğrenci hangisini açarsa açsın hazır olsun).
+  DUZ.filter((x, i) => acik(i)).forEach(d => d.e.ekranlar.forEach(x => { if (x.tur === 'ekitap' && x.kitap) { const p = kitapCerceve(x.kitap, (I.metinler[x.metin] || {}).kitapAnahtar); if (p) p.catch(() => {}); } }));
   const bitenSayi = DUZ.filter(x => tamam(x.e.id)).length;
   const OFS = [0, 60, 85, 60, 0, -60, -85, -60];
   let html = `<div class="ustbar">${logoHTML()}<div class="bosluk"></div><div class="rozet" title="Yazar puanı">✏️ ${xp}</div><div class="rozet" title="Yıldız">⭐ ${yildiz}</div>
@@ -623,7 +624,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=230`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=231`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
