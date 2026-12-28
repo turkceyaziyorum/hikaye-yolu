@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=233').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=234').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -624,7 +624,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=233`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=234`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
@@ -698,7 +698,6 @@ function resimliKitap(g, ek, m) {
     const ustPay = () => { try { const st = f.contentDocument.getElementById('stageContainer'); return st ? st.getBoundingClientRect().top : 0; } catch (e) { return 0; } };
     // Çiftçi kitabında başlık şeridi dahil kitabın tamamı ekrana sığdırılır; Damla kitabında eski hesap (resim ve düğmeler) sürer.
     const tamSig = ek.kitap === 'ciftci';
-    const sahneBoy = () => { try { const im = f.contentDocument.getElementById('storyImage'); return im ? im.parentElement.offsetHeight : 0; } catch (e) { return 0; } };
     let gen = 0, oturdu = 0; // Çiftçi kitabı boyutu oturunca görünür (öğrenci büyüyüp küçülmesini görmesin).
     const yerlestir = () => {
       if (!g.isConnected) { kitapCerceveAt(ek.kitap); return false; }
@@ -707,15 +706,13 @@ function resimliKitap(g, ek, m) {
       if (!gen) gen = kutuW;
       if (k.h) { // Kitabın tamamı (başlık şeridi, resim, metin, düğmeler) ekran yüksekliğine sığsın; okuma başlayınca kitabın üstüne kaydırılır.
         let hedef;
-        if (tamSig) { // Kitap kutunun tam genişliğinde kalır; yalnız resmin yüksekliği, kitabın tamamı ekrana sığacak kadar ayarlanır (metin daralıp uzamasın).
-          hedef = kutuW;
-          try { const d = f.contentDocument, im = d.getElementById('storyImage'), kap = im && im.parentElement;
-            if (kap && im.naturalWidth) { const dogal = kap.offsetWidth * im.naturalHeight / im.naturalWidth, sabit = d.body.scrollHeight - kap.offsetHeight;
-              const boy = Math.round(Math.max(160, Math.min(dogal, A - 16 - sabit)));
-              if (Math.abs(boy - kap.offsetHeight) > 3) { kap.style.height = boy + 'px'; kap.style.aspectRatio = 'auto'; kap.style.background = 'transparent'; oturdu = 0; } } } catch (e) {}
+        if (tamSig) { // Kitabın içine dokunulmaz: kitap tam genişlikte kurulur, ekrana sığmıyorsa bütünüyle (resim, metin, düğmeler birlikte) orantılı küçültülür.
+          hedef = kutuW; oturdu++;
         } else { const icH = k.h - ustPay(); hedef = Math.max(300, Math.min(kutuW, Math.floor(f.offsetWidth * A / Math.max(1, icH)))); }
         if (Math.abs(hedef - gen) > (tamSig ? 16 : 6) || gen > kutuW) { gen = Math.min(hedef, kutuW); oturdu = 0; } else oturdu++; }
-      yer.style.width = gen + 'px'; yer.style.height = (k.h || 0) + 'px';
+      const olcek = tamSig && k.h ? Math.min(1, (A - 8) / k.h) : 1;
+      yer.style.width = gen + 'px'; yer.style.height = Math.ceil((k.h || 0) * olcek) + 'px';
+      if (tamSig) Object.assign(k.tut.style, { transform: olcek < 1 ? `scale(${olcek})` : '', transformOrigin: 'top center' });
       const r = yer.getBoundingClientRect();
       Object.assign(k.tut.style, { left: (r.left + scrollX) + 'px', top: (r.top + scrollY) + 'px', width: gen + 'px' });
       if (k.h && (!tamSig || oturdu >= 2) && !k.tut.classList.contains('acik')) { k.tut.classList.add('acik'); f.classList.add('hazir'); const bos = g.querySelector('.rk-bos'); if (bos) bos.remove(); }
