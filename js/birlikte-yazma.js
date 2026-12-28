@@ -26,14 +26,14 @@ const KARAKTER = [
       { ad: 'Kahramanın oyuncağını paylaşmaması',
         giris: [{ y: '{Ad} adında bencil bir kız varmış. Arkadaşlarıyla eşyalarını paylaşmazmış.' }, { s: 'Bu kız ' }, { y: '{Zaman} {Ad} parka gitmiş. Oyuncak bebeğini de yanında götürmüş.' }],
         gelisme: [{ y: 'Parkta arkadaşı bebekle oynamak istemiş. {Ad} “Hayır, o benim!” demiş.' }, { s: 'Arkadaşı ' }] },
-      { ad: 'Kahramanın pamuk şeker yemek istemesi',
+      { ad: 'Kahramanın pamuk şeker yemek istemesi', gelismeYeniP: true,
         giris: [{ y: '{Ad} adında çok neşeli bir kız varmış.' }, { s: 'Bu kız ' }, { y: '{Zaman} {Ad} parka gitmiş. Arkadaşlarıyla oyun oynuyormuş. Parka pamuk şekerci gelmiş. Bütün çocuklar pamuk şekercinin etrafına toplanmış.' }],
         gelisme: [{ y: '{Ad de} pamuk şeker almak istemiş. Hemen eve koşmuş. Annesinden para almış ve koşarak parka geri gelmiş.' }, { s: 'Ama ' }] } ] },
     { ad: 'Okul', zamanlar: ['Bir pazartesi günü', 'Günlerden bir gün', 'Okuma bayramında'], olaylar: [
       { ad: 'Kahramanın ödevini yapmaması',
         giris: [{ y: 'Bir zamanlar {Ad} adında unutkan bir kız varmış. Sorumluluklarını zamanında yerine getirmezmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} okula gelmiş. Dersin sonunda öğretmen öğrencilerin ödevlerini toplamaya başlamış.' }],
         gelisme: [{ y: '{Ad} o anda ödevini yapmadığını hatırlamış. Öğretmeni ödevini getirmesini istemiş.' }, { s: 'Ama ' }] },
-      { ad: 'Kahramanın okuma yarışması için heyecanlanması',
+      { ad: 'Kahramanın okuma yarışması için heyecanlanması', gelismeYeniP: true,
         giris: [{ y: 'Bir zamanlar {Ad} adında utangaç bir kız varmış. Kitap okumayı çok severmiş.' }, { s: 'Bu kız ' }, { y: '{Zaman} okulda hızlı okuma yarışması düzenlenmiş. {Ad} yarışmaya katılmak istememiş. Ama öğretmeni bu isteğini kabul etmemiş.' }],
         gelisme: [{ y: 'Çok korktuğu o gün gelmiş. Yarışma başlamış. Sıra {Ad’a} gelmiş. Adı söylenince kalbi hızla atmış.' }, { s: '' }] } ] },
     { ad: 'Hayvan barınağı', zamanlar: ['Bir ilkbahar günü', 'Bir hafta sonu', 'Dünya Hayvanları Koruma Günü'], zamanCumle: [, , 'Dünya Hayvanları Koruma Günü’nde'], olaylar: [
@@ -45,14 +45,14 @@ const KARAKTER = [
         gelisme: [{ y: 'Barınaktaki tavşanları beslemeye başlamışlar. Bir anda kocaman bir köpek {Ad’a} doğru koşmaya başlamış.' }, { s: '' }] } ] } ] },
   { id: 'cocuk', ad: 'Yere düşen çocuk', resim: 'img/kahraman/cocuk.webp', kim: 'Bu çocuk', yerler: [
     { ad: 'Futbol sahası', zamanlar: ['Bir cumartesi günü', 'Yağmurlu bir gün', 'Bir gün okuldan sonra'], olaylar: [
-      { ad: 'Kahramanın ayağının kayması',
+      { ad: 'Kahramanın ayağının kayması', gelismeYeniP: true,
         giris: [{ y: 'Bir zamanlar {Ad} adında sporcu bir çocuk varmış. Futbol oynamayı çok severmiş.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} arkadaşlarıyla futbol sahasına gitmiş. Maç başlamış.' }],
         gelisme: [{ y: '{Ad} topu kapmış ve kaleye doğru koşmaya başlamış.' }, { s: '' }] },
       { ad: 'Kahramanın futbol seçmelerinde düşmesi',
-        giris: [{ y: 'Bir zamanlar {Ad} adında çok başarılı bir sporcu çocuk varmış. Hayali kaleci olmakmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} futbol sahasında kaleci seçmeleri yapılıyormuş. Sıra ona gelmiş.' }, { y: '{Ad} kaleye geçmiş.', yeniP: true, dus: 'Şimdi kahramanımızı kaleye geçireyim.' }],
+        giris: [{ y: 'Bir zamanlar {Ad} adında çok başarılı bir sporcu çocuk varmış. Hayali kaleci olmakmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} futbol sahasında kaleci seçmeleri yapılıyormuş. Sıra ona gelmiş.' }, { y: '{Ad} kaleye geçmiş.', yeniP: true, sessiz: true }],
         gelisme: [{ y: 'Rakip kaleye sert bir şut atmış.' }, { s: '{Ad} ' }] } ] },
     { ad: 'Okul bahçesi', zamanlar: ['Bir pazartesi günü', 'Günlerden bir gün', 'Karlı bir kış günü'], olaylar: [
-      { ad: 'Kahramanın oynarken düşmesi',
+      { ad: 'Kahramanın oynarken düşmesi', gelismeYeniP: true,
         giris: [{ y: 'Bir zamanlar {Ad} adında hareketli bir çocuk varmış. Arkadaşlarıyla hep yakalamaca oynarmış.' }, { s: 'Bu çocuk ' }, { y: '{Zaman} {Ad} teneffüste arkadaşlarıyla yakalamaca oynamaya başlamış.' }],
         gelisme: [{ y: 'Bir arkadaşı onu yakalamak için koşmuş ve onu itmiş.' }, { s: '' }] },
       { ad: 'Kahramanın buzda kayması',
@@ -84,8 +84,8 @@ function bolum(parcalar, tur) {
   let ilkY = true, ogrenciGecti = false;
   return parcalar.map(p => {
     if (p.y !== undefined) {
-      const dus = p.dus || (tur === 'giris' ? (ilkY ? 'Hikâyeye kahramanımızı tanıtarak başlayayım.' : 'Şimdi hikâyemizin nerede ve ne zaman geçtiğini anlatayım.')
-        : 'Şimdi olayı ben başlatayım, en heyecanlı kısmı sen yaz.');
+      const dus = p.sessiz ? '' : tur === 'giris' ? (ilkY ? 'Hikâyeye kahramanımızı tanıtarak başlayayım.' : 'Şimdi hikâyemizin nerede ve ne zaman geçtiğini anlatayım.')
+        : 'Şimdi olayı ben başlatayım, en heyecanlı kısmı sen yaz.';
       // Girişte öğrencinin cümlesinden sonra gelen Yazbot cümlesi yeni paragrafla başlar.
       const yeniP = !!p.yeniP || (tur === 'giris' && ogrenciGecti);
       ilkY = false; return { y: dus, c: doldur(p.y), yeniP };
@@ -97,7 +97,7 @@ function bolum(parcalar, tur) {
   });
 }
 // Girişte öğrenci yazdıysa girişin son paragrafı olayın yerini ve zamanını anlatır; gelişmenin ilk cümlesi o paragrafta sürer.
-function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); const gs = O().giris; if (gs.length && gs[gs.length - 1].s !== undefined && l[0] && l[0].c) l[0].devam = true; /* giriş öğrencinin cümlesiyle bitiyorsa aynı paragrafta sürer */ return l; }
+function gelismeAkisi() { const l = bolum(O().gelisme, 'gelisme'); if (!O().gelismeYeniP && O().giris.some(p => p.s !== undefined) && l[0] && l[0].c) l[0].devam = true; return l; }
 function akisKur() {
   return [
     { ad: '🏠 Giriş', destek: [60, 40], baslik: 'Girişte Yazbot yol gösterir.', akis: bolum(O().giris, 'giris') },
@@ -124,8 +124,7 @@ function ustCiz() {
   $('#dY').style.width = d[0] + '%'; $('#dO').style.width = d[1] + '%';
 }
 // Paragraflar: her bölüm, yeniP işaretli cümlelerde bölünür. Düz metin olarak da alınabilir (gözden geçirme için).
-const paragraflar = () => { const ps = []; S.metin.forEach((b, bi) => b.forEach((x, i) => { const onceki = bi > 0 && S.metin[bi - 1][S.metin[bi - 1].length - 1]; // önceki bölüm öğrencinin cümlesiyle bitmediyse yeni paragraf
-  if (!ps.length || x.yeniP || (i === 0 && !(x.devam && onceki && onceki.k === 'o'))) ps.push([]); ps[ps.length - 1].push(x); })); return ps; };
+const paragraflar = () => { const ps = []; const yp = P.karakter >= 0 && P.yer >= 0 && P.olay >= 0 && O().gelismeYeniP; S.metin.forEach(b => b.forEach((x, i) => { if (!ps.length || x.yeniP || (i === 0 && !(x.devam && !yp))) ps.push([]); ps[ps.length - 1].push(x); })); return ps; };
 function sayfaCiz() {
   // Gözden geçirmeden sonra öğrencinin düzenlediği son hâl gösterilir (renksiz, çünkü artık metnin tamamı onun).
   if (S.son) { $('#sayfa').innerHTML = `<h4>📖 HİKÂYEMİZ</h4>${S.son.baslik ? `<p style="text-align:center;font-weight:900">${esc(S.son.baslik)}</p>` : ''}${S.son.govde.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}`; return; }
@@ -199,7 +198,7 @@ function planCiz() {
 
 async function yazbotSirasi(x) {
   S.mesgul = true; ustCiz(); $('#sira').innerHTML = ''; btn('Yazbot yazıyor…', false);
-  const d = $('#dusunce'); const sesY = konus(x.y); await yaz(d, x.y, 22); await sesY; await bekle(300);
+  const d = $('#dusunce'); if (x.y) { const sesY = konus(x.y); await yaz(d, x.y, 22); await sesY; await bekle(300); }
   if (x.c) {
     const b = S.metin[S.adim]; sayfaCiz();
     const ps = $('#sayfa').querySelectorAll('p'); const hedef = (b.length && !x.yeniP) || (x.devam && ps.length && !$('#sayfa .bos')) ? ps[ps.length - 1] : null;
