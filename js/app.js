@@ -65,7 +65,7 @@ function sesAnahtar(m) {
 let calan = null;
 // ses/liste.json: uygulamayla gelen ses dosyalarının anahtarları.
 let DOSYA_SES = new Set();
-fetch('ses/liste.json?v=238').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
+fetch('ses/liste.json?v=239').then(r => r.json()).then(l => { DOSYA_SES = new Set(l); }).catch(() => {});
 
 // ───────────── Supabase ─────────────
 async function rpc(fn, body) {
@@ -180,10 +180,11 @@ function konus(metin, bitti, hiz) {
   if (calan) { const o = calan; calan = null; o._iptal = true; o.pause(); }
   if ('speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.cancel();
   const anahtar = sesAnahtar(metin);
+  if (TEST) (window.__KONUS = window.__KONUS || []).push(metin);
   // Uygulamayla gelen hazır ses dosyaları (ses/ klasörü; birlikte yazmanın sabit cümleleri).
   // Gemini (Aoede) ile hazırlanmış sesler .wav olarak gelir (liste.json'da "anahtar.wav").
   const wav = DOSYA_SES.has(anahtar + '.wav');
-  if (!KAYIT[anahtar] && (wav || DOSYA_SES.has(anahtar))) {
+  if (wav || (!KAYIT[anahtar] && DOSYA_SES.has(anahtar))) { // .wav (Gemini Aoede/Charon) eski Supabase kaydından önce gelir.
     const a = new Audio('ses/' + anahtar + (wav ? '.wav' : '.mp3')); a.playbackRate = 1.0; calan = a; let tamam = false;
     const son = () => { if (tamam || a._iptal) return; tamam = true; if (calan === a) calan = null; bitti && bitti(); };
     a.onended = son; a.onerror = son; a._son = son; a.play().catch(son); return;
@@ -626,7 +627,7 @@ function kitapCerceveAt(ad) { const k = KITAP_CER[ad]; if (!k) return; removeEve
 async function kitapCozAsil(ad, anahtar) {
   const ham = Uint8Array.from(atob(anahtar), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
-  const r = await fetch(`kitap/${ad}/kitap.bin?v=238`);
+  const r = await fetch(`kitap/${ad}/kitap.bin?v=239`);
   if (!r.ok) throw new Error('Dosya indirilemedi (' + r.status + ')');
   const b = new Uint8Array(await r.arrayBuffer());
   const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
