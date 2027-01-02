@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Öğretmen Sayfası – Yazma Atölyesi</title>
+<style>
+:root { --ana:#13806F; --ana-k:#0C5E51; --ana-a:#E4F3EF; --koyu:#1E3A34; --metin:#2D3B38; --soluk:#5F706B; --cizgi:#DCE5E2; --zemin:#F5F8F7; --uyari:#9A4B12; --uyari-a:#FDF0E4; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--metin); background:var(--zemin); }
+h1,h2,h3 { color:var(--koyu); line-height:1.25; margin:0; }
+button,input { font:inherit; }
+button { cursor:pointer; border-radius:9px; border:1px solid var(--cizgi); background:#fff; color:var(--koyu); padding:9px 14px; font-weight:600; }
+button:hover { border-color:var(--ana); }
+button.dolu { background:var(--ana); border-color:var(--ana); color:#fff; }
+button.dolu:hover { background:var(--ana-k); }
+button:disabled { opacity:.55; cursor:wait; }
+:focus-visible { outline:3px solid #7CC4B6; outline-offset:2px; }
+input { width:100%; padding:11px 12px; border:1px solid #B9C8C3; border-radius:9px; background:#fff; }
+label { display:block; font-weight:600; margin:14px 0 6px; }
+.hata { color:#B3261E; min-height:24px; margin:10px 0 0; }
+.giris { max-width:400px; margin:12vh auto 0; padding:30px; background:#fff; border:1px solid var(--cizgi); border-radius:16px; }
+.giris p { color:var(--soluk); margin:8px 0 0; }
+.giris button { width:100%; margin-top:16px; }
+header { background:#fff; border-bottom:1px solid var(--cizgi); padding:14px 24px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:20px; margin-right:auto; }
+main { max-width:1180px; margin:0 auto; padding:24px; }
+section { background:#fff; border:1px solid var(--cizgi); border-radius:14px; padding:20px; margin-bottom:20px; }
+section h2 { font-size:19px; margin-bottom:4px; }
+.not { color:var(--soluk); font-size:14.5px; margin:0 0 14px; }
+.kaydir { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--cizgi); vertical-align:top; }
+th { font-size:14px; color:var(--soluk); font-weight:600; white-space:nowrap; }
+td.s, th.s { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr:last-child > td { border-bottom:0; }
+.ad { background:none; border:0; padding:0; color:var(--ana-k); font-weight:700; text-decoration:underline; text-underline-offset:3px; text-align:left; }
+.rozet { display:inline-block; font-size:13px; padding:1px 8px; border-radius:99px; background:var(--ana-a); color:var(--ana-k); margin-left:8px; }
+.rozet.u { background:var(--uyari-a); color:var(--uyari); }
+.ozet { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin:16px 0 0; }
+.ozet dt { color:var(--soluk); font-size:14.5px; } .ozet dd { margin:0; font-size:24px; font-weight:700; color:var(--koyu); }
+.ust { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+.ust h2 { font-size:24px; margin:0; }
+.ayr > td { background:var(--zemin); }
+.deneme { padding:8px 0; } .deneme + .deneme { border-top:1px solid var(--cizgi); }
+.deneme ul { margin:4px 0 0; padding-left:20px; }
+.yazi { border:1px solid var(--cizgi); border-radius:12px; padding:16px 18px; margin-top:14px; }
+.yazi h3 { font-size:17px; } .yazi .govde { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; max-width:75ch; }
+.yazi small { color:var(--soluk); font-size:14px; }
+.gecmis { margin-top:12px; } .gecmis details { border-top:1px solid var(--cizgi); padding:8px 0; } summary { cursor:pointer; }
+dialog { border:1px solid var(--cizgi); border-radius:16px; padding:26px; width:min(420px,92vw); color:var(--metin); } dialog::backdrop { background:#1e3a3466; }
+dialog .ust { margin:18px 0 0; }
+@media (max-width:640px) { main { padding:14px; } header { padding:12px 14px; } header h1 { width:100%; } section { padding:16px 14px; } header button { flex:1 1 auto; } }
+</style>
+</head>
+<body>
+<div id="kok"></div>
+<dialog id="sifreKutu" aria-labelledby="sb">
+  <form method="dialog" id="sifreForm">
+    <h2 id="sb">Şifreyi değiştir</h2>
+    <label for="eski">Şimdiki şifre</label><input id="eski" type="password" autocomplete="current-password" required>
+    <label for="yeni">Yeni şifre (en az 10 karakter)</label><input id="yeni" type="password" autocomplete="new-password" minlength="10" required>
+    <label for="yeni2">Yeni şifre, bir daha</label><input id="yeni2" type="password" autocomplete="new-password" required>
+    <p class="hata" id="sHata" role="alert"></p>
+    <div class="ust"><button class="dolu" id="sKaydet" type="submit">Kaydet</button><button type="button" id="sVazgec">Vazgeç</button></div>
+  </form>
+</dialog>
+<script src="../js/config.js"></script>
+<script src="../js/icerik-hafta1.js"></script>
+<script src="ogretmen.js?v=1"></script>
+</body>
+</html>
